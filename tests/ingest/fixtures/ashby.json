@@ -1,0 +1,34 @@
+{
+  "jobs": [
+    {
+      "id": "ash-501",
+      "title": "Staff TypeScript Engineer",
+      "jobUrl": "https://jobs.ashbyhq.com/supabase/ash-501",
+      "applyUrl": "https://jobs.ashbyhq.com/supabase/ash-501/application",
+      "location": "Remote - Anywhere",
+      "secondaryLocations": [],
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "employmentType": "FullTime",
+      "department": "Engineering",
+      "team": "Core",
+      "publishedAt": "2026-12-10T11:00:00.000Z",
+      "compensation": {
+        "scrapeableCompensationSalarySummary": "$155,000 - $185,000 per year"
+      },
+      "descriptionPlain": "Own core TypeScript SDKs and PostgreSQL edge APIs from anywhere."
+    },
+    {
+      "id": "ash-502",
+      "title": "Hardware Lab Technician",
+      "jobUrl": "https://jobs.ashbyhq.com/supabase/ash-502",
+      "location": "Singapore",
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "employmentType": "FullTime",
+      "department": "Hardware",
+      "publishedAt": "2026-12-10T11:00:00.000Z",
+      "descriptionPlain": "Physical hardware lab role."
+    }
+  ]
+}

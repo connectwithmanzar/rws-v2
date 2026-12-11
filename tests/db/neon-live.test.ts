@@ -54,22 +54,26 @@ describe.skipIf(!RUN_LIVE)('Neon preview branch live role & RLS verification', (
 
   it('denies rws_web on every base table and allows public views', async () => {
     const publicSql = neon(process.env.DATABASE_URL_PUBLIC_PREVIEW!);
-    for (const tbl of BASE_TABLES) {
-      await expect(publicSql.query(`SELECT 1 FROM public.${tbl} LIMIT 1`)).rejects.toThrow(
-        /permission denied/i,
-      );
-    }
+    await Promise.all(
+      BASE_TABLES.map((tbl) =>
+        expect(publicSql.query(`SELECT 1 FROM public.${tbl} LIMIT 1`)).rejects.toThrow(
+          /permission denied/i,
+        ),
+      ),
+    );
 
     const db = publicDb({
       DATABASE_URL_PUBLIC: process.env.DATABASE_URL_PUBLIC_PREVIEW,
     });
-    const cats = await listCategories(db);
+    const [cats, jobs, refs] = await Promise.all([
+      listCategories(db),
+      listJobs(db, {}),
+      listReferralPrograms(db),
+    ]);
     expect(cats.length).toBeGreaterThanOrEqual(13);
-    const jobs = await listJobs(db, {});
     expect(jobs.page).toBe(1);
-    const refs = await listReferralPrograms(db);
     expect(Array.isArray(refs)).toBe(true);
-  });
+  }, 30_000);
 
   it('enforces worker and admin constraints inside rolled-back transactions', async () => {
     if (typeof WebSocket !== 'undefined') neonConfig.webSocketConstructor = WebSocket;
