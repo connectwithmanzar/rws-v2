@@ -20,6 +20,8 @@
     "test:watch": "vitest",
     "test:db:smoke": "node db/tests/schema-smoke.test.mjs",
     "test:e2e": "playwright test",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:migrate:dry": "tsx scripts/migrate.ts --dry-run",
     "qa:all": "pnpm typecheck && pnpm lint && pnpm stylelint && pnpm test && pnpm test:db:smoke && pnpm build"
   },
   "dependencies": {

@@ -61,7 +61,7 @@ jobs:
           DISABLE_OUTBOUND_SENDS: 'true'
           TURNSTILE_KEYS_ARE_TEST: ${{ vars.TURNSTILE_KEYS_ARE_TEST || 'true' }}
           AUTO_APPROVE_ENABLED: 'false'
-          PUBLIC_SITE_URL: https://rws.workers.dev
+          PUBLIC_SITE_URL: https://rws.manzar298.workers.dev
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA' }}
         run: pnpm build
 
@@ -100,9 +100,9 @@ jobs:
             pnpm exec cf deploy --prebuilt --secrets-file "$SECRETS_FILE" --message "Initial preview ${GITHUB_SHA::7}"
           fi
 
-          UPLOAD_OUT="$(pnpm exec cf workers versions create --prebuilt --secrets-file "$SECRETS_FILE" --message "PR/push preview ${GITHUB_SHA::7}")"
+          UPLOAD_OUT="$(pnpm exec cf workers versions create --prebuilt --secrets-file "$SECRETS_FILE" --message "PR/push preview ${GITHUB_SHA::7}" 2>&1)"
           echo "$UPLOAD_OUT"
-          PREVIEW_URL="$(printf '%s\n' "$UPLOAD_OUT" | grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' | head -n 1 || true)"
+          PREVIEW_URL="$(printf '%s\n' "$UPLOAD_OUT" | grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' | tail -n 1 || true)"
           echo "preview_url=${PREVIEW_URL}" >> "$GITHUB_OUTPUT"
 
       - name: Comment preview URL on open PR
