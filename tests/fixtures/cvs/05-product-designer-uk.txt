@@ -1,0 +1,13 @@
+Hannah Patel
+London, UK
+Senior Product Designer — Design Systems
+
+SUMMARY
+Full-time Senior Product Designer crafting token-based design systems, accessible component libraries, and responsive interfaces.
+
+SKILLS
+Figma, Design Systems, Design Tokens, UI Design, UX Design, Accessibility, CSS, Prototyping, User Research
+
+EXPERIENCE
+Studio Fin — Lead Product Designer (Full-time)
+- Built multi-brand Figma component library and partnered with Astro and React frontend engineers.

@@ -366,6 +366,27 @@ export async function listCategories(db: QueryableDb): Promise<CategoryPublic[]>
   }
 }
 
+export async function listMatchIndexJobs(db: QueryableDb, limit = 150): Promise<JobPublic[]> {
+  const safeLimit = Math.min(Math.max(Math.trunc(limit), 1), 250);
+  try {
+    const res = await db.execute(
+      sql`SELECT id, slug, title, summary, work_type, seniority, skills,
+                 hours_min, hours_max, location_policy, allowed_countries, allowed_regions,
+                 tz_min_offset, tz_max_offset, pay_min, pay_max, currency, pay_period, pay_source,
+                 apply_url, source_url, posted_at, valid_through, approved_at, updated_at,
+                 risk_band, link_checked_at, company_id, company_slug, company_name,
+                 company_domain, company_tier, category_slug, category_name,
+                 source_name, source_kind, source_attribution
+          FROM public.public_jobs
+          ORDER BY posted_at DESC NULLS LAST, approved_at DESC NULLS LAST, id DESC
+          LIMIT ${safeLimit}`,
+    );
+    return res.rows.map(mapJobRow);
+  } catch (err) {
+    throw mapDbError(err);
+  }
+}
+
 export async function listPublicCompanies(
   db: QueryableDb,
   limit = 200,

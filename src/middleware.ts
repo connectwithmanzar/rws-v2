@@ -61,13 +61,45 @@ async function checkAdminRateLimit(
   return row?.allowed !== false;
 }
 
+function isMatchPath(pathname: string): boolean {
+  return pathname === '/match' || pathname === '/match/';
+}
+
+function withMatchPrivacyHeaders(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.set(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data:",
+      "font-src 'self'",
+      "connect-src 'self'",
+      "worker-src 'self' blob:",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+    ].join('; '),
+  );
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export const onRequest = defineMiddleware(async (context, next) => {
   const rawEnv = getRuntimeEnv();
   validateWorkerEnv(rawEnv, ['WORKER_ENV', 'ACCESS_MODE']);
 
   const url = new URL(context.request.url);
   if (!isAdminPath(url.pathname)) {
-    return next();
+    const response = await next();
+    return isMatchPath(url.pathname) ? withMatchPrivacyHeaders(response) : response;
   }
 
   const auth = await authenticateAdminRequest(context.request, rawEnv);

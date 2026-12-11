@@ -9,6 +9,7 @@ import {
   getJobBySlug,
   listCategories,
   listJobs,
+  listMatchIndexJobs,
   listPublicCompanies,
 } from '../../db/public';
 import type {
@@ -19,10 +20,13 @@ import type {
   JobPublic,
   WorkType,
 } from '../../schemas/jobs';
+import { MatchIndexItemSchema, type MatchIndexItem } from '../../schemas/match';
 import type { ClickChannel, ReportInput } from '../../schemas/public-actions';
+import { normalizePayToUsdHourly } from '../match/pay';
 import { getRuntimeEnv } from '../runtime-env';
 import {
   filterPreviewJobs,
+  getAllPreviewJobs,
   getPreviewCompanyBySlug,
   getPreviewJobById,
   getPreviewJobDisposition,
@@ -53,6 +57,61 @@ export async function loadPublicJobs(
   const db = publicDb(rawEnv);
   const data = await listJobs(db, filters);
   return { data, isPreviewSampleFallback: false };
+}
+
+export async function loadMatchIndexRoles(
+  overrideEnv?: RawEnvMap,
+): Promise<{ items: MatchIndexItem[]; isPreviewSampleFallback: boolean }> {
+  const rawEnv = getRuntimeEnv(overrideEnv);
+  const usingFallback = shouldUsePreviewPublicFallback(rawEnv);
+  const sourceJobs = usingFallback
+    ? getAllPreviewJobs()
+    : await listMatchIndexJobs(publicDb(rawEnv), 150);
+
+  const items = sourceJobs.map((job) =>
+    MatchIndexItemSchema.parse({
+      id: job.id,
+      slug: job.slug,
+      title: job.title,
+      summary: job.summary ? job.summary.slice(0, 160) : null,
+      workType: job.workType,
+      seniority: job.seniority,
+      skills: job.skills.slice(0, 12),
+      hoursMin: job.hoursMin,
+      hoursMax: job.hoursMax,
+      locationPolicy: job.locationPolicy,
+      allowedCountries: job.allowedCountries,
+      allowedRegions: job.allowedRegions,
+      tzMinOffset: job.tzMinOffset,
+      tzMaxOffset: job.tzMaxOffset,
+      payMin: job.payMin,
+      payMax: job.payMax,
+      currency: job.currency,
+      payPeriod: job.payPeriod,
+      payUsdHourlyMin: normalizePayToUsdHourly(job.payMin, job.currency, job.payPeriod),
+      payUsdHourlyMax: normalizePayToUsdHourly(job.payMax, job.currency, job.payPeriod),
+      postedAt: job.postedAt,
+      approvedAt: job.approvedAt,
+      linkCheckedAt: job.linkCheckedAt,
+      companyId: job.companyId,
+      companySlug: job.companySlug,
+      companyName: job.companyName,
+      companyTier: job.companyTier,
+      categorySlug: job.categorySlug,
+      categoryName: job.categoryName,
+      sourceName: job.sourceName,
+      sourceKind: job.sourceKind,
+      sourceAttribution:
+        job.sourceAttribution && job.sourceAttribution !== `Found on ${job.sourceName}`
+          ? job.sourceAttribution
+          : null,
+    }),
+  );
+
+  return {
+    items,
+    isPreviewSampleFallback: usingFallback,
+  };
 }
 
 export async function loadPublicCategories(overrideEnv?: RawEnvMap): Promise<CategoryPublic[]> {
