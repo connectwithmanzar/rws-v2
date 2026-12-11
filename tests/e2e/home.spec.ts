@@ -5,8 +5,12 @@ async function measureCobaltViewportRatio(page: Page): Promise<number> {
   const pngBuffer = await page.screenshot({ fullPage: false });
   const base64 = pngBuffer.toString('base64');
   return page.evaluate(async (b64) => {
-    const res = await fetch(`data:image/png;base64,${b64}`);
-    const blob = await res.blob();
+    const raw = atob(b64);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i += 1) {
+      bytes[i] = raw.charCodeAt(i);
+    }
+    const blob = new Blob([bytes], { type: 'image/png' });
     const bitmap = await createImageBitmap(blob);
     const canvas = document.createElement('canvas');
     canvas.width = bitmap.width;

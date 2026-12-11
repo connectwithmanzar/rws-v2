@@ -384,9 +384,15 @@ describe('Admin DB transactions under rws_admin_login role (PGlite)', () => {
       status: 'published',
     });
 
+    await adminExec.query(
+      `INSERT INTO public.job_queue (queue, idempotency_key, payload, status, attempts, max_attempts)
+       VALUES ('vet', 'dead-test-1', '{}'::jsonb, 'dead', 5, 5)`,
+    );
+
     const snap = await fetchAdminSnapshot(adminExec, false);
     expect(snap.calibrationMet).toBe(false);
     expect(snap.referrals.some((r) => r.status === 'published')).toBe(true);
     expect(snap.audit.length).toBeGreaterThanOrEqual(5);
+    expect(snap.deadLetterCount).toBe(1);
   });
 });

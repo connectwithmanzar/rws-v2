@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import StateBlock from '../components/StateBlock.astro';
+import '../styles/pages.css';
+
+Astro.response.status = 500;
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<Base
+  title="Temporary error — Remote Work Syndicate"
+  description="We hit a temporary problem loading this page."
+  noindex={true}
+  zone="app"
+>
+  <div class="shell page-shell">
+    <header class="page-header">
+      <p class="page-eyebrow">Temporary issue</p>
+      <h1 class="page-title">Something went wrong</h1>
+      <p class="page-lead">
+        We hit a temporary issue while loading this page. No data was lost — please try again
+        shortly.
+      </p>
+    </header>
+
+    <h2 class="sr-only">Recovery options</h2>
+    <StateBlock
+      variant="error"
+      title="Unable to complete this request right now"
+      description="Refresh in a moment or head back to the main job search."
+      actionLabel="Browse vetted roles"
+      actionHref="/jobs"
+      secondaryLabel="Go to home"
+      secondaryHref="/"
+      dataState="server-error"
+    />
+  </div>
+</Base>

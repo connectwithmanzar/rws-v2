@@ -185,6 +185,8 @@ export function AdminDraftsView({
         const bodyText = draftBodies[post.id] ?? post.body;
         const isLocked = post.status === 'posted';
         const isBusy = busyId === post.id;
+        const isSoftLaunch = post.id === '91000000-0000-4000-8000-000000000003';
+        const testSuffix = isSoftLaunch ? 'telegram-soft-launch' : post.channel;
         const channelLabel =
           post.channel === 'telegram' ? 'Telegram channel' : 'WhatsApp broadcast';
 
@@ -192,15 +194,17 @@ export function AdminDraftsView({
           <section
             key={post.id}
             className="admin-form-card"
-            data-testid={`draft-card-${post.channel}`}
+            data-testid={`draft-card-${testSuffix}`}
           >
             <div className="admin-header" style={{ alignItems: 'center' }}>
               <div>
                 <p className="admin-header__eyebrow">{channelLabel}</p>
                 <h2 style={{ fontSize: 'var(--fs-lg)' }}>
-                  {post.channel === 'telegram'
-                    ? 'Telegram shortlist draft'
-                    : 'WhatsApp copy-and-post draft'}
+                  {isSoftLaunch
+                    ? 'Telegram soft-launch announcement draft'
+                    : post.channel === 'telegram'
+                      ? 'Telegram shortlist draft'
+                      : 'WhatsApp copy-and-post draft'}
                 </h2>
               </div>
 
@@ -212,7 +216,7 @@ export function AdminDraftsView({
                       ? 'admin-badge--danger'
                       : 'admin-badge--warning'
                 }`}
-                data-testid={`draft-status-${post.channel}`}
+                data-testid={`draft-status-${testSuffix}`}
               >
                 {post.status}
               </span>

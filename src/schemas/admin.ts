@@ -376,6 +376,7 @@ export const AdminSnapshotSchema = z.object({
   autoApproveEnabled: z.boolean(),
   calibrationMet: z.boolean(),
   usingPreviewMockDb: z.boolean(),
+  deadLetterCount: z.number().int().nonnegative().default(0),
 });
 export type AdminSnapshot = z.infer<typeof AdminSnapshotSchema>;
 

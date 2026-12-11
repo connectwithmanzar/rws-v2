@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import StateBlock from '../components/StateBlock.astro';
+import '../styles/pages.css';
+
+Astro.response.status = 404;
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<Base
+  title="Page not found — Remote Work Syndicate"
+  description="The page or listing you requested could not be found."
+  noindex={true}
+  zone="app"
+>
+  <div class="shell page-shell">
+    <header class="page-header">
+      <p class="page-eyebrow">HTTP 404</p>
+      <h1 class="page-title">Page not found</h1>
+      <p class="page-lead">
+        This link may have moved or been removed. Every live role is browsable from the main board.
+      </p>
+    </header>
+
+    <h2 class="sr-only">Suggested actions</h2>
+    <StateBlock
+      variant="empty"
+      title="Nothing lives at this URL"
+      description="Search current hand-vetted remote roles, or try the private on-device role matcher."
+      actionLabel="Browse vetted roles"
+      actionHref="/jobs"
+      secondaryLabel="Match me privately"
+      secondaryHref="/match"
+      dataState="not-found"
+    />
+  </div>
+</Base>

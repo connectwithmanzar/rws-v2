@@ -105,12 +105,33 @@ function createInitialPreviewAlertsState(): PreviewAlertsState {
     createdAt: '2026-12-11T06:05:00.000Z',
   };
 
+  const softLaunchTelegramDraft: AdminChannelPost = {
+    id: makeUuid('91000000', 3),
+    channel: 'telegram',
+    status: 'draft',
+    body: [
+      'Remote Work Syndicate v2 preview is live.',
+      '',
+      'Every listing is hand-vetted against scam signals, verified on its original employer URL, and tagged with hours overlap and pay transparency. Zero accounts required.',
+      '',
+      'Explore roles: https://rws.workers.dev/jobs',
+      'Private CV & 5-question match (on-device): https://rws.workers.dev/match',
+      'Verified referral programs: https://rws.workers.dev/referral-programs',
+    ].join('\n'),
+    jobIds: digestRoles.slice(0, 5).map((r) => r.id),
+    approvedBy: null,
+    approvedAt: null,
+    postedAt: null,
+    externalMessageId: null,
+    createdAt: '2026-12-11T06:10:00.000Z',
+  };
+
   return {
     subscribers: [],
     rateHits: new Map(),
     outbox: [],
     digestIssues: [initialIssue],
-    channelPosts: [telegramDraft, whatsappDraft],
+    channelPosts: [telegramDraft, whatsappDraft, softLaunchTelegramDraft],
     nextIdCounter: 10,
   };
 }

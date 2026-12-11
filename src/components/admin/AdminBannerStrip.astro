@@ -8,6 +8,7 @@ export interface Props {
   usingPreviewMockDb: boolean;
   calibration: CalibrationStatus;
   autoApproveEnabled: boolean;
+  deadLetterCount?: number;
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   usingPreviewMockDb,
   calibration,
   autoApproveEnabled,
+  deadLetterCount,
 } = Astro.props;
 
 const agreementPct =
@@ -76,7 +78,33 @@ const agreementPct =
     <span class="admin-banner__lead tabular">
       Auto-approve is {autoApproveEnabled ? 'ON' : 'OFF'} · {calibration.decisions}/50 calibration
       decisions · {agreementPct} AI agreement · {calibration.humanApprovals}/100 human approvals
+      {
+        typeof deadLetterCount === 'number' && (
+          <>
+            {' '}
+            · <span data-testid="dead-letter-count">{deadLetterCount} dead-letter queue</span>
+          </>
+        )
+      }
     </span>
     <a href="/admin/calibration">Calibration checkpoint</a>
   </div>
+  {
+    typeof deadLetterCount === 'number' && deadLetterCount > 0 && (
+      <div
+        class="admin-banner admin-banner--mock-auth"
+        role="status"
+        data-testid="dead-letter-alert"
+      >
+        <span class="admin-banner__lead tabular">
+          <AlertTriangle size={18} strokeWidth={1.75} aria-hidden="true" />
+          {deadLetterCount} dead-letter queue {deadLetterCount === 1 ? 'job' : 'jobs'} need
+          inspection
+        </span>
+        <span>
+          Check public.job_queue where status = &apos;dead&apos; or attempts &gt;= max_attempts.
+        </span>
+      </div>
+    )
+  }
 </div>

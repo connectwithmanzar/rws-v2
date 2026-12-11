@@ -34,6 +34,10 @@ const turnstileSiteKey =
     : '';
 const turnstileIsTest = String(rawEnv.TURNSTILE_KEYS_ARE_TEST ?? 'true') === 'true';
 
+if (turnstileSiteKey) {
+  Astro.csp?.insertScriptResource('https://challenges.cloudflare.com');
+}
+
 const canonicalUrl = `${siteOrigin}/report`;
 const breadcrumbs = [
   { name: 'Home', url: '/' },

@@ -248,6 +248,7 @@ export async function fetchAdminSnapshot(
       referralsRes,
       auditRes,
       categoriesRes,
+      deadLetterRes,
     ] = await Promise.all([
       fetchCalibrationStatus(exec),
       exec.query(
@@ -334,6 +335,11 @@ export async function fetchAdminSnapshot(
       exec.query(
         `SELECT slug, name FROM public.categories WHERE deleted_at IS NULL ORDER BY sort_order ASC, name ASC`,
       ),
+      exec.query<{ dead_count: number | string }>(
+        `SELECT count(*)::int AS dead_count
+         FROM public.job_queue
+         WHERE status = 'dead' OR (attempts >= max_attempts AND status <> 'done')`,
+      ),
     ]);
 
     const queue = queueRes.rows.map(mapJobRow);
@@ -417,6 +423,7 @@ export async function fetchAdminSnapshot(
       slug: String(c.slug),
       name: String(c.name),
     }));
+    const deadLetterCount = Number(deadLetterRes.rows[0]?.dead_count ?? 0);
 
     return AdminSnapshotSchema.parse({
       queue,
@@ -431,6 +438,7 @@ export async function fetchAdminSnapshot(
       autoApproveEnabled,
       calibrationMet: isCalibrationMet(calibration).met,
       usingPreviewMockDb: false,
+      deadLetterCount,
     });
   } catch (err) {
     throw mapDbError(err);

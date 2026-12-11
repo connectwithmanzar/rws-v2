@@ -740,6 +740,7 @@ export function getPreviewSnapshot(autoApproveEnabled: boolean): AdminSnapshot {
     autoApproveEnabled,
     calibrationMet: isCalibrationMet(cal).met,
     usingPreviewMockDb: true,
+    deadLetterCount: 0,
   };
 }
 

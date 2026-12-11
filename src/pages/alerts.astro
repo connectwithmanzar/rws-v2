@@ -34,6 +34,10 @@ const turnstileSiteKey =
     : '';
 const turnstileIsTest = String(rawEnv.TURNSTILE_KEYS_ARE_TEST ?? 'true') === 'true';
 
+if (turnstileSiteKey) {
+  Astro.csp?.insertScriptResource('https://challenges.cloudflare.com');
+}
+
 const telegramUrl =
   typeof rawEnv.PUBLIC_TELEGRAM_URL === 'string' && rawEnv.PUBLIC_TELEGRAM_URL.startsWith('http')
     ? rawEnv.PUBLIC_TELEGRAM_URL
