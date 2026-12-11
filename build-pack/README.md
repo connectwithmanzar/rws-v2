@@ -16,7 +16,9 @@ Prepared by RWS Product Team, 12 Dec 2026 (IST), for Manzar to run in Grok Build
 | `SECRETS.md` | Every env var and secret by name, with where it lives (no values) |
 | `QA-CHECKLIST.md` | What gets checked on every preview |
 
-## Accounts (created 12 Dec 2026, all free)
-- Neon `rws-prod`: id `holy-union-28826022`, org `org-fragrant-fog-15446526`, Postgres 17, Singapore, database `rws`, owner `rws_owner`. No migrations applied yet.
-- Cloudflare account `b520d1acde1b73d592c7e94b6ff25ce2` (leave Worker `night-owl-cafe` alone).
-- GitHub Actions secrets on rws-v2: `DATABASE_URL_MIGRATE`, `GEMINI_API_KEY`, `RESEND_API_KEY_SEND`, `TELEGRAM_BOT_TOKEN`, `CLOUDFLARE_API_TOKEN`. Variables: `CLOUDFLARE_ACCOUNT_ID`, `NEON_PROJECT_ID`, `AI_DAILY_CAP`, `AI_MODEL`, `AUTO_APPROVE_ENABLED=false`.
+## State on 12 Dec 2026 (IST), before the overnight run
+- GitHub repo `connectwithmanzar/rws-v2`: default branch `main` (README only, never pushed to again), docs on branch `build-pack`.
+- Neon `rws-prod` (`holy-union-28826022`, Singapore, Postgres 17, database `rws`): branches `main` and `preview`; **migrations 0001–0003 applied to both**; login roles `rws_web`, `rws_admin_login`, `rws_worker_login` created with Neon-generated passwords (not superusers, least-privilege verified); smoke test passes on PGlite and read-only grant checks pass on the live database.
+- Cloudflare account `b520d1acde1b73d592c7e94b6ff25ce2` (leave Worker `night-owl-cafe` alone). R2 dropped, KV not used.
+- GitHub Actions secrets and variables are listed by name in `SECRETS.md` (Turnstile uses Cloudflare's always-pass TEST keys; admin auth is `ACCESS_MODE=preview-mock` on previews; sends are off).
+- Still mocked or later: Neon API key, Resend broadcast key/audience/domain, Telegram channel, real Turnstile keys, Cloudflare Access app, `production` environment.

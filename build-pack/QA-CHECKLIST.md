@@ -45,7 +45,7 @@ Result per PR: ✅ pass / ⚠️ pass with notes / ❌ blocked, with screenshots
 | 3 Ingest | 200+ postings on the PR branch, rerun adds 0; Remotive rows wait 24 h and credit Remotive; no full descriptions stored in `jobs` |
 | 4 Rules | All scam fixtures rejected with the right reason; good fixtures < 50; pay-missing non-full-time rejected |
 | 5 AI | Eval ≥ 90% with confusion matrix; injection fixture not obeyed; request bodies contain job text only; cap stops calls at `AI_DAILY_CAP` |
-| 6 Admin | 403 without Access; keyboard-only queue clear; every action has review_actions + admin_audit rows; pay rule blocks approval cleanly |
+| 6 Admin | 403 without a valid Access JWT when `ACCESS_MODE=access`; on previews (`preview-mock`) the red PREVIEW MOCK AUTH banner shows and the app refuses to boot with mock auth in production; keyboard-only queue clear; every action has review_actions + admin_audit rows; pay rule blocks approval cleanly |
 | 7 Calibration | Gate holds at 49 decisions / 94% / 99 approvals; banner says OFF; disagreement CSV downloads |
 | 8 Search | Filters live in the URL and survive reload/back; server-side filtering (check /api/jobs responses are already filtered); /go/{id} logs one click, no IP; /go/bad → 404 |
 | 9 SEO | Unique title + canonical per page; sitemap has only indexable URLs; <3-role pages noindex; expired role → 410; schema validates; **no JobPosting** |
@@ -53,7 +53,7 @@ Result per PR: ✅ pass / ⚠️ pass with notes / ❌ blocked, with screenshots
 | 11 Referrals | Only published programs show; every payout has "Checked on" date + disclosure label; sort not by payout; /go/ref logs and redirects |
 | 12 Alerts | Signup → confirm → digest → one-click unsubscribe works on a test inbox; nothing sends without approval; second send run is a no-op; rate limit on the 6th signup |
 | 13 Landing | Every number is live from the DB or omitted; reduced-motion OK; accent ≤ 10%; empty-DB home still useful |
-| 14 Launch | Security headers present; forced DB error shows generic page; backup in R2 and restore timed; LAUNCH.md complete; DNS untouched |
+| 14 Launch | Security headers present; forced DB error shows generic page; docs/RESTORE.md documents Neon point-in-time restore (no R2); LAUNCH.md complete; DNS untouched |
 
 ## C. Report format back to Manzar
 

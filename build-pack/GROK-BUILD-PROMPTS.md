@@ -45,7 +45,7 @@ Create the production skeleton of RWS v2 so every later chunk lands in a safe, t
 
 DO
 1. Scaffold Astro (latest stable) with TypeScript strict, React integration and @astrojs/cloudflare (Workers + static assets, `output: 'server'` with per-page `prerender` where pages are static). pnpm. Node 22 LTS in .nvmrc.
-2. Copy the provided files into the repo: docs/DESIGN.md, docs/SECRETS.md, docs/QA-CHECKLIST.md, db/migrations/0001_init.sql, 0002_seed_reference.sql, 0003_seed_referral_programs.sql, db/manual/grant_login_roles.sql, db/tests/schema-smoke.test.mjs. Do not edit the SQL.
+2. Copy the provided files into the repo: docs/DESIGN.md, docs/SECRETS.md, docs/QA-CHECKLIST.md, db/migrations/0001_init.sql, 0002_seed_reference.sql, 0003_seed_referral_programs.sql, db/manual/grant_login_roles.sql (reference only: the login roles already exist, never run it), db/tests/schema-smoke.test.mjs. Do not edit the SQL.
 3. src/styles/tokens.css: every CSS variable from DESIGN.md §1–§4 and §7 (fonts, type scale, spacing, radii, shadows, colours, easing, durations). src/styles/base.css: reset, focus ring, skip link, global prefers-reduced-motion rule, body defaults. Self-host Bricolage Grotesque and Figtree latin variable woff2 in public/fonts with font-display: swap.
 4. src/env.ts: zod schemas for server env (all names in SECRETS.md, split into worker-runtime vs actions) and public env (PUBLIC_* only). Fail fast at boot with the missing NAME only. Add a CI test that a PUBLIC_ var can never hold a value matching a secret name.
 5. A minimal layout (SiteHeader, SiteFooter, skip link) and a placeholder home page using tokens only, plus a /styleguide page (noindex) rendering type scale, colours with contrast labels, buttons, inputs, pills and StateBlock in all five states.
@@ -90,8 +90,8 @@ GOAL
 Wire the app to Neon safely: migrations applied by CI, typed queries, one client per DB role, and tests proving the public role can read nothing but the public views.
 
 DO
-1. scripts/migrate.ts: applies db/migrations/*.sql in filename order inside a transaction each, skipping versions already in public.schema_migrations; dry-run flag; refuses to run if a previously applied file's sha256 changed (store hashes in a new migration 0004_migration_hashes.sql that adds a `sha256` column). Uses DATABASE_URL_MIGRATE only.
-2. .github/workflows/migrate.yml: for this overnight run, `workflow_dispatch` + push to `build/v2` only (paths db/migrations/**), job guarded by `if: github.ref == 'refs/heads/build/v2'`, using DATABASE_URL_MIGRATE (see RUN CONTEXT rule E); Manzar moves it to main + Environment `production` after review. Also a PR job (skips cleanly while NEON_API_KEY is missing) that creates a Neon branch from main with NEON_API_KEY/NEON_PROJECT_ID (neondatabase/create-branch-action), applies pending migrations there, runs DB tests, writes that branch's strings as preview secrets, and deletes the branch when the PR closes.
+1. scripts/migrate.ts: applies db/migrations/*.sql in filename order inside a transaction each, skipping versions already in public.schema_migrations (0001–0003 are already there); dry-run flag; refuses to run if a previously applied file's sha256 changed (a new migration 0004_migration_hashes.sql adds a nullable `sha256 text` column; on its first run the runner back-fills NULL hashes of already-applied versions from the repo files, then enforces). Reads DATABASE_URL_MIGRATE (main) or DATABASE_URL_MIGRATE_PREVIEW (preview) from env.
+2. .github/workflows/migrate.yml (RUN CONTEXT rule E): triggers `workflow_dispatch` and push to `build/v2` (paths db/migrations/**, scripts/migrate.ts), job guarded by `if: github.ref == 'refs/heads/build/v2' || github.ref == 'refs/heads/main'`. Steps: apply pending migrations to the Neon `preview` branch first (DATABASE_URL_MIGRATE_PREVIEW), run the DB tests there, then apply to `main` (DATABASE_URL_MIGRATE). 0001–0003 are ALREADY applied to both branches (ledger = `public.schema_migrations`, version = file name without .sql), so the first run must be a no-op for them. New migrations are additive only (no DROP/TRUNCATE/DELETE/destructive ALTER). The per-PR Neon branch job is replaced by the static `preview` branch because NEON_API_KEY does not exist: do not write a create-branch/delete-branch job.
 3. Drizzle: `drizzle-kit pull` against the branch to generate src/db/schema.ts (commit it; it is read-only documentation of the SQL, never used to generate migrations). src/db/clients.ts exports `publicDb()` (DATABASE_URL_PUBLIC), `adminDb()` (DATABASE_URL_ADMIN), and scripts/lib/workerDb.ts (DATABASE_URL_WORKER). Each client is created per request (Workers), uses @neondatabase/serverless, sets a statement timeout and maps any DB error to a generic AppError.
 4. src/db/public.ts: typed query functions over the public views only: listJobs(filters, page), getJobBySlug, getCompanyBySlug, listCategories, listReferralPrograms, plus callers for the definer functions. Filtering happens in SQL (never select-all-then-filter). Parameterised queries only.
 5. src/schemas/*.ts: zod schemas for every function input/output and row shape (JobFilters, JobPublic, Company, ReferralProgram, SubscribeInput, ReportInput, ClickInput).
@@ -261,7 +261,7 @@ GOAL
 Manzar's 15-minute daily workspace at /admin, keyboard-first, behind Cloudflare Access, with every action audit-logged.
 
 DO
-1. Middleware for /admin/* and /api/admin/*: verify the Cf-Access-Jwt-Assertion JWT against CF_ACCESS_TEAM_DOMAIN JWKs and CF_ACCESS_AUD; reject otherwise (403, generic). Actor = the JWT email. Pages are noindex and excluded from the sitemap. CSRF: same-origin check + double-submit token on every POST. Rate limit admin POSTs with rate_limit_hit('admin', …).
+1. Middleware for /admin/* and /api/admin/*: when ACCESS_MODE=access verify the Cf-Access-Jwt-Assertion JWT against CF_ACCESS_TEAM_DOMAIN JWKs and CF_ACCESS_AUD; reject otherwise (403, generic). When ACCESS_MODE=preview-mock (the overnight preview, because the real Access app does not exist yet) accept requests only if WORKER_ENV=preview, use actor `preview-admin@example.invalid`, and render a red "PREVIEW MOCK AUTH" banner on every admin page; env.ts must refuse to boot with preview-mock when WORKER_ENV=production. Test both modes (JWKS and JWT mocked). Actor = the JWT email. Pages are noindex and excluded from the sitemap. CSRF: same-origin check + double-submit token on every POST. Rate limit admin POSTs with rate_limit_hit('admin', …).
 2. Queue tab: roles in status `review`, sorted by risk desc; each card shows title, company + tier + evidence, source + link to the ORIGINAL posting, AI verdict/confidence/flags/evidence quotes, rules flags, our summary (editable), extracted facts (editable), pay rule status. Keys: A approve, E edit, R reject (reason picker using the reject_reason codes), S skip, J/K next/prev, ? help. Approve fails clearly if the pay rule blocks it.
 3. Every action writes review_actions (with ai_agreed true/false vs the AI verdict) and admin_audit (before/after JSON) in the same transaction.
 4. Manual add form: URL + company + fields + summary; runs rules + AI like ingestion, lands in the queue (source = Manual add).
@@ -309,7 +309,7 @@ DO
 1. /admin/calibration: reads the calibration_status view: decisions, agreement %, human approvals; a table of the last 50 decisions where Manzar and the AI disagreed, with links. Clear banner: "Auto-approve is OFF. It can be enabled after 50 reviewed decisions at ≥ 95% agreement."
 2. Enforcement in two places: the vet runner refuses to auto-approve unless AUTO_APPROVE_ENABLED=true AND calibration_status shows decisions ≥ 50 and agreement ≥ 0.95 AND human approvals ≥ 100 (first 100 roles are always human-approved). The admin Sources allow_listed toggle is disabled until the same is true.
 3. Disagreement export (CSV download) so rules or the prompt can be revised; any prompt change must bump prompt_version and pass the 40-item eval.
-4. Seed script for the preview branch only: 30 realistic sample roles marked clearly as SAMPLE (company names "Sample Co 1" etc.), never run against production.
+4. Seed script for the Neon `preview` branch only (uses DATABASE_URL_WORKER_PREVIEW; refuses to run if the host equals the host of DATABASE_URL_WORKER or DATABASE_URL_MIGRATE): 30 realistic sample roles marked clearly as SAMPLE (company names "Sample Co 1" etc.), never run against `main`. Run it from CI on `build/v2` (not via workflow_dispatch).
 5. Demo checklist in docs/CHECKPOINT-DAY7.md: what works, numbers from the preview DB, open issues, go/no-go for days 8–14.
 
 FILES
@@ -605,18 +605,18 @@ Make the preview launch-ready and produce the go/no-go pack. No DNS changes; the
 DO
 1. Security pass: rate limits on subscribe, confirm, unsubscribe, report, click and admin (rate_limit_hit, plus the Workers rate-limiting binding if it is available on the free plan; verify, don't assume). Turnstile on every public form. Security headers: CSP (no inline scripts except hashed Astro islands), HSTS (only once on a real domain), X-Content-Type-Options, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy, frame-ancestors 'none'. CORS: same-origin only for /api. Error pages never leak stack or SQL text (test by forcing a DB error). Dependency audit; gitleaks over full history.
 2. Observability: structured JSON logs (request id, route, status, duration, no PII) via Workers Logs; failed GitHub Action runs notify Manzar by email through GitHub's own notifications; dead-letter count shown on /admin.
-3. Backups: nightly workflow pg_dump (DATABASE_URL_MIGRATE, read-only usage) → gzip → R2 bucket rws-backups with 30-day lifecycle. Run a restore test into a temporary Neon branch and document the steps + timing in docs/RESTORE.md.
+3. Backups (no R2, no dump artifacts, no new vendor): write docs/RESTORE.md covering Neon point-in-time restore on the free plan (history window, how Manzar restores a branch from the console, how to export with pg_dump from a GitHub runner for a manual copy kept off GitHub) and a monthly reminder in docs/LAUNCH.md. Do not create backup workflows that upload data to GitHub artifacts (a public repo's artifacts are public). Do not delete or reset anything to test a restore; document the steps instead.
 4. Accessibility sweep with axe + manual keyboard pass on every page; fix all issues.
 5. Content readiness: ≥ 50 approved roles on production (via the real queue), intros approved, privacy/terms reviewed by Manzar (and a lawyer if he chooses), referral programs he has rechecked published.
 6. docs/LAUNCH.md: go/no-go checklist (every QA-CHECKLIST item with status), rollback plan (`wrangler rollback` to the previous version; DB restore steps), DNS plan for moving to his domain later **marked "needs Manzar's yes; not done"**, the soft-launch Telegram post as a draft in /admin (not posted).
 7. Upgrade triggers documented: Neon CU-hours ≥ 70/100 a month, Resend contacts ≥ 800, Gemini calls hitting the cap 3 days in a row, Workers requests ≥ 70k/day.
 
 FILES
-src/middleware.ts (headers, rate limits), .github/workflows/backup.yml, docs/{RESTORE,LAUNCH}.md, tests/e2e/security.spec.ts, tests/e2e/a11y.spec.ts.
+src/middleware.ts (headers, rate limits), docs/{RESTORE,LAUNCH}.md, tests/e2e/security.spec.ts, tests/e2e/a11y.spec.ts.
 
 CHUNK ACCEPTANCE
 - securityheaders-style check on the preview shows all headers above; forced DB error shows the generic error page.
-- Restore test completed and timed; backup object visible in R2.
+- docs/RESTORE.md written and reviewed against Neon's docs (no restore executed against real data).
 - Full Playwright suite green at 1440 and 390 across every public and admin page, all five states, zero console errors, no overflow, axe clean.
 - docs/LAUNCH.md ready for Manzar's go/no-go. Do not merge to main, deploy production or touch DNS until he says yes.
 

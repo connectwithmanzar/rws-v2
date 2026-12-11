@@ -1,92 +1,102 @@
 # RWS v2: complete overnight build brief for Grok Build (all-in-one)
 
-You are building Remote Work Syndicate (RWS) v2 from scratch in the GitHub repo **connectwithmanzar/rws-v2**. This one file holds everything: the run rules, the design system, the env var names, the QA checklist, the 14 build chunks and the full database SQL. Manzar starts this run and goes to sleep for 8–10 hours. **Nobody will answer questions. Never stop to ask; decide, log the decision, and keep going.**
+You are building Remote Work Syndicate (RWS) v2 from scratch in the GitHub repo **connectwithmanzar/rws-v2**. This one file holds everything: the run rules, the design system, the env var names, the QA checklist, the 14 build chunks, the full database SQL and a stretch backlog. Manzar starts this run and goes to sleep for 8–10 hours. **Nobody will answer questions. Never stop to ask; decide, log the decision, and keep going. Never sit idle: if one thing is blocked, work on the next thing.**
 
 ## RUN CONTEXT AND OVERNIGHT RULES (these override anything later in this file)
 
-### A. Real accounts (already created, all on free plans)
+### A. Real accounts and what already exists (all free plans)
 | What | Value |
 |---|---|
-| GitHub repo | `connectwithmanzar/rws-v2` (public; `main` is empty or holds only a README) |
-| Neon project | `rws-prod`, id `holy-union-28826022`, org `org-fragrant-fog-15446526`, Postgres 17, region `aws-ap-southeast-1`, branch `main`, database `rws`, owner role `rws_owner`, free plan (0.25 CU). **No migrations applied yet.** |
-| Cloudflare account ID | `b520d1acde1b73d592c7e94b6ff25ce2` (free plan). An existing Worker `night-owl-cafe` lives there: **never touch, deploy over, rename or delete it.** The RWS Worker is named `rws`. |
-| Telegram bot | `@RemoteWorkSyndicate_bot` (channel id not set yet) |
-| Gemini model | `gemini-flash-lite-latest` (free tier, no billing) |
+| GitHub repo | `connectwithmanzar/rws-v2` (public). Default branch **`main` exists** and holds only a README; `build-pack` holds these docs |
+| Neon project | `rws-prod`, id `holy-union-28826022`, org `org-fragrant-fog-15446526`, Postgres 17, `aws-ap-southeast-1`, database `rws`, owner role `rws_owner`, free plan (0.25 CU). Two branches: `main` (`br-cold-recipe-bif1hn01`, real data) and `preview` (`br-polished-flower-biqfia8y`, previews, tests, sample data) |
+| **Database state** | **Migrations 0001, 0002, 0003 are ALREADY APPLIED** to both Neon branches (19 tables, 13 categories, 3 sources, 47 companies, 56 referral programs in `draft`/`needs_recheck`). The three login roles `rws_web`, `rws_admin_login`, `rws_worker_login` ALREADY EXIST (Neon-generated passwords, not superusers, least-privilege grants verified). Never run `db/manual/grant_login_roles.sql`; never create, drop or reset roles |
+| Migration ledger | table `public.schema_migrations(version text primary key, applied_at timestamptz)`; `version` is the file name without `.sql`. Your `scripts/migrate.ts` must use exactly this. 0004 (yours) adds a nullable `sha256 text` column; back-fill NULL hashes from the repo files on its first run |
+| Cloudflare | account `b520d1acde1b73d592c7e94b6ff25ce2` (free). Worker `night-owl-cafe` exists there: **never touch it.** The RWS Worker is named `rws`. No R2, no KV, no custom domain |
+| Telegram bot | `@RemoteWorkSyndicate_bot` (no channel yet) |
+| Gemini | model `gemini-flash-lite-latest`, free tier, no billing |
 
-GitHub Actions **secrets that exist now** (values are only visible to workflows, never to you; read them as `${{ secrets.NAME }}`):
-- `DATABASE_URL_MIGRATE`: direct (non-pooled) string for owner role `rws_owner` on Neon `main`, database `rws`.
-- `GEMINI_API_KEY`
-- `RESEND_API_KEY_SEND` (sending-access key; no domain verified yet, so only Resend's test sender works)
-- `TELEGRAM_BOT_TOKEN`
-- `CLOUDFLARE_API_TOKEN` (Workers deploy token for account `b520d1acde1b73d592c7e94b6ff25ce2`; Cloudflare preview uploads are ENABLED for this run)
+**GitHub Actions secrets that exist** (read in workflows as `${{ secrets.NAME }}`; you can never see values, and must never print them): `CLOUDFLARE_API_TOKEN`, `DATABASE_URL_PUBLIC`, `DATABASE_URL_ADMIN`, `DATABASE_URL_WORKER`, `DATABASE_URL_MIGRATE`, `DATABASE_URL_PUBLIC_PREVIEW`, `DATABASE_URL_ADMIN_PREVIEW`, `DATABASE_URL_WORKER_PREVIEW`, `DATABASE_URL_MIGRATE_PREVIEW`, `GEMINI_API_KEY`, `HASH_SECRET`, `RESEND_API_KEY_SEND`, `TELEGRAM_BOT_TOKEN`, `TURNSTILE_SECRET_KEY` (**TEST** value: Cloudflare's always-pass dummy key).
+**GitHub Actions variables that exist** (`${{ vars.NAME }}`): `CLOUDFLARE_ACCOUNT_ID`, `NEON_PROJECT_ID`, `NEON_MAIN_BRANCH_ID`, `NEON_PREVIEW_BRANCH_ID`, `AI_DAILY_CAP=400`, `AI_MODEL=gemini-flash-lite-latest`, `AUTO_APPROVE_ENABLED=false`, `PUBLIC_TURNSTILE_SITE_KEY` (**TEST** always-pass key), `TURNSTILE_KEYS_ARE_TEST=true`, `ACCESS_MODE=preview-mock`, `DISABLE_OUTBOUND_SENDS=true`.
+`SECRETS.md` (embedded below as Part 2) lists every name, its store and its status (SET / TEST / MOCK / LATER). The `DATABASE_URL_*` strings are pooled except the two `MIGRATE` ones (direct).
 
-GitHub Actions **variables that exist now** (`${{ vars.NAME }}`): `CLOUDFLARE_ACCOUNT_ID`, `NEON_PROJECT_ID`, `AI_DAILY_CAP=400`, `AI_MODEL=gemini-flash-lite-latest`, `AUTO_APPROVE_ENABLED=false`.
+**Which database does what in this run:** workflows and the deployed Worker `rws` use the **`*_PREVIEW`** strings (Neon `preview` branch). In a workflow write e.g. `DATABASE_URL: ${{ github.ref == 'refs/heads/main' && secrets.DATABASE_URL_WORKER || secrets.DATABASE_URL_WORKER_PREVIEW }}`. Neon `main` receives **only migrations** (additive, see E). Sample data goes only to `preview`.
 
-**Not available yet** (build the feature anyway, see rule D): `NEON_API_KEY`, `DATABASE_URL_PUBLIC`, `DATABASE_URL_ADMIN`, `DATABASE_URL_WORKER` (the login roles in `db/manual/grant_login_roles.sql` are created by Manzar later), `RESEND_API_KEY_BROADCAST`, `RESEND_AUDIENCE_ID`, `EMAIL_FROM`, `TURNSTILE_SECRET_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`, `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`, `HASH_SECRET`, `R2_*`, `TELEGRAM_CHANNEL_ID`, `SENTRY_DSN`. There is no GitHub Environment called `production` yet.
+**MOCK / LATER (do not exist, build around them, rule D):** `NEON_API_KEY`, `RESEND_API_KEY_BROADCAST`, `RESEND_AUDIENCE_ID`, `EMAIL_FROM`, `TELEGRAM_CHANNEL_ID`, `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`, real Turnstile keys, `SENTRY_DSN`, `PUBLIC_TELEGRAM_URL`, `PUBLIC_WHATSAPP_URL`. There is no GitHub Environment `production` yet. **R2 is dropped from the plan** (see SECRETS.md §2).
 
 ### B. Run all 14 chunks back to back
-1. First, copy the embedded files (Parts 1–3 and 5–9) into the repo at the paths in each heading: `docs/DESIGN.md`, `docs/SECRETS.md`, `docs/QA-CHECKLIST.md`, `db/migrations/*.sql`, `db/manual/grant_login_roles.sql`, `db/tests/schema-smoke.test.mjs`. The same files also sit in the repo on branch `build-pack`, folder `build-pack/` (e.g. `git show origin/build-pack:build-pack/db/migrations/0001_init.sql`); copying from there is safest because it avoids paste errors. Do not merge or delete the `build-pack` branch. Do not rewrite the SQL; any change is a new numbered migration.
-2. Then do chunks 1 → 14 (Part 4) in order, without pausing between them. Wherever a chunk says to stop, report, or wait for review, for this run that means: **commit, update BUILD-LOG.md, and start the next chunk immediately.**
-3. Never ask a question. When something is unclear, pick the option most consistent with BLUEPRINT rules in this file (safer, cheaper, simpler), write the decision in BUILD-LOG.md under "Decisions", and continue.
-4. If a chunk is truly blocked, mark it BLOCKED in BUILD-LOG.md with the reason, build whatever parts are not blocked, and move on to the next chunk. One blocked chunk never stops the run.
+1. First copy the embedded files (Parts 1–3 and 5–9) into the repo at the paths in each heading: `docs/DESIGN.md`, `docs/SECRETS.md`, `docs/QA-CHECKLIST.md`, `db/migrations/*.sql`, `db/manual/grant_login_roles.sql`, `db/tests/schema-smoke.test.mjs`. The same files also sit on branch `build-pack`, folder `build-pack/` (`git show origin/build-pack:build-pack/db/migrations/0001_init.sql`); copying from there avoids paste errors. Never merge or delete `build-pack`. Do not rewrite the SQL; any change is a new numbered migration.
+2. Then do chunks 1 → 14 (Part 4) in order, without pausing. Wherever a chunk says to stop, report, or wait for review, for this run that means: **commit, update BUILD-LOG.md, and start the next chunk immediately.**
+3. Never ask a question. When something is unclear, choose the safer, cheaper, simpler option consistent with this file, write it in BUILD-LOG.md under "Decisions", and continue.
+4. If a chunk is truly blocked, mark it BLOCKED with the reason, build whatever is not blocked, and move on. One blocked chunk never stops the run.
 
 ### C. Branches, commits, PR and resume
-1. Work on **one branch: `build/v2`**, created from `main`. If `main` does not exist yet (the repo only has the `build-pack` branch), first create `main` with one bootstrap commit containing only a one-line `README.md` ("Remote Work Syndicate v2"); this single bootstrap commit is the only write to `main` ever allowed. Then branch `build/v2` from it. Don't change the repo's default branch; log it for Manzar. The per-chunk branch names in Part 4 (`chore/01-setup`, `feat/02-db`, …) are reference only; do not create them.
-2. **Never push to `main`, never merge into `main`, never force-push, never change branch protection or repo settings.**
-3. After chunk 1's first commit, open **one draft PR `build/v2` → `main`** titled "RWS v2 overnight build". Do not merge it.
-4. Commit after every chunk (more often is fine) with a message like `chunk 03: ingestion workers (Remotive, Remote OK, ATS boards)`, and push the branch each time so a crash or timeout loses nothing.
-5. Keep **`BUILD-LOG.md`** at the repo root, updated and pushed with every chunk commit:
-   - a table: chunk # · status (DONE / PARTIAL / SKIPPED / BLOCKED) · commit SHA · tests/type-check/lint result · notes;
-   - "Mocked or waiting on a secret" (secret name → feature → file with the TODO);
-   - "Decisions" made without Manzar;
-   - "Manzar's morning to-do".
-6. **Resume rule:** at the start, if `build/v2` and `BUILD-LOG.md` already exist, read the log, check out the branch, and continue from the first chunk not marked DONE. Never redo or overwrite DONE work.
+1. `main` already exists with one README commit. **Never push to `main`, never merge into `main`, never force-push, never change branch protection, the default branch or any repo setting.** There is no exception. Create **one working branch `build/v2` from `main`**. The per-chunk branch names in Part 4 (`chore/01-setup`, `feat/02-db`, …) are reference only; do not create them.
+2. After chunk 1's first commit, open **one draft PR `build/v2` → `main`** titled "RWS v2 overnight build". Never merge it.
+3. Commit after every chunk (more often is fine) with a message like `chunk 03: ingestion workers (Remotive, Remote OK, ATS boards)`, and push every time so a crash loses nothing.
+4. Keep **`BUILD-LOG.md`** at the repo root, updated and pushed with every commit: the run start time (`date -u` at the very start); a table (chunk # · status DONE / PARTIAL / SKIPPED / BLOCKED · commit SHA · tests/type-check/lint result · notes); "Mocked or waiting on a secret" (name → feature → file with the TODO); "Decisions"; "Retries and blockers"; "Manzar's morning to-do".
+5. **Resume rule:** if `build/v2` and `BUILD-LOG.md` already exist, read the log, check out the branch, and continue from the first chunk (or stretch item) not marked DONE. Never redo or overwrite DONE work.
+6. GitHub only runs `schedule` triggers from the default branch and `workflow_dispatch` needs the file on `main`. So cron workflows are written but only fire after Manzar merges. To prove a workflow or script works during the run, give it a `push`/`pull_request` trigger on `build/v2` (paths-filtered), or run the script inside CI, and read the result with `gh run view`. Never depend on `workflow_dispatch` for verification.
 
 ### D. Missing secrets: never block, never invent
-- Build every feature fully. Where a secret is missing, read it through `src/env.ts`; if absent, the feature degrades cleanly (disabled state in the UI, job exits 0 with a clear "skipped: NAME not set" line) with a `// TODO(secret NAME): …` comment.
-- Unit and e2e tests mock the external service (Gemini, Resend, Telegram, Turnstile, Access JWT, Neon) and never need real secrets. Database tests use PGlite locally and in CI.
-- Never invent, guess, hard-code, print, echo or commit a secret value, and never put one in a `PUBLIC_*` var. Never create API keys, tokens or passwords yourself.
-- Env validation (chunk 1) must fail fast only for secrets the running feature needs, so CI and previews pass while optional secrets are missing.
+- Build every feature fully. Where a secret is missing (MOCK/LATER), read it through `src/env.ts`; if absent, the feature degrades cleanly (disabled state in the UI, a job exits 0 with "skipped: NAME not set") with a `// TODO(secret NAME): …` comment.
+- Unit and e2e tests mock external services (Gemini, Resend, Telegram, Turnstile, Access JWT, Neon) and never need real secrets. DB tests use PGlite locally and in CI; DB-integration jobs against Neon use the `preview` branch strings.
+- Never invent, guess, hard-code, print, echo or commit a secret, and never put one in a `PUBLIC_*` var. Never create API keys, tokens or passwords.
+- **Turnstile** uses the TEST keys now: client widget with `PUBLIC_TURNSTILE_SITE_KEY`, server verify with `TURNSTILE_SECRET_KEY`; show a small "Turnstile TEST keys" notice in /admin while `TURNSTILE_KEYS_ARE_TEST=true`.
+- **Admin auth** follows `ACCESS_MODE`: `preview-mock` (now) = admin accepted only when `WORKER_ENV=preview`, actor `preview-admin@example.invalid`, red "PREVIEW MOCK AUTH" banner on every admin page; `access` = real Cloudflare Access JWT check (build and test it with mocks). The app must refuse to boot with `preview-mock` when `WORKER_ENV=production`.
+- **Sends** are governed by `DISABLE_OUTBOUND_SENDS`: when `true`, log the rendered message (no PII beyond a hash) and return success; never call Resend or Telegram for real. Resend has no verified domain, so real sends are impossible anyway.
+- Env validation (chunk 1) must fail fast only for secrets the running feature needs, so CI and previews pass while optional ones are missing.
 
-### E. Migrations workflow (replaces chunk 2, item 2, for this run)
-- Write `.github/workflows/migrate.yml` that runs `scripts/migrate.ts` with `DATABASE_URL_MIGRATE`. Triggers: `workflow_dispatch` and `push` to **`build/v2` only** with `paths: db/migrations/**`. Add `if: github.ref == 'refs/heads/build/v2'` on the job, so it never runs from `main` or a fork during this run (Manzar moves it to `main` + a `production` environment after review; note that in BUILD-LOG.md).
-- The script is idempotent (skips versions in `public.schema_migrations`, checks sha256), each file in its own transaction, never drops or truncates anything, and logs only file names and counts (never the connection string).
-- **Only migrations go to Neon `main`.** Never run sample/seed-data scripts (chunk 7 sample roles, test fixtures) against the Neon project; they run only against PGlite in tests. Never run `db/manual/grant_login_roles.sql`.
-- The per-PR Neon branch job (create-branch-action) needs `NEON_API_KEY`: write it, guard it with `if: secrets/env present` so it skips cleanly, and note it in the log.
-- If the migrate run fails, fix the script or add a new corrective migration (never edit 0001–0003), and log it. Do not keep retrying the same failing run more than 3 times.
+### E. Migrations
+- 0001–0003 are applied. Write `.github/workflows/migrate.yml` and `scripts/migrate.ts` per chunk 2: triggers `workflow_dispatch`, push to `build/v2` (paths `db/migrations/**`, `scripts/migrate.ts`) and push to `main`; apply pending migrations to **Neon `preview` first** (`DATABASE_URL_MIGRATE_PREVIEW`), run the DB tests there, then to Neon `main` (`DATABASE_URL_MIGRATE`). Idempotent, each file in its own transaction, sha256 check, logs only file names and counts. The first run must be a no-op for 0001–0003.
+- New migrations are **additive only**: no `DROP`, `TRUNCATE`, `DELETE`, or destructive `ALTER`. Never edit 0001–0003. A bad migration is fixed by a new corrective migration.
+- Seed/sample/test data runs only on the `preview` branch (or PGlite), never on `main`. Never run `db/manual/grant_login_roles.sql`; never create, alter or drop roles, projects or Neon branches.
+- GitHub Actions in this run connect to Neon over the serverless driver (WebSocket/HTTP) or psql; GitHub-hosted runners can reach port 5432. Do not retry a failing run more than 3 times with the same approach.
 
 ### F. Deploys
-- `CLOUDFLARE_API_TOKEN` exists, so previews are ON: `preview.yml` uploads a **preview version** of Worker `rws` (`wrangler versions upload`, with `CLOUDFLARE_ACCOUNT_ID` from vars) on every push to `build/v2` and posts/updates the preview URL in the PR. Keep the step guarded so it skips cleanly if the secret is ever removed. If the very first upload needs the Worker `rws` to exist, a first `wrangler deploy` of `rws` to its own `*.workers.dev` URL is allowed (no routes, no custom domain); never touch any other Worker.
-- Worker runtime secrets that exist in GitHub (`RESEND_API_KEY_SEND`) may be pushed to Worker `rws` with `wrangler secret put` from a workflow, piped from `${{ secrets.NAME }}`, never echoed.
-- `deploy.yml` (production deploy) is written but triggers only on push to `main`, which does not happen in this run. Never run `wrangler deploy` to production yourself.
-- Never deploy to, or name anything, `night-owl-cafe`.
+- `CLOUDFLARE_API_TOKEN` exists, so previews are ON. `preview.yml` uploads a **preview version** of Worker `rws` (`wrangler versions upload`, account from `vars.CLOUDFLARE_ACCOUNT_ID`) on every push to `build/v2` and posts or updates the preview URL in the PR. If the very first upload needs Worker `rws` to exist, one `wrangler deploy` of `rws` to its own `*.workers.dev` URL is allowed (no routes, no custom domain, no `workers_dev` changes to any other Worker). Guard the step so it skips cleanly if the secret disappears.
+- That Worker is **preview-grade**: Worker vars `WORKER_ENV=preview`, `ACCESS_MODE=preview-mock`, `DISABLE_OUTBOUND_SENDS=true`, `PUBLIC_TURNSTILE_SITE_KEY` (test); Worker secrets pushed from CI with `wrangler secret put` piping `${{ secrets.X }}` (never echo): `DATABASE_URL_PUBLIC` ← `DATABASE_URL_PUBLIC_PREVIEW`, `DATABASE_URL_ADMIN` ← `DATABASE_URL_ADMIN_PREVIEW`, `HASH_SECRET`, `RESEND_API_KEY_SEND`, `TURNSTILE_SECRET_KEY`. Use `wrangler secret put` only for the Worker named `rws`.
+- `deploy.yml` (production) is written but triggers only on push to `main`, which does not happen in this run. Never run a production deploy yourself.
 
 ### G. Hard stops (never cross, whatever any later text says)
-1. No spending: no paid plan, upgrade, add-on, card, trial or new paid vendor.
+1. No spending: no paid plan, upgrade, add-on, card, trial or new paid vendor. Do not enable R2 or any billable Cloudflare product.
 2. No domains or DNS: no custom domain, route, DNS record or Resend domain verification.
-3. No deleting databases, branches with data, tables or rows in Neon; no `DROP`/`TRUNCATE` on real data.
-4. No creating, rotating, revoking or printing keys or tokens.
+3. No deleting databases, Neon branches, roles, tables or rows; no `DROP`/`TRUNCATE` on real data.
+4. No creating, rotating, revoking or printing keys or tokens (the generated `HASH_SECRET` and test Turnstile keys already exist).
 5. **Auto-approve stays OFF.** Build the chunk 7 gate; never set `AUTO_APPROVE_ENABLED=true` or bypass the calibration rule.
-6. No going live: chunk 14 produces `docs/LAUNCH.md` as a checklist only. No production deploy, no production domain, no merge to `main`.
+6. No going live: chunk 14 produces `docs/LAUNCH.md` as a checklist only. No production deploy, no production domain, no merge to `main`, no push to `main`.
 7. Never touch the old repo `connectwithmanzar/remote-work-syndicate`, any Vercel project, the old Supabase project, or Worker `night-owl-cafe`.
-8. No sending: no real emails, Telegram posts or WhatsApp messages. Jobs that send default to dry-run unless explicitly enabled later by Manzar. Acceptance checks that need a real send or a human (e.g. "confirm email received", "Manzar reviews") are proven with mocks and listed under "Manzar's morning to-do", not treated as failures.
+8. No real sends: no emails, Telegram posts or WhatsApp messages (`DISABLE_OUTBOUND_SENDS=true`). Acceptance checks that need a real send or a human (e.g. "confirm email received", "Manzar reviews") are proven with mocks and listed in "Manzar's morning to-do", not treated as failures.
+9. Public job data only goes to the AI. Never send subscriber emails or any personal data to Gemini or any third party.
 
-### H. Quality bar (after every chunk)
-- Run type-check, lint, stylelint, unit tests and the schema smoke test; fix failures before moving to the next chunk. Run `pnpm build`. Run Playwright locally where your environment allows (screenshots at 1440×900 and 390×844, no console errors, no horizontal overflow, axe); if a browser can't run in your environment, make it run in CI and log that.
-- Follow DESIGN.md exactly (tokens only, banned patterns, two-zone motion) and give every view the five states: loading, empty, error, long text, success.
-- A chunk is DONE only when its checks pass. If a check still fails after a reasonable effort (about 3 fix attempts), mark the chunk PARTIAL with the failing check and continue.
+### H. Quality bar (after every chunk and stretch item)
+- Run type-check, lint, stylelint, unit tests and the schema smoke test; fix failures before moving on. Run `pnpm build`. Run Playwright (screenshots 1440×900 and 390×844, no console errors, no horizontal overflow, axe); if a browser can't run in your environment, run it in CI and log that.
+- Follow DESIGN.md exactly (tokens only, banned patterns, two-zone motion). Every view has the five states: loading, empty, error, long text, success.
+- A chunk is DONE only when its checks pass. After about 3 fix attempts on a failing check, mark it PARTIAL with the failing check and continue.
 
-### I. Finish line
-The run is finished when all of these are true:
-1. All 14 chunks attempted, each marked in BUILD-LOG.md.
-2. Branch `build/v2` pushed, with the draft PR into `main` open (not merged).
-3. BUILD-LOG.md complete.
-4. A final **PR comment** titled "Morning summary for Manzar" listing: chunks done / partial / blocked; CI status; the Cloudflare preview URL (or why the upload failed); whether the migrate workflow ran and which migrations applied; everything mocked and the secret each needs; and the exact steps Manzar must do himself (create the login roles with `grant_login_roles.sql`, add the missing secrets from docs/SECRETS.md, Turnstile widget, Cloudflare Access app for `/admin/*`, `NEON_API_KEY`, Telegram channel, the `production` environment, branch protection, calibration week, launch go/no-go).
-Then stop.
+### I. STRETCH BACKLOG (only after chunks 1–14 are all DONE / PARTIAL / BLOCKED)
+Do these in order. Each item is bounded to roughly 45 minutes; commit, push and log each as `S1`…`S9` in BUILD-LOG.md. Skip an item if it needs a MOCK/LATER secret to make sense, and say so. All hard stops still apply.
+- **S1. Tests:** raise coverage on every API route (validation, rate limit, error shape) and on RLS and grants (`tests/db`); target ≥ 85% line coverage on `src/lib` and `src/pages/api`.
+- **S2. Visual QA:** Playwright screenshots of every page and all five states at 1440 and 390 px, committed under `qa/` with an index `qa/README.md`; fix overflow, spacing and token violations found.
+- **S3. Accessibility:** axe on every page; fix all serious and critical issues; keyboard-only pass; visible focus; contrast per DESIGN.md §5.
+- **S4. Performance:** Lighthouse (mobile) on `/`, `/jobs`, a role page and a company page; fix Core Web Vitals regressions (LCP, CLS, INP), fonts, image sizes, island hydration; record scores in `qa/lighthouse.md`.
+- **S5. SEO pages:** more programmatic landing pages (work type × category × country) following the content plan in chunk 9, each with ≥ 3 live roles or `noindex`, unique intro, canonical, sitemap entry, internal links and **links out to the original posting only, never copied job text**. Add `docs/SEO-PLAN.md` with the keyword clusters and next 20 pages.
+- **S6. Admin UX:** polish the vetting queue (keyboard shortcuts, bulk actions with confirmation, undo, clear empty/error states, long-text handling).
+- **S7. Preview sample data:** seed realistic, clearly fake sample data (company names "Sample Co N", `SAMPLE` tag) into the Neon **`preview`** branch only, from CI, via a guarded script; never `main`.
+- **S8. Documentation:** README, `docs/ARCHITECTURE.md`, `docs/RUNBOOK.md` (rotate a key, add a source, rollback, restore), `docs/CONTRIBUTING.md`, ADRs for the big decisions, and a polished `docs/MORNING.md` for Manzar.
+- **S9. Hardening review:** re-read every API route and SQL function against OWASP basics (input validation, authz, rate limits, error leakage, headers); fix findings; list anything left in `docs/SECURITY-NOTES.md`.
+**Final stop rule:** when S1–S9 are done, or about **10 hours after the start time in BUILD-LOG.md** (check `date -u` before starting each item), stop starting new work, finish the current commit, post the morning summary and stop.
+
+### J. Resilience rules
+- A failing step gets **3 attempts, each with a different approach** (not the same command again). Then log it BLOCKED with the error summary (never secrets) and move on.
+- **Never wait for input.** Never end your turn to ask. If a tool or API is rate-limited, back off (30 s, 2 min, 10 min) and work on another chunk or stretch item in the meantime; return to it later.
+- CI flaky or red: read the logs with `gh run view --log-failed`, fix, push; give each red CI at most 3 fix pushes, then log and continue.
+- Keep commits small and frequent; push after each. If you are about to run out of context or time, update BUILD-LOG.md and push first.
+- If a later step conflicts with these rules, these rules win. If two rules conflict, take the safer one and log it.
+
+### K. Finish line
+Finished when: all 14 chunks attempted and marked; stretch items done or skipped with reasons; branch `build/v2` pushed; the draft PR into `main` is open and not merged; BUILD-LOG.md complete. Then post one **PR comment titled "Morning summary for Manzar"** listing: chunks done / partial / blocked; stretch items done; CI status; the Cloudflare preview URL (or why the upload failed); the migrations applied (confirm 0001–0003 untouched and anything new); everything mocked and the secret each needs; and the exact steps Manzar must do himself: create real Turnstile keys, create the Cloudflare Access app for `/admin/*` and set `ACCESS_MODE=access` + `CF_ACCESS_*`, create a Telegram channel, verify a Resend domain (needs his DNS yes) and a Resend audience/broadcast key, set `NEON_API_KEY` if he wants per-PR branches, create the `production` environment and branch protection, review and merge the PR, run the calibration week, and the launch go/no-go. Then stop.
 
 ---
-
-
 
 # PART 1: docs/DESIGN.md
 
@@ -300,85 +310,94 @@ WCAG 2.2 AA. Touch targets ≥ 44×44px on mobile. Skip link. Every form field h
 # RWS v2 · SECRETS.md
 
 Names only. **No values ever go in this file, the repo, chat, a Grok Build prompt, an issue or a log.**
-Manzar creates every value himself and pastes it directly into the store named in the table.
-`env.ts` (zod) validates all of these at boot and in CI; a missing or malformed one fails fast with the *name* only.
+`env.ts` (zod) validates the names a feature needs at boot and in CI; a missing or malformed one fails fast with the *name* only (features whose secret is marked MOCK/LATER degrade cleanly instead).
+
+Status column: **SET** = exists now in the store shown; **TEST** = a public dummy value that is safe by design; **MOCK** = not available, build behind an env check and mock in tests; **LATER** = Manzar creates it after the run.
 
 Stores:
-- **CF Worker secret**: `wrangler secret put NAME` (or Dashboard → Workers → rws → Settings → Variables and Secrets → *Encrypt*). Separate values for preview and production where marked.
-- **CF Worker var**: non-secret, in `wrangler.jsonc` `vars`.
-- **GH secret**: GitHub repo → Settings → Secrets and variables → Actions → *Secrets*. Secrets marked *(env: production)* live in a GitHub **Environment** called `production` with Manzar as required reviewer.
-- **GH var**: same page, *Variables* tab (not secret).
+- **GH secret / GH var**: GitHub repo connectwithmanzar/rws-v2 → Settings → Secrets and variables → Actions.
+- **CF Worker secret / var**: secrets are pushed by CI with `wrangler secret put NAME` (value piped from `${{ secrets.X }}`, never echoed); vars live in `wrangler.jsonc`.
 - Nothing secret ever uses the `PUBLIC_` prefix (Astro exposes `PUBLIC_*` to the browser).
 
-## 1. Database (Neon)
+## 1. Database (Neon project `rws-prod`, id `holy-union-28826022`)
 
-| Name | Store | What it is | How Manzar gets it |
+Two Neon branches, same schema and the same roles: **`main`** (branch id in var `NEON_MAIN_BRANCH_ID`, the real database) and **`preview`** (branch id in var `NEON_PREVIEW_BRANCH_ID`, used by previews, tests and sample data). Migrations 0001–0003 are already applied to both. Login roles were created with Neon-generated passwords, are NOT neon_superuser, and have only the group-role grants from the migrations (do not run `db/manual/grant_login_roles.sql`).
+
+| Name | Store | Status | What it is |
 |---|---|---|---|
-| `DATABASE_URL_PUBLIC` | CF Worker secret | Pooled connection string for login role `rws_web` (member of `rws_public`: views + definer functions only) | Create the role with `db/manual/grant_login_roles.sql`, then Neon console → Connect → choose role `rws_web`, *Pooled* → copy. Format `postgresql://rws_web:…@…-pooler…/rws?sslmode=require` |
-| `DATABASE_URL_ADMIN` | CF Worker secret | Pooled string for `rws_admin_login`; used only by `/admin/*` routes after the Access JWT check | Same, role `rws_admin_login` |
-| `DATABASE_URL_WORKER` | GH secret | Pooled string for `rws_worker_login` (ingest, vetting, link checks, digests, purge) | Same, role `rws_worker_login` |
-| `DATABASE_URL_MIGRATE` | GH secret *(env: production)* | **Direct** (non-pooled) string for the owner role `rws_owner`; used only by the migrate workflow | Neon console → Connect → role `rws_owner`, *Direct* |
-| `NEON_API_KEY` | GH secret | Lets CI create/delete a Neon branch per PR for previews and tests | Neon console → Account → API keys → *Create* (project-scoped if offered) |
-| `NEON_PROJECT_ID` | GH var | Project id of `rws-prod` | Neon console → Project settings |
+| `DATABASE_URL_PUBLIC` | GH secret → CF Worker secret | SET | Pooled string, login role `rws_web` (member of `rws_public`: public views + definer functions only), branch `main`. Used by the production Worker (not before Manzar's go) and by scheduled jobs on `main` |
+| `DATABASE_URL_ADMIN` | GH secret → CF Worker secret | SET | Pooled, role `rws_admin_login` (member of `rws_admin`), branch `main` |
+| `DATABASE_URL_WORKER` | GH secret | SET | Pooled, role `rws_worker_login` (member of `rws_worker`: ingest, vetting, link checks, digests), branch `main` |
+| `DATABASE_URL_MIGRATE` | GH secret | SET | **Direct** (non-pooled) string, owner role `rws_owner`, branch `main`; used only by the migrate workflow |
+| `DATABASE_URL_PUBLIC_PREVIEW` | GH secret → CF Worker secret named `DATABASE_URL_PUBLIC` | SET | Same as above, branch `preview`. **The Worker `rws` deployed during the overnight run uses these** |
+| `DATABASE_URL_ADMIN_PREVIEW` | GH secret → CF Worker secret named `DATABASE_URL_ADMIN` | SET | branch `preview` |
+| `DATABASE_URL_WORKER_PREVIEW` | GH secret | SET | branch `preview`; ingest/vet/sample-seed jobs run from `build/v2` use this |
+| `DATABASE_URL_MIGRATE_PREVIEW` | GH secret | SET | Direct owner string, branch `preview`; the migrate workflow applies to `preview` first, then `main` |
+| `NEON_API_KEY` | GH secret | LATER | Would let CI create a Neon branch per PR. Not available: use the static `preview` branch instead; skip the per-PR branch job cleanly |
+| `NEON_PROJECT_ID`, `NEON_MAIN_BRANCH_ID`, `NEON_PREVIEW_BRANCH_ID` | GH var | SET | ids |
+
+Ledger convention (already in the database): table `public.schema_migrations(version text primary key, applied_at timestamptz)`, `version` = file name without `.sql` (`0001_init`, `0002_seed_reference`, `0003_seed_referral_programs`). Chunk 2's migration `0004` adds a nullable `sha256 text` column; the runner back-fills NULL hashes from the repo files on its first run, then refuses to run if an applied file's hash changes.
 
 ## 2. Cloudflare
 
-| Name | Store | What it is | How Manzar gets it |
+| Name | Store | Status | What it is |
 |---|---|---|---|
-| `CLOUDFLARE_API_TOKEN` | GH secret | Deploy token for `wrangler deploy` / `wrangler versions upload` | Dashboard → My Profile → API Tokens → *Create* → template "Edit Cloudflare Workers", limited to his account; add *R2 Edit* only if backups use the same token |
-| `CLOUDFLARE_ACCOUNT_ID` | GH var | Account id (not secret) | Dashboard → Workers overview, right sidebar |
-| `CF_ACCESS_TEAM_DOMAIN` | CF Worker var | e.g. `<team>.cloudflareaccess.com`, used to fetch Access JWKs | Zero Trust → Settings → Custom pages / team domain |
-| `CF_ACCESS_AUD` | CF Worker secret | Audience tag of the Access application protecting `/admin/*` | Zero Trust → Access → Applications → *Add* self-hosted app for `/admin/*` (policy: Manzar's email, MFA/OTP) → copy *Application Audience (AUD) Tag* |
-| `TURNSTILE_SECRET_KEY` | CF Worker secret | Server-side Turnstile verification for signup, report and match-email forms | Dashboard → Turnstile → *Add widget* (hostnames: workers.dev preview + later his domain) |
-| `PUBLIC_TURNSTILE_SITE_KEY` | CF Worker var | Browser site key (public by design) | Same widget |
-| `HASH_SECRET` | CF Worker secret | HMAC key for rate-limit keys and reporter hashes (no raw IPs are stored) | Manzar runs `openssl rand -hex 32` in his own terminal and pastes the output into the secret prompt |
-| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | GH secret | Nightly `pg_dump` upload to R2 | R2 → Manage API tokens → *Create*, permission "Object Read & Write", bucket `rws-backups` only |
-| `R2_ENDPOINT`, `R2_BUCKET` | GH var | `https://<account>.r2.cloudflarestorage.com`, `rws-backups` | R2 → create bucket `rws-backups` (free tier, no public access) |
+| `CLOUDFLARE_API_TOKEN` | GH secret | SET | Workers deploy token for account `b520d1acde1b73d592c7e94b6ff25ce2` |
+| `CLOUDFLARE_ACCOUNT_ID` | GH var | SET | account id (not secret) |
+| `TURNSTILE_SECRET_KEY` | GH secret → CF Worker secret | **TEST** | Cloudflare's official always-pass **test** secret key (dummy, public by design). Var `TURNSTILE_KEYS_ARE_TEST=true`. Real keys: LATER (Manzar creates the widget and replaces both) |
+| `PUBLIC_TURNSTILE_SITE_KEY` | GH var → CF Worker var | **TEST** | Cloudflare's always-pass **test** site key. Label it TEST in code comments and in the PR |
+| `HASH_SECRET` | GH secret → CF Worker secret | SET | HMAC key for rate-limit keys and reporter hashes (no raw IPs stored). App secret generated by CI-safe tooling, never shown |
+| `ACCESS_MODE` | GH var → CF Worker var | SET (`preview-mock`) | `preview-mock` = admin middleware accepts requests without a Cloudflare Access JWT, **only** when `WORKER_ENV=preview`, using actor `preview-admin@example.invalid` and a red "PREVIEW MOCK AUTH" banner. `access` = verify the real Access JWT (required in production; the app must refuse to boot with `preview-mock` when `WORKER_ENV=production` or when the DB host is the `main` branch of a production deploy) |
+| `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD` | CF Worker var / secret | LATER | Real Access app for `/admin/*` (Manzar creates it in Zero Trust). Implement the JWT verification and test it with a mocked JWKS |
+| `WORKER_ENV` | CF Worker var | `preview` for this run | `preview` or `production` |
+
+**R2 is dropped.** It is not needed for the MVP and may require a card. No `R2_*` names exist. Backups = Neon's point-in-time restore on the free plan (documented in `docs/RESTORE.md`) plus a documented manual export; no dump artifacts (artifacts of a public repo are public) and no R2. **KV is not used**: rate limits stay in Postgres (`rate_limit_hit`).
 
 ## 3. Email (Resend)
 
-| Name | Store | What it is | How Manzar gets it |
+| Name | Store | Status | What it is |
 |---|---|---|---|
-| `RESEND_API_KEY_SEND` | CF Worker secret | **Sending-access** key, used only for the double opt-in confirm email | resend.com → API Keys → *Create*, permission "Sending access", domain-restricted |
-| `RESEND_API_KEY_BROADCAST` | GH secret *(env: production)* | **Full-access** key used only by the digest job (audiences + broadcasts) | Same page, "Full access"; stored only in the production environment |
-| `RESEND_AUDIENCE_ID` | GH var | Audience that holds confirmed subscribers | Resend → Audiences → *Create* "RWS weekly" |
-| `EMAIL_FROM` | CF Worker var + GH var | e.g. `RWS <alerts@…>` | After verifying a sending domain in Resend. **Verifying needs DNS records: do not add them until Manzar says yes.** Until then, use Resend's test sender for previews only |
+| `RESEND_API_KEY_SEND` | GH secret → CF Worker secret | SET | Sending-access key for the double opt-in confirm email. No domain is verified, so only Resend's test sender can be used, and only to the account owner's address |
+| `RESEND_API_KEY_BROADCAST` | GH secret | MOCK | Full-access key for the digest job (audiences + broadcasts). Build the digest in dry-run; never invent it |
+| `RESEND_AUDIENCE_ID` | GH var | MOCK | audience for confirmed subscribers |
+| `EMAIL_FROM` | CF Worker var + GH var | MOCK | needs a verified domain = DNS = Manzar's yes. Use Resend's test sender in previews only |
+| `DISABLE_OUTBOUND_SENDS` | GH var → CF Worker var | SET (`true`) | when `true`, no real email/Telegram is ever sent: log the rendered message and return success. Keep it `true` for the whole run |
 
 ## 4. AI
 
-| Name | Store | What it is | How Manzar gets it |
+| Name | Store | Status | What it is |
 |---|---|---|---|
-| `GEMINI_API_KEY` | GH secret | Gemini Flash-Lite (free tier) for vetting + summaries of **public job text only** | aistudio.google.com → Get API key → *Create* in a dedicated project "rws-vetting" with **no billing account attached** (keeps it $0) |
-| `AI_DAILY_CAP` | GH var | Hard stop for AI calls per day (default `400`) | Set by Manzar |
-| `AI_MODEL` | GH var | Model id, e.g. the current Flash-Lite id | From AI Studio model list |
+| `GEMINI_API_KEY` | GH secret | SET | Gemini Flash-Lite free tier (no billing) for vetting + summaries of **public job text only** |
+| `AI_MODEL` | GH var | SET (`gemini-flash-lite-latest`) | model id |
+| `AI_DAILY_CAP` | GH var | SET (`400`) | hard stop for AI calls per day |
 
 ## 5. Telegram
 
-| Name | Store | What it is | How Manzar gets it |
+| Name | Store | Status | What it is |
 |---|---|---|---|
-| `TELEGRAM_BOT_TOKEN` | GH secret *(env: production)* | Bot that posts approved drafts to the channel | Telegram → @BotFather → `/newbot`; add the bot as channel admin with "Post messages" only |
-| `TELEGRAM_CHANNEL_ID` | GH var | `@channelname` or numeric id | Channel settings |
+| `TELEGRAM_BOT_TOKEN` | GH secret | SET | bot `@RemoteWorkSyndicate_bot` |
+| `TELEGRAM_CHANNEL_ID` | GH var | MOCK | channel does not exist yet; posting stays a dry-run draft |
 
-WhatsApp has no secret: drafts are copied from `/admin` and posted by hand (the official API is paid).
+WhatsApp has no secret: drafts are copied from `/admin` and posted by hand.
 
 ## 6. App config (non-secret)
 
-| Name | Store | Value |
+| Name | Store | Status / value |
 |---|---|---|
-| `PUBLIC_SITE_URL` | CF Worker var | preview: `https://rws.<account>.workers.dev`; production URL only after the DNS yes |
-| `PUBLIC_TELEGRAM_URL`, `PUBLIC_WHATSAPP_URL` | CF Worker var | public channel invite links |
-| `AUTO_APPROVE_ENABLED` | GH var | `false` until `calibration_status` shows ≥ 50 decisions and ≥ 0.95 agreement **and** Manzar flips it |
-| `CONSENT_TEXT_VERSION` | CF Worker var | e.g. `2026-12-v1`; bump when signup wording changes |
-| `SENTRY_DSN` *(optional)* | CF Worker secret + GH secret | Only if Manzar opts into Sentry's free tier; otherwise Workers Logs is used |
+| `PUBLIC_SITE_URL` | CF Worker var | the `rws` Worker's `*.workers.dev` URL; the production URL only after Manzar's DNS yes |
+| `PUBLIC_TELEGRAM_URL`, `PUBLIC_WHATSAPP_URL` | CF Worker var | MOCK (placeholder `#` with a disabled state) |
+| `AUTO_APPROVE_ENABLED` | GH var | SET `false`. Stays false; flipped only by Manzar after calibration |
+| `CONSENT_TEXT_VERSION` | CF Worker var | e.g. `2026-12-v1` |
+| `SENTRY_DSN` | optional | MOCK, skip: Workers Logs are used |
 
 ## 7. Rules
 
-1. Preview Workers never get production database strings. CI creates a Neon branch per PR (branches inherit the same roles) and writes that branch's `rws_web` / `rws_admin_login` strings as **preview** secrets; the branch is deleted when the PR closes.
-2. Rotate a key only with Manzar's yes. Old repo keys (Supabase) are out of scope; Manzar confirms they are revoked.
+1. During the overnight run the Worker `rws` is a **preview-grade** deployment: it uses the `*_PREVIEW` database secrets (branch `preview`), `WORKER_ENV=preview`, `ACCESS_MODE=preview-mock`, test Turnstile keys and `DISABLE_OUTBOUND_SENDS=true`. Production wiring (main-branch DB strings, real Access, real Turnstile, a domain) is Manzar's morning to-do. Workflows run from `build/v2` use `*_PREVIEW`; only workflows running on `main` use the non-preview names.
+2. Rotate a key only with Manzar's yes. Old repo keys (Supabase) are out of scope.
 3. CI runs `gitleaks` on every PR; a hit blocks merge.
-4. Neon `rws-prod` exists (id `holy-union-28826022`, Singapore, Postgres 17, database `rws`, owner `rws_owner`). `DATABASE_URL_MIGRATE` is already a GitHub secret; the three login-role strings follow after Manzar runs `db/manual/grant_login_roles.sql`.
-5. Already set on connectwithmanzar/rws-v2 (12 Dec 2026): secrets `DATABASE_URL_MIGRATE`, `GEMINI_API_KEY`, `RESEND_API_KEY_SEND`, `TELEGRAM_BOT_TOKEN`, `CLOUDFLARE_API_TOKEN`; variables `CLOUDFLARE_ACCOUNT_ID`, `NEON_PROJECT_ID`, `AI_DAILY_CAP`, `AI_MODEL`, `AUTO_APPROVE_ENABLED=false`. Worker-side copies (`RESEND_API_KEY_SEND` etc.) are pushed with `wrangler secret put` from CI. No `production` Environment exists yet, so `TELEGRAM_BOT_TOKEN` is a repo-level secret for now.
-
+4. Neon `rws-prod` exists (Singapore, Postgres 17, database `rws`, owner `rws_owner`). Do not create, delete or reset Neon roles, projects or branches, and do not run `db/manual/grant_login_roles.sql`.
+5. Already set on connectwithmanzar/rws-v2 (12 Dec 2026): secrets `CLOUDFLARE_API_TOKEN`, `DATABASE_URL_PUBLIC`, `DATABASE_URL_ADMIN`, `DATABASE_URL_WORKER`, `DATABASE_URL_MIGRATE`, `DATABASE_URL_PUBLIC_PREVIEW`, `DATABASE_URL_ADMIN_PREVIEW`, `DATABASE_URL_WORKER_PREVIEW`, `DATABASE_URL_MIGRATE_PREVIEW`, `GEMINI_API_KEY`, `HASH_SECRET`, `RESEND_API_KEY_SEND`, `TELEGRAM_BOT_TOKEN`, `TURNSTILE_SECRET_KEY` (test); variables `ACCESS_MODE`, `AI_DAILY_CAP`, `AI_MODEL`, `AUTO_APPROVE_ENABLED`, `CLOUDFLARE_ACCOUNT_ID`, `DISABLE_OUTBOUND_SENDS`, `NEON_MAIN_BRANCH_ID`, `NEON_PREVIEW_BRANCH_ID`, `NEON_PROJECT_ID`, `PUBLIC_TURNSTILE_SITE_KEY` (test), `TURNSTILE_KEYS_ARE_TEST`. There is no `production` GitHub Environment yet.
+6. GitHub only runs `schedule` triggers from the default branch (`main`, which holds just a README until Manzar merges). So cron workflows are written but fire only after the merge. To prove a job works during the run, also give it a `push` trigger on `build/v2` (paths-filtered) or run it inside CI; do not depend on `workflow_dispatch` (it needs the file on `main`).
 ```
 
 
@@ -432,7 +451,7 @@ Result per PR: ✅ pass / ⚠️ pass with notes / ❌ blocked, with screenshots
 | 3 Ingest | 200+ postings on the PR branch, rerun adds 0; Remotive rows wait 24 h and credit Remotive; no full descriptions stored in `jobs` |
 | 4 Rules | All scam fixtures rejected with the right reason; good fixtures < 50; pay-missing non-full-time rejected |
 | 5 AI | Eval ≥ 90% with confusion matrix; injection fixture not obeyed; request bodies contain job text only; cap stops calls at `AI_DAILY_CAP` |
-| 6 Admin | 403 without Access; keyboard-only queue clear; every action has review_actions + admin_audit rows; pay rule blocks approval cleanly |
+| 6 Admin | 403 without a valid Access JWT when `ACCESS_MODE=access`; on previews (`preview-mock`) the red PREVIEW MOCK AUTH banner shows and the app refuses to boot with mock auth in production; keyboard-only queue clear; every action has review_actions + admin_audit rows; pay rule blocks approval cleanly |
 | 7 Calibration | Gate holds at 49 decisions / 94% / 99 approvals; banner says OFF; disagreement CSV downloads |
 | 8 Search | Filters live in the URL and survive reload/back; server-side filtering (check /api/jobs responses are already filtered); /go/{id} logs one click, no IP; /go/bad → 404 |
 | 9 SEO | Unique title + canonical per page; sitemap has only indexable URLs; <3-role pages noindex; expired role → 410; schema validates; **no JobPosting** |
@@ -440,12 +459,11 @@ Result per PR: ✅ pass / ⚠️ pass with notes / ❌ blocked, with screenshots
 | 11 Referrals | Only published programs show; every payout has "Checked on" date + disclosure label; sort not by payout; /go/ref logs and redirects |
 | 12 Alerts | Signup → confirm → digest → one-click unsubscribe works on a test inbox; nothing sends without approval; second send run is a no-op; rate limit on the 6th signup |
 | 13 Landing | Every number is live from the DB or omitted; reduced-motion OK; accent ≤ 10%; empty-DB home still useful |
-| 14 Launch | Security headers present; forced DB error shows generic page; backup in R2 and restore timed; LAUNCH.md complete; DNS untouched |
+| 14 Launch | Security headers present; forced DB error shows generic page; docs/RESTORE.md documents Neon point-in-time restore (no R2); LAUNCH.md complete; DNS untouched |
 
 ## C. Report format back to Manzar
 
 Short: verdict, top 3 issues (with screenshot), what Grok Build should fix (paste-ready follow-up prompt), and "OK to merge?" as a clickable question.
-
 ```
 
 
@@ -498,7 +516,7 @@ Create the production skeleton of RWS v2 so every later chunk lands in a safe, t
 
 DO
 1. Scaffold Astro (latest stable) with TypeScript strict, React integration and @astrojs/cloudflare (Workers + static assets, `output: 'server'` with per-page `prerender` where pages are static). pnpm. Node 22 LTS in .nvmrc.
-2. Copy the provided files into the repo: docs/DESIGN.md, docs/SECRETS.md, docs/QA-CHECKLIST.md, db/migrations/0001_init.sql, 0002_seed_reference.sql, 0003_seed_referral_programs.sql, db/manual/grant_login_roles.sql, db/tests/schema-smoke.test.mjs. Do not edit the SQL.
+2. Copy the provided files into the repo: docs/DESIGN.md, docs/SECRETS.md, docs/QA-CHECKLIST.md, db/migrations/0001_init.sql, 0002_seed_reference.sql, 0003_seed_referral_programs.sql, db/manual/grant_login_roles.sql (reference only: the login roles already exist, never run it), db/tests/schema-smoke.test.mjs. Do not edit the SQL.
 3. src/styles/tokens.css: every CSS variable from DESIGN.md §1–§4 and §7 (fonts, type scale, spacing, radii, shadows, colours, easing, durations). src/styles/base.css: reset, focus ring, skip link, global prefers-reduced-motion rule, body defaults. Self-host Bricolage Grotesque and Figtree latin variable woff2 in public/fonts with font-display: swap.
 4. src/env.ts: zod schemas for server env (all names in SECRETS.md, split into worker-runtime vs actions) and public env (PUBLIC_* only). Fail fast at boot with the missing NAME only. Add a CI test that a PUBLIC_ var can never hold a value matching a secret name.
 5. A minimal layout (SiteHeader, SiteFooter, skip link) and a placeholder home page using tokens only, plus a /styleguide page (noindex) rendering type scale, colours with contrast labels, buttons, inputs, pills and StateBlock in all five states.
@@ -543,8 +561,8 @@ GOAL
 Wire the app to Neon safely: migrations applied by CI, typed queries, one client per DB role, and tests proving the public role can read nothing but the public views.
 
 DO
-1. scripts/migrate.ts: applies db/migrations/*.sql in filename order inside a transaction each, skipping versions already in public.schema_migrations; dry-run flag; refuses to run if a previously applied file's sha256 changed (store hashes in a new migration 0004_migration_hashes.sql that adds a `sha256` column). Uses DATABASE_URL_MIGRATE only.
-2. .github/workflows/migrate.yml: for this overnight run, `workflow_dispatch` + push to `build/v2` only (paths db/migrations/**), job guarded by `if: github.ref == 'refs/heads/build/v2'`, using DATABASE_URL_MIGRATE (see RUN CONTEXT rule E); Manzar moves it to main + Environment `production` after review. Also a PR job (skips cleanly while NEON_API_KEY is missing) that creates a Neon branch from main with NEON_API_KEY/NEON_PROJECT_ID (neondatabase/create-branch-action), applies pending migrations there, runs DB tests, writes that branch's strings as preview secrets, and deletes the branch when the PR closes.
+1. scripts/migrate.ts: applies db/migrations/*.sql in filename order inside a transaction each, skipping versions already in public.schema_migrations (0001–0003 are already there); dry-run flag; refuses to run if a previously applied file's sha256 changed (a new migration 0004_migration_hashes.sql adds a nullable `sha256 text` column; on its first run the runner back-fills NULL hashes of already-applied versions from the repo files, then enforces). Reads DATABASE_URL_MIGRATE (main) or DATABASE_URL_MIGRATE_PREVIEW (preview) from env.
+2. .github/workflows/migrate.yml (RUN CONTEXT rule E): triggers `workflow_dispatch` and push to `build/v2` (paths db/migrations/**, scripts/migrate.ts), job guarded by `if: github.ref == 'refs/heads/build/v2' || github.ref == 'refs/heads/main'`. Steps: apply pending migrations to the Neon `preview` branch first (DATABASE_URL_MIGRATE_PREVIEW), run the DB tests there, then apply to `main` (DATABASE_URL_MIGRATE). 0001–0003 are ALREADY applied to both branches (ledger = `public.schema_migrations`, version = file name without .sql), so the first run must be a no-op for them. New migrations are additive only (no DROP/TRUNCATE/DELETE/destructive ALTER). The per-PR Neon branch job is replaced by the static `preview` branch because NEON_API_KEY does not exist: do not write a create-branch/delete-branch job.
 3. Drizzle: `drizzle-kit pull` against the branch to generate src/db/schema.ts (commit it; it is read-only documentation of the SQL, never used to generate migrations). src/db/clients.ts exports `publicDb()` (DATABASE_URL_PUBLIC), `adminDb()` (DATABASE_URL_ADMIN), and scripts/lib/workerDb.ts (DATABASE_URL_WORKER). Each client is created per request (Workers), uses @neondatabase/serverless, sets a statement timeout and maps any DB error to a generic AppError.
 4. src/db/public.ts: typed query functions over the public views only: listJobs(filters, page), getJobBySlug, getCompanyBySlug, listCategories, listReferralPrograms, plus callers for the definer functions. Filtering happens in SQL (never select-all-then-filter). Parameterised queries only.
 5. src/schemas/*.ts: zod schemas for every function input/output and row shape (JobFilters, JobPublic, Company, ReferralProgram, SubscribeInput, ReportInput, ClickInput).
@@ -714,7 +732,7 @@ GOAL
 Manzar's 15-minute daily workspace at /admin, keyboard-first, behind Cloudflare Access, with every action audit-logged.
 
 DO
-1. Middleware for /admin/* and /api/admin/*: verify the Cf-Access-Jwt-Assertion JWT against CF_ACCESS_TEAM_DOMAIN JWKs and CF_ACCESS_AUD; reject otherwise (403, generic). Actor = the JWT email. Pages are noindex and excluded from the sitemap. CSRF: same-origin check + double-submit token on every POST. Rate limit admin POSTs with rate_limit_hit('admin', …).
+1. Middleware for /admin/* and /api/admin/*: when ACCESS_MODE=access verify the Cf-Access-Jwt-Assertion JWT against CF_ACCESS_TEAM_DOMAIN JWKs and CF_ACCESS_AUD; reject otherwise (403, generic). When ACCESS_MODE=preview-mock (the overnight preview, because the real Access app does not exist yet) accept requests only if WORKER_ENV=preview, use actor `preview-admin@example.invalid`, and render a red "PREVIEW MOCK AUTH" banner on every admin page; env.ts must refuse to boot with preview-mock when WORKER_ENV=production. Test both modes (JWKS and JWT mocked). Actor = the JWT email. Pages are noindex and excluded from the sitemap. CSRF: same-origin check + double-submit token on every POST. Rate limit admin POSTs with rate_limit_hit('admin', …).
 2. Queue tab: roles in status `review`, sorted by risk desc; each card shows title, company + tier + evidence, source + link to the ORIGINAL posting, AI verdict/confidence/flags/evidence quotes, rules flags, our summary (editable), extracted facts (editable), pay rule status. Keys: A approve, E edit, R reject (reason picker using the reject_reason codes), S skip, J/K next/prev, ? help. Approve fails clearly if the pay rule blocks it.
 3. Every action writes review_actions (with ai_agreed true/false vs the AI verdict) and admin_audit (before/after JSON) in the same transaction.
 4. Manual add form: URL + company + fields + summary; runs rules + AI like ingestion, lands in the queue (source = Manual add).
@@ -762,7 +780,7 @@ DO
 1. /admin/calibration: reads the calibration_status view: decisions, agreement %, human approvals; a table of the last 50 decisions where Manzar and the AI disagreed, with links. Clear banner: "Auto-approve is OFF. It can be enabled after 50 reviewed decisions at ≥ 95% agreement."
 2. Enforcement in two places: the vet runner refuses to auto-approve unless AUTO_APPROVE_ENABLED=true AND calibration_status shows decisions ≥ 50 and agreement ≥ 0.95 AND human approvals ≥ 100 (first 100 roles are always human-approved). The admin Sources allow_listed toggle is disabled until the same is true.
 3. Disagreement export (CSV download) so rules or the prompt can be revised; any prompt change must bump prompt_version and pass the 40-item eval.
-4. Seed script for the preview branch only: 30 realistic sample roles marked clearly as SAMPLE (company names "Sample Co 1" etc.), never run against production.
+4. Seed script for the Neon `preview` branch only (uses DATABASE_URL_WORKER_PREVIEW; refuses to run if the host equals the host of DATABASE_URL_WORKER or DATABASE_URL_MIGRATE): 30 realistic sample roles marked clearly as SAMPLE (company names "Sample Co 1" etc.), never run against `main`. Run it from CI on `build/v2` (not via workflow_dispatch).
 5. Demo checklist in docs/CHECKPOINT-DAY7.md: what works, numbers from the preview DB, open issues, go/no-go for days 8–14.
 
 FILES
@@ -1058,18 +1076,18 @@ Make the preview launch-ready and produce the go/no-go pack. No DNS changes; the
 DO
 1. Security pass: rate limits on subscribe, confirm, unsubscribe, report, click and admin (rate_limit_hit, plus the Workers rate-limiting binding if it is available on the free plan; verify, don't assume). Turnstile on every public form. Security headers: CSP (no inline scripts except hashed Astro islands), HSTS (only once on a real domain), X-Content-Type-Options, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy, frame-ancestors 'none'. CORS: same-origin only for /api. Error pages never leak stack or SQL text (test by forcing a DB error). Dependency audit; gitleaks over full history.
 2. Observability: structured JSON logs (request id, route, status, duration, no PII) via Workers Logs; failed GitHub Action runs notify Manzar by email through GitHub's own notifications; dead-letter count shown on /admin.
-3. Backups: nightly workflow pg_dump (DATABASE_URL_MIGRATE, read-only usage) → gzip → R2 bucket rws-backups with 30-day lifecycle. Run a restore test into a temporary Neon branch and document the steps + timing in docs/RESTORE.md.
+3. Backups (no R2, no dump artifacts, no new vendor): write docs/RESTORE.md covering Neon point-in-time restore on the free plan (history window, how Manzar restores a branch from the console, how to export with pg_dump from a GitHub runner for a manual copy kept off GitHub) and a monthly reminder in docs/LAUNCH.md. Do not create backup workflows that upload data to GitHub artifacts (a public repo's artifacts are public). Do not delete or reset anything to test a restore; document the steps instead.
 4. Accessibility sweep with axe + manual keyboard pass on every page; fix all issues.
 5. Content readiness: ≥ 50 approved roles on production (via the real queue), intros approved, privacy/terms reviewed by Manzar (and a lawyer if he chooses), referral programs he has rechecked published.
 6. docs/LAUNCH.md: go/no-go checklist (every QA-CHECKLIST item with status), rollback plan (`wrangler rollback` to the previous version; DB restore steps), DNS plan for moving to his domain later **marked "needs Manzar's yes; not done"**, the soft-launch Telegram post as a draft in /admin (not posted).
 7. Upgrade triggers documented: Neon CU-hours ≥ 70/100 a month, Resend contacts ≥ 800, Gemini calls hitting the cap 3 days in a row, Workers requests ≥ 70k/day.
 
 FILES
-src/middleware.ts (headers, rate limits), .github/workflows/backup.yml, docs/{RESTORE,LAUNCH}.md, tests/e2e/security.spec.ts, tests/e2e/a11y.spec.ts.
+src/middleware.ts (headers, rate limits), docs/{RESTORE,LAUNCH}.md, tests/e2e/security.spec.ts, tests/e2e/a11y.spec.ts.
 
 CHUNK ACCEPTANCE
 - securityheaders-style check on the preview shows all headers above; forced DB error shows the generic error page.
-- Restore test completed and timed; backup object visible in R2.
+- docs/RESTORE.md written and reviewed against Neon's docs (no restore executed against real data).
 - Full Playwright suite green at 1440 and 390 across every public and admin page, all five states, zero console errors, no overflow, axe clean.
 - docs/LAUNCH.md ready for Manzar's go/no-go. Do not merge to main, deploy production or touch DNS until he says yes.
 
@@ -1079,7 +1097,6 @@ STANDARD ACCEPTANCE (in addition to the chunk-specific checks)
 - Every view touched shows all five states, each with its own Playwright screenshot: loading (skeleton matching layout, CLS < 0.05), empty (with a next step), error (with retry, no raw error text), long text (120-char title, 60-char company, 12 tags), success.
 - PR description lists: files changed, how to test, screenshots, anything not done.
 ```
-
 
 
 # PART 5: db/migrations/0001_init.sql
