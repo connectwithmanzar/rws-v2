@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { ReportForm } from '../components/ReportForm';
+import '../styles/pages.css';
+import { z } from 'zod';
+import { loadPublicJobById } from '../lib/jobs/service';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { buildBreadcrumbSchema, normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+
+const jobIdParam = Astro.url.searchParams.get('job')?.trim() ?? '';
+const uuidRes = z.uuid().safeParse(jobIdParam);
+const preloaded = uuidRes.success ? await loadPublicJobById(uuidRes.data, rawEnv) : null;
+
+const rawState = Astro.url.searchParams.get('state')?.trim();
+const stateOverride =
+  isPreview &&
+  (rawState === 'loading' ||
+    rawState === 'empty' ||
+    rawState === 'error' ||
+    rawState === 'long' ||
+    rawState === 'success')
+    ? rawState
+    : null;
+
+const turnstileSiteKey =
+  typeof rawEnv.PUBLIC_TURNSTILE_SITE_KEY === 'string'
+    ? rawEnv.PUBLIC_TURNSTILE_SITE_KEY.trim()
+    : '';
+const turnstileIsTest = String(rawEnv.TURNSTILE_KEYS_ARE_TEST ?? 'true') === 'true';
+
+const canonicalUrl = `${siteOrigin}/report`;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Report a listing', url: '/report' },
+];
+---
+
+<Base
+  title="Report a listing — Remote Work Syndicate"
+  description="Flag an expired, misleading, or suspicious remote job listing for review."
+  canonical={canonicalUrl}
+  robotsContent="noindex, follow"
+  zone="app"
+  jsonLd={[buildBreadcrumbSchema(siteOrigin, breadcrumbs)]}
+>
+  <div class="shell page-shell">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Report a listing' }]} />
+
+    <header class="page-hero">
+      <span class="page-eyebrow">Community moderation</span>
+      <h1 class="page-title">Report an issue with a listing</h1>
+      <p class="page-lead">
+        Two distinct open reports automatically pause a listing from public search until a human
+        reviewer checks it. No personal IP address is stored.
+      </p>
+    </header>
+
+    <ReportForm
+      client:load
+      initialJobId={uuidRes.success ? uuidRes.data : ''}
+      initialJobTitle={preloaded?.job?.title ?? null}
+      initialCompanyName={preloaded?.job?.companyName ?? null}
+      turnstileSiteKey={turnstileSiteKey}
+      turnstileIsTest={turnstileIsTest}
+      stateOverride={stateOverride}
+    />
+  </div>
+</Base>

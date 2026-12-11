@@ -1,0 +1,103 @@
+---
+export interface Props {
+  hoursMin?: number | null;
+  hoursMax?: number | null;
+  tzMinOffset?: number | null;
+  tzMaxOffset?: number | null;
+  locationPolicy?: 'anywhere' | 'countries' | 'regions' | 'timezones' | 'unknown';
+  animate?: boolean;
+  label?: string;
+}
+
+const {
+  hoursMin = null,
+  hoursMax = null,
+  tzMinOffset = null,
+  tzMaxOffset = null,
+  locationPolicy = 'unknown',
+  animate = false,
+  label = 'Schedule & timezone overlap',
+} = Astro.props;
+
+function formatUtcOffset(minutes: number): string {
+  const sign = minutes >= 0 ? '+' : '-';
+  const abs = Math.abs(minutes);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  return m === 0 ? `UTC${sign}${h}` : `UTC${sign}${h}:${String(m).padStart(2, '0')}`;
+}
+
+const hasTimezoneBand = tzMinOffset !== null && tzMaxOffset !== null;
+
+let roleLeftPct = 25;
+let roleWidthPct = 36;
+let captionText = 'Asynchronous / flexible timezone schedule';
+
+if (hasTimezoneBand) {
+  // Represent standard 8-hour overlap window shifted from employer TZ offsets onto 00..24 UTC
+  const startUtcHours = Math.max(0, Math.min(20, 9 - Math.round((tzMaxOffset ?? 0) / 60)));
+  const endUtcHours = Math.max(
+    startUtcHours + 4,
+    Math.min(24, 17 - Math.round((tzMinOffset ?? 0) / 60)),
+  );
+  roleLeftPct = Math.round((startUtcHours / 24) * 100);
+  roleWidthPct = Math.max(
+    16,
+    Math.min(92 - roleLeftPct, Math.round(((endUtcHours - startUtcHours) / 24) * 100)),
+  );
+  captionText = `Preferred window: ${formatUtcOffset(tzMinOffset!)} to ${formatUtcOffset(tzMaxOffset!)}`;
+} else if (hoursMin !== null || hoursMax !== null) {
+  const hLabel =
+    hoursMin !== null && hoursMax !== null
+      ? hoursMin === hoursMax
+        ? `${hoursMin}h / week`
+        : `${hoursMin}–${hoursMax}h / week`
+      : hoursMax !== null
+        ? `Up to ${hoursMax}h / week`
+        : `${hoursMin}+ h / week`;
+  captionText =
+    locationPolicy === 'anywhere'
+      ? `${hLabel} · Any timezone (async)`
+      : `${hLabel} · Check posting for overlap`;
+}
+---
+
+<section class="hours-ruler" aria-label={label}>
+  <div class="hours-ruler__head">
+    <span class="hours-ruler__title">{label}</span>
+    <span class="hours-ruler__caption tabular">{captionText}</span>
+  </div>
+
+  <div class="hours-ruler__track" aria-hidden="true">
+    <div class="hours-ruler__band" style="left: 22%; width: 34%;"></div>
+    {
+      hasTimezoneBand ? (
+        <div
+          class:list={['hours-ruler__bar', animate && 'hours-ruler__bar--animate']}
+          style={`left: ${roleLeftPct}%; width: ${roleWidthPct}%;`}
+        />
+      ) : (
+        <div class="hours-ruler__bar hours-ruler__bar--async" />
+      )
+    }
+  </div>
+
+  <div class="hours-ruler__ticks tabular" aria-hidden="true">
+    <span>00:00 UTC</span>
+    <span>06:00</span>
+    <span>12:00</span>
+    <span>18:00</span>
+    <span>24:00 UTC</span>
+  </div>
+
+  <div class="hours-ruler__legend">
+    <span>
+      <span class="hours-ruler__dot hours-ruler__dot--overlap" aria-hidden="true"></span>
+      Typical 8h free-hours overlap band
+    </span>
+    <span>
+      <span class="hours-ruler__dot hours-ruler__dot--role" aria-hidden="true"></span>
+      {hasTimezoneBand ? 'Role active window' : 'Async / flexible across timezones'}
+    </span>
+  </div>
+</section>

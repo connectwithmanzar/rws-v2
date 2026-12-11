@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import '../styles/pages.css';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { buildBreadcrumbSchema, normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const canonicalUrl = `${siteOrigin}/terms`;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Terms of use', url: '/terms' },
+];
+---
+
+<Base
+  title="Terms of use (Draft: needs legal review) — Remote Work Syndicate"
+  description="Terms governing the use of Remote Work Syndicate's vetted remote job shortlist, external application links, and referral directory."
+  canonical={canonicalUrl}
+  zone="app"
+  jsonLd={[buildBreadcrumbSchema(siteOrigin, breadcrumbs)]}
+>
+  <div class="shell page-shell">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Terms of use' }]} />
+
+    <div class="draft-notice" role="note">
+      <span>Draft: needs legal review before public launch.</span>
+    </div>
+
+    <header class="page-hero">
+      <span class="page-eyebrow">Terms</span>
+      <h1 class="page-title">Terms of use</h1>
+      <p class="page-lead">
+        Remote Work Syndicate publishes a curated informational shortlist of remote roles and
+        referral programs. We always link back to the original posting so you apply directly with
+        the employer or hiring platform.
+      </p>
+    </header>
+
+    <div class="legal-prose">
+      <section class="legal-section">
+        <h2>1. Informational directory only</h2>
+        <p>
+          We screen listings for authentic employers, compensation rules, and dead links, but Remote
+          Work Syndicate is not an employer, recruiter, or party to any contract between you and a
+          hiring company. Always confirm final pay, eligibility, and terms on the employer's own
+          page before applying or accepting work.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>2. External links &amp; attribution</h2>
+        <p>
+          Every listing credits its source board or ATS and redirects via <code>/go/</code> directly to
+          the employer's or source board's application URL. External sites have their own terms and privacy
+          notices.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>3. Acceptable use</h2>
+        <ul>
+          <li>Do not automate excessive scraping or bypass API caching and rate limits.</li>
+          <li>Do not submit abusive, spam, or fabricated listing reports.</li>
+          <li>Do not republish Remote Work Syndicate editorial summaries as your own job board.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>4. Corrections &amp; takedowns</h2>
+        <p>
+          If an employer or candidate finds an inaccurate, expired, or misrepresented listing,
+          submit a report at <a href="/report">/report</a> and our review queue will inspect and update
+          or retire the page promptly.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>

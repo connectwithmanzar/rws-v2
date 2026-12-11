@@ -1,20 +1,22 @@
 import type {
   CategoryPublic,
+  CompanyPublic,
   JobFilters,
   JobListResponse,
   JobPublic,
   PayPeriod,
 } from '../../schemas/jobs';
+import type { ReportInput } from '../../schemas/public-actions';
 
-const PREVIEW_CATEGORIES: CategoryPublic[] = [
-  { slug: 'software-engineering', name: 'Software Engineering', sortOrder: 1, liveRoles: 6 },
-  { slug: 'design-ux', name: 'Design & UX', sortOrder: 2, liveRoles: 3 },
-  { slug: 'product-management', name: 'Product Management', sortOrder: 3, liveRoles: 2 },
-  { slug: 'data-analytics', name: 'Data & Analytics', sortOrder: 4, liveRoles: 2 },
-  { slug: 'ai-training-data', name: 'AI Training & Data', sortOrder: 5, liveRoles: 5 },
-  { slug: 'customer-support', name: 'Customer Support', sortOrder: 6, liveRoles: 3 },
-  { slug: 'writing-content', name: 'Writing & Content', sortOrder: 7, liveRoles: 2 },
-  { slug: 'operations-admin', name: 'Operations & Admin', sortOrder: 8, liveRoles: 2 },
+const BASE_PREVIEW_CATEGORIES: Array<Omit<CategoryPublic, 'liveRoles'>> = [
+  { slug: 'software-engineering', name: 'Software Engineering', sortOrder: 1 },
+  { slug: 'design-ux', name: 'Design & UX', sortOrder: 2 },
+  { slug: 'product-management', name: 'Product Management', sortOrder: 3 },
+  { slug: 'data-analytics', name: 'Data & Analytics', sortOrder: 4 },
+  { slug: 'ai-training-data', name: 'AI Training & Data', sortOrder: 5 },
+  { slug: 'customer-support', name: 'Customer Support', sortOrder: 6 },
+  { slug: 'writing-content', name: 'Writing & Content', sortOrder: 7 },
+  { slug: 'operations-admin', name: 'Operations & Admin', sortOrder: 8 },
 ];
 
 function makeUuid(index: number): string {
@@ -236,8 +238,7 @@ const EXTRA_ROLES: JobPublic[] = Array.from({ length: 20 }, (_, idx) => {
   const num = idx + 6;
   const workTypes: JobPublic['workType'][] = ['full_time', 'part_time', 'freelance', 'ai_training'];
   const wt = workTypes[idx % workTypes.length]!;
-  const cats = PREVIEW_CATEGORIES;
-  const cat = cats[idx % cats.length]!;
+  const cat = BASE_PREVIEW_CATEGORIES[idx % BASE_PREVIEW_CATEGORIES.length]!;
   const isHourly = wt !== 'full_time';
   const countriesByRow = [['US', 'CA'], ['GB', 'DE', 'NL'], ['IN', 'SG'], []];
   const allowedCountries = countriesByRow[idx % countriesByRow.length]!;
@@ -409,8 +410,171 @@ export function filterPreviewJobs(filters: JobFilters): JobListResponse {
   };
 }
 
+const PREVIEW_CATEGORIES: CategoryPublic[] = BASE_PREVIEW_CATEGORIES.map((cat) => ({
+  ...cat,
+  liveRoles: ALL_PREVIEW_JOBS.filter((job) => job.categorySlug === cat.slug).length,
+}));
+
+const PREVIEW_COMPANIES_META: Array<{
+  id: string;
+  slug: string;
+  name: string;
+  domain: string | null;
+  websiteUrl: string | null;
+  careersUrl: string | null;
+  hqCountry: string | null;
+  verificationTier: CompanyPublic['verificationTier'];
+}> = [
+  {
+    id: makeUuid(101),
+    slug: 'sample-co-1',
+    name: 'Northstar Systems',
+    domain: 'northstar.example',
+    websiteUrl: 'https://northstar.example',
+    careersUrl: 'https://boards.greenhouse.io/sample-co-1',
+    hqCountry: 'US',
+    verificationTier: 'A',
+  },
+  {
+    id: makeUuid(102),
+    slug: 'sample-co-2',
+    name: 'Verity Labs',
+    domain: 'veritylabs.example',
+    websiteUrl: 'https://veritylabs.example',
+    careersUrl: 'https://jobs.lever.co/sample-co-2',
+    hqCountry: 'GB',
+    verificationTier: 'A',
+  },
+  {
+    id: makeUuid(103),
+    slug: 'sample-co-3',
+    name: 'A11y Guild',
+    domain: 'a11yguild.example',
+    websiteUrl: 'https://a11yguild.example',
+    careersUrl: 'https://jobs.ashbyhq.com/sample-co-3',
+    hqCountry: 'CA',
+    verificationTier: 'A',
+  },
+  {
+    id: makeUuid(104),
+    slug: 'sample-co-4',
+    name: 'Meridian Cloud Ops',
+    domain: 'meridiancloud.example',
+    websiteUrl: 'https://meridiancloud.example',
+    careersUrl: 'https://meridiancloud.example/careers',
+    hqCountry: 'DE',
+    verificationTier: 'B',
+  },
+  {
+    id: makeUuid(105),
+    slug: 'sample-co-5',
+    name: 'Quartz Studio',
+    domain: 'quartzstudio.example',
+    websiteUrl: 'https://quartzstudio.example',
+    careersUrl: 'https://boards.greenhouse.io/sample-co-5',
+    hqCountry: 'NL',
+    verificationTier: 'A',
+  },
+  {
+    id: makeUuid(106),
+    slug: 'sample-co-archived',
+    name: 'Quiet Harbor Labs',
+    domain: 'quietharbor.example',
+    websiteUrl: 'https://quietharbor.example',
+    careersUrl: null,
+    hqCountry: 'IE',
+    verificationTier: 'B',
+  },
+];
+
+const PREVIEW_GONE_JOBS: ReadonlyArray<{
+  slug: string;
+  title: string;
+  categorySlug: string;
+  categoryName: string;
+  workType: JobPublic['workType'];
+}> = [
+  {
+    slug: 'expired-frontend-platform-engineer-sample',
+    title: 'Senior Frontend Platform Engineer (Sample Archive)',
+    categorySlug: 'software-engineering',
+    categoryName: 'Software Engineering',
+    workType: 'full_time',
+  },
+  {
+    slug: 'withdrawn-ai-evaluator-sample',
+    title: 'Bilingual AI Prompt Specialist (Closed)',
+    categorySlug: 'ai-training-data',
+    categoryName: 'AI Training & Data',
+    workType: 'ai_training',
+  },
+];
+
+const previewReportLog = new Set<string>();
+
 export function listPreviewCategories(): CategoryPublic[] {
   return PREVIEW_CATEGORIES;
+}
+
+export function listPreviewCompanies(): CompanyPublic[] {
+  return PREVIEW_COMPANIES_META.map((co) => ({
+    ...co,
+    updatedAt: isoDaysAgo(0),
+    liveRoles: ALL_PREVIEW_JOBS.filter((j) => j.companySlug === co.slug).length,
+  }));
+}
+
+export function getPreviewCompanyBySlug(
+  slug: string,
+): { company: CompanyPublic; roles: JobPublic[] } | null {
+  const company = listPreviewCompanies().find((c) => c.slug === slug);
+  if (!company) return null;
+  const roles = ALL_PREVIEW_JOBS.filter((j) => j.companySlug === slug);
+  return { company, roles };
+}
+
+export function getPreviewJobDisposition(slug: string):
+  | { kind: 'live'; job: JobPublic }
+  | {
+      kind: 'gone';
+      title: string | null;
+      categorySlug: string | null;
+      categoryName: string | null;
+      workType: JobPublic['workType'] | null;
+    }
+  | { kind: 'missing' } {
+  const live = ALL_PREVIEW_JOBS.find((j) => j.slug === slug);
+  if (live) {
+    return { kind: 'live', job: live };
+  }
+  const gone = PREVIEW_GONE_JOBS.find((g) => g.slug === slug);
+  if (gone) {
+    return {
+      kind: 'gone',
+      title: gone.title,
+      categorySlug: gone.categorySlug,
+      categoryName: gone.categoryName,
+      workType: gone.workType,
+    };
+  }
+  return { kind: 'missing' };
+}
+
+export function getPreviewJobById(id: string): JobPublic | null {
+  return ALL_PREVIEW_JOBS.find((j) => j.id === id) ?? null;
+}
+
+export function getAllPreviewJobs(): JobPublic[] {
+  return ALL_PREVIEW_JOBS;
+}
+
+export function submitPreviewReport(input: ReportInput): string {
+  previewReportLog.add(`${input.jobId}:${input.reporterHash}`);
+  return 'ok';
+}
+
+export function getPreviewReportCount(): number {
+  return previewReportLog.size;
 }
 
 export function trackPreviewClick(

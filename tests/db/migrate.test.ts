@@ -37,7 +37,19 @@ describe('scripts/migrate.ts', () => {
       await pg.exec(sql);
     }
 
-    // Dry-run plans 0004 without altering schema_migrations
+    const files = await loadMigrationFiles(migrationsDir);
+    const expectedToApply = files
+      .filter(
+        (f) =>
+          ![
+            '0001_init.sql',
+            '0002_seed_reference.sql',
+            '0003_seed_referral_programs.sql',
+          ].includes(f.filename),
+      )
+      .map((f) => f.filename);
+
+    // Dry-run plans post-0003 migrations without altering schema_migrations
     const dryRes = await runMigrations(executor, migrationsDir, {
       dryRun: true,
       logger: () => undefined,
@@ -47,10 +59,10 @@ describe('scripts/migrate.ts', () => {
       '0002_seed_reference.sql',
       '0003_seed_referral_programs.sql',
     ]);
-    expect(dryRes.applied).toEqual(['0004_migration_hashes.sql']);
+    expect(dryRes.applied).toEqual(expectedToApply);
     expect(dryRes.backfilled).toEqual([]);
 
-    // Real run skips 0001-0003, applies 0004, and backfills NULL hashes
+    // Real run skips 0001-0003, applies 0004+, and backfills NULL hashes
     const runRes = await runMigrations(executor, migrationsDir, {
       logger: () => undefined,
     });
@@ -59,14 +71,13 @@ describe('scripts/migrate.ts', () => {
       '0002_seed_reference.sql',
       '0003_seed_referral_programs.sql',
     ]);
-    expect(runRes.applied).toEqual(['0004_migration_hashes.sql']);
+    expect(runRes.applied).toEqual(expectedToApply);
     expect(runRes.backfilled).toEqual([
       '0001_init.sql',
       '0002_seed_reference.sql',
       '0003_seed_referral_programs.sql',
     ]);
 
-    const files = await loadMigrationFiles(migrationsDir);
     const ledger = await pg.query<{ version: string; sha256: string | null }>(
       'SELECT version, sha256 FROM public.schema_migrations ORDER BY version',
     );

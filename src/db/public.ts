@@ -305,6 +305,30 @@ export async function getJobBySlug(db: QueryableDb, slug: string): Promise<JobPu
   }
 }
 
+export async function getJobById(db: QueryableDb, id: string): Promise<JobPublic | null> {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    return null;
+  }
+  try {
+    const res = await db.execute(
+      sql`SELECT id, slug, title, summary, work_type, seniority, skills,
+                 hours_min, hours_max, location_policy, allowed_countries, allowed_regions,
+                 tz_min_offset, tz_max_offset, pay_min, pay_max, currency, pay_period, pay_source,
+                 apply_url, source_url, posted_at, valid_through, approved_at, updated_at,
+                 risk_band, link_checked_at, company_id, company_slug, company_name,
+                 company_domain, company_tier, category_slug, category_name,
+                 source_name, source_kind, source_attribution
+          FROM public.public_jobs
+          WHERE id = ${id}::uuid
+          LIMIT 1`,
+    );
+    const row = res.rows[0];
+    return row ? mapJobRow(row) : null;
+  } catch (err) {
+    throw mapDbError(err);
+  }
+}
+
 export async function getCompanyBySlug(
   db: QueryableDb,
   slug: string,
@@ -338,6 +362,89 @@ export async function listCategories(db: QueryableDb): Promise<CategoryPublic[]>
     );
     return res.rows.map(mapCategoryRow);
   } catch (err) {
+    throw mapDbError(err);
+  }
+}
+
+export async function listPublicCompanies(
+  db: QueryableDb,
+  limit = 200,
+): Promise<CompanyPublic[]> {
+  try {
+    const safeLimit = Math.min(Math.max(Math.trunc(limit), 1), 500);
+    const res = await db.execute(
+      sql`SELECT id, slug, name, domain, website_url, careers_url, hq_country,
+                 verification_tier, updated_at, live_roles
+          FROM public.public_companies
+          ORDER BY live_roles DESC, name ASC
+          LIMIT ${safeLimit}`,
+    );
+    return res.rows.map(mapCompanyRow);
+  } catch (err) {
+    throw mapDbError(err);
+  }
+}
+
+export interface JobSlugDisposition {
+  outcome: 'live' | 'gone' | 'missing';
+  title: string | null;
+  categorySlug: string | null;
+  categoryName: string | null;
+  workType: JobPublic['workType'] | null;
+}
+
+export async function callGetJobSlugDisposition(
+  db: QueryableDb,
+  slug: string,
+): Promise<JobSlugDisposition> {
+  if (!slug || slug.length > 140) {
+    return { outcome: 'missing', title: null, categorySlug: null, categoryName: null, workType: null };
+  }
+  try {
+    const res = await db.execute(
+      sql`SELECT outcome, title, category_slug, category_name, work_type
+          FROM public.get_job_slug_disposition(${slug})`,
+    );
+    const row = res.rows[0];
+    if (!row || (row.outcome !== 'live' && row.outcome !== 'gone')) {
+      return {
+        outcome: 'missing',
+        title: null,
+        categorySlug: null,
+        categoryName: null,
+        workType: null,
+      };
+    }
+    const rawWt = typeof row.work_type === 'string' ? row.work_type : null;
+    const workType =
+      rawWt === 'full_time' ||
+      rawWt === 'part_time' ||
+      rawWt === 'freelance' ||
+      rawWt === 'ai_training'
+        ? rawWt
+        : null;
+    return {
+      outcome: row.outcome,
+      title: typeof row.title === 'string' ? row.title : null,
+      categorySlug: typeof row.category_slug === 'string' ? row.category_slug : null,
+      categoryName: typeof row.category_name === 'string' ? row.category_name : null,
+      workType,
+    };
+  } catch (err) {
+    // Gracefully handle DBs where 0005 hasn't been migrated yet (PostgreSQL 42883 undefined_function)
+    const code =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : '';
+    if (code === '42883') {
+      return {
+        outcome: 'missing',
+        title: null,
+        categorySlug: null,
+        categoryName: null,
+        workType: null,
+      };
+    }
     throw mapDbError(err);
   }
 }
