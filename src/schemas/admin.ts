@@ -341,6 +341,7 @@ export const AdminReferralItemSchema = z.object({
   needsRecheck: z.boolean(),
   termsCheckedAt: NullableDateIso,
   status: z.enum(['draft', 'published', 'retired']),
+  clickCount: z.number().int().nonnegative().optional(),
 });
 export type AdminReferralItem = z.infer<typeof AdminReferralItemSchema>;
 

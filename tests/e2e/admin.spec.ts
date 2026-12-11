@@ -22,6 +22,7 @@ test.describe('Chunk 6 Admin workspace', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     await expect(page.getByTestId('preview-mock-banner')).toContainText('PREVIEW MOCK AUTH');
     await expect(page.getByTestId('turnstile-test-banner')).toContainText('Turnstile TEST keys');
+    await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
 
     // Open keyboard help modal with ? and close with Escape
     await page.keyboard.press('?');

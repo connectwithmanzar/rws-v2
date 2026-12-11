@@ -212,6 +212,10 @@ export const AdminWorkspace: React.FC<AdminWorkspaceProps> = ({
 
   // Referral drawer state
   const [editingReferral, setEditingReferral] = useState<AdminReferralItem | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
   const [refPayout, setRefPayout] = useState('');
   const [refTermsUrl, setRefTermsUrl] = useState('');
   const [refAffiliateUrl, setRefAffiliateUrl] = useState('');
@@ -792,7 +796,7 @@ export const AdminWorkspace: React.FC<AdminWorkspaceProps> = ({
               {rp.status}
             </span>
             <div className="field-hint tabular">
-              Checked: {rp.termsCheckedAt ?? 'not rechecked'}
+              Checked: {rp.termsCheckedAt ?? 'not rechecked'} · {rp.clickCount ?? 0} clicks
             </div>
           </div>
         ),
@@ -804,6 +808,7 @@ export const AdminWorkspace: React.FC<AdminWorkspaceProps> = ({
           <button
             type="button"
             className="admin-btn admin-btn--quiet"
+            aria-label={`Edit / Publish — ${rp.name}`}
             onClick={() => openReferralEditor(rp)}
           >
             Edit / Publish
@@ -921,7 +926,7 @@ export const AdminWorkspace: React.FC<AdminWorkspaceProps> = ({
   const effectiveEmpty = stateOverride === 'empty';
 
   return (
-    <div data-testid="admin-workspace">
+    <div data-testid="admin-workspace" data-hydrated={hydrated ? 'true' : undefined}>
       <div className="sr-only" aria-live="polite">
         {liveMsg}
       </div>

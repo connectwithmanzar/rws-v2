@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ReferralDirectory, {
+  type PreviewVisualState,
+} from '../../components/referrals/ReferralDirectory';
+import '../../styles/pages.css';
+import '../../styles/referrals.css';
+import { getPreviewSampleReferrals } from '../../lib/referrals/preview-sample';
+import { loadPublishedReferralPrograms } from '../../lib/referrals/service';
+import { parseReferralFiltersFromSearchParams } from '../../lib/referrals/sort';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+import { buildBreadcrumbSchema, normalizeSiteUrl } from '../../lib/seo/schema';
+import { resolveSiteOrigin } from '../../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+
+const rawState = isPreview ? Astro.url.searchParams.get('state')?.trim().toLowerCase() : null;
+const forcedState: PreviewVisualState | null =
+  rawState === 'loading' ||
+  rawState === 'empty' ||
+  rawState === 'error' ||
+  rawState === 'long' ||
+  rawState === 'success'
+    ? rawState
+    : null;
+
+const initialFilters = parseReferralFiltersFromSearchParams(Astro.url.searchParams);
+const loaded = await loadPublishedReferralPrograms(rawEnv);
+
+const programs =
+  isPreview && (forcedState === 'success' || forcedState === 'long') && loaded.programs.length === 0
+    ? getPreviewSampleReferrals(forcedState)
+    : loaded.programs;
+
+const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Referral programs', url: '/referral-programs' },
+];
+
+const jsonLd = [buildBreadcrumbSchema(siteOrigin, breadcrumbItems)];
+---
+
+<Base
+  title="Verified Remote Referral Programs — Remote Work Syndicate"
+  description="Alphabetical directory of vetted worker, client, and recruiter referral programs with quoted terms, check dates, and transparent affiliate disclosure."
+  canonical={`${siteOrigin}/referral-programs`}
+  jsonLd={jsonLd}
+>
+  <main id="main-content" class="wrap ref-shell">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <header class="ref-header">
+      <span class="page-eyebrow">Verified Referral Programs</span>
+      <h1 class="page-title">Referral programs, quoted verbatim</h1>
+      <p class="page-lead">
+        Programs that pay when you refer qualified remote workers, hiring clients, or candidates.
+        Every listing quotes official terms verbatim, shows when it was last checked, and excludes
+        any program whose rules forbid public posting.
+      </p>
+    </header>
+
+    <aside class="ref-intro-banner" aria-label="Editorial ordering and disclosure policy">
+      <span>
+        <strong>Neutral alphabetical order:</strong> Never ranked by payout size or affiliate status.
+      </span>
+      <a href="/affiliate-disclosure" class="btn-quiet-inline"> Read affiliate disclosure </a>
+    </aside>
+
+    <ReferralDirectory
+      client:load
+      initialPrograms={programs}
+      initialFilters={initialFilters}
+      forcedState={forcedState}
+    />
+  </main>
+</Base>

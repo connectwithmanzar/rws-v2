@@ -2,6 +2,7 @@ import { evaluateRules, type RulesEvaluationResult } from '../../../scripts/vet/
 import { computeRiskScore, type CompanyTier } from '../../../scripts/vet/score';
 import { computeAiAgreed } from '../../db/admin';
 import { AppError } from '../errors';
+import { isReferralProgramPubliclyAllowed } from '../referrals/sort';
 import { isCalibrationMet } from '../vet/auto-approve';
 import type {
   AdminAuditItem,
@@ -19,15 +20,28 @@ import type {
   UpdateSourceInput,
 } from '../../schemas/admin';
 import type { RejectReason, WorkType } from '../../schemas/jobs';
+import {
+  ReferralProgramPublicSchema,
+  type ProgramKind,
+  type ReferralProgramPublic,
+} from '../../schemas/referrals';
 
 // TODO(secret DATABASE_URL_ADMIN): In-memory preview store is used ONLY when
 // WORKER_ENV === 'preview' and DATABASE_URL_ADMIN is absent (local & CI Playwright e2e).
+
+interface PreviewReferralClick {
+  programId: string;
+  channel: string;
+  country: string | null;
+  at: string;
+}
 
 interface PreviewState {
   jobs: AdminJobItem[];
   reports: AdminReportItem[];
   sources: AdminSourceItem[];
   referrals: AdminReferralItem[];
+  referralClicks: PreviewReferralClick[];
   audit: AdminAuditItem[];
   categories: { slug: string; name: string }[];
   calibration: {
@@ -482,11 +496,12 @@ function createInitialPreviewState(): PreviewState {
       name: 'Turing Talent Referral Program',
       companyName: 'Turing',
       programKind: 'worker',
-      hiresFor: 'Remote software engineers & AI trainers',
-      payoutText: '$250 per hired developer after 60 days active work',
-      whoCanRefer: 'Registered Turing members',
+      hiresFor: 'Remote software engineers & AI researchers',
+      payoutText:
+        'Reward shown per job in the Referral Dashboard; paid after the referral is hired and completes 10 working hours.',
+      whoCanRefer: 'Turing account holders (ID, tax, and payment setup required)',
       geography: 'Global',
-      programUrl: 'https://www.turing.com/referrals',
+      programUrl: 'https://help.turing.com/articles/4517961572-how-do-i-refer-someone',
       termsUrl: 'https://www.turing.com/terms',
       notes: 'Requires recheck before publishing.',
       membershipRequired: true,
@@ -500,18 +515,130 @@ function createInitialPreviewState(): PreviewState {
     {
       id: makeUuid('50000000', 2),
       slug: 'outlier-referrals',
-      name: 'Outlier AI Contributor Referrals',
-      companyName: 'Outlier AI',
+      name: 'Outlier (Scale AI)',
+      companyName: 'Outlier',
       programKind: 'worker',
-      hiresFor: 'STEM & language AI evaluation tasks',
-      payoutText: 'Up to $100 bonus once referred contributor completes 10 task hours',
-      whoCanRefer: 'Active Outlier contributors',
+      hiresFor: 'Remote, flexible AI-training tasks (independent contractors)',
+      payoutText:
+        'Amount not published (shown in dashboard). Referral must finish onboarding plus minimum tasks (typically 20 within 60 days).',
+      whoCanRefer: 'Outlier account holders',
       geography: 'US, UK, CA, IN, LATAM',
       programUrl: 'https://outlier.ai/refer',
       termsUrl: 'https://outlier.ai/legal/terms',
       notes: null,
       membershipRequired: true,
       publicPostingAllowed: null,
+      affiliateUrl: null,
+      verifiedOn: '2026-11-06',
+      needsRecheck: true,
+      termsCheckedAt: null,
+      status: 'draft',
+    },
+    {
+      id: makeUuid('50000000', 3),
+      slug: 'bairesdev',
+      name: 'BairesDev',
+      companyName: 'BairesDev',
+      programKind: 'worker',
+      hiresFor: 'Remote software engineering roles at BairesDev',
+      payoutText:
+        '$1,000 per successful referral; $1,300 if the referral is a woman. Hired within 6 months and stays 3 months; paid 20–40 days after 90 days.',
+      whoCanRefer: 'Anyone, including non-employees (paid by bank transfer or PayPal)',
+      geography: 'Global (Americas & remote)',
+      programUrl: 'https://www.bairesdev.com/referrals-program/',
+      termsUrl: 'https://www.bairesdev.com/referrals-program/',
+      notes: 'BairesDev is the employer itself, not a marketplace.',
+      membershipRequired: false,
+      publicPostingAllowed: null,
+      affiliateUrl: null,
+      verifiedOn: '2026-11-06',
+      needsRecheck: true,
+      termsCheckedAt: null,
+      status: 'draft',
+    },
+    {
+      id: makeUuid('50000000', 4),
+      slug: 'upwork-client',
+      name: 'Upwork',
+      companyName: 'Upwork',
+      programKind: 'client',
+      hiresFor: 'Freelance marketplace (client hiring referrals)',
+      payoutText:
+        '70% of first contract spend up to $250 per new client; 10% (up to $250) for existing clients. The FAQ on the same page says max $150 per transaction.',
+      whoCanRefer: 'Anyone; international affiliates accepted; runs on Impact',
+      geography: 'Global',
+      programUrl: 'https://www.upwork.com/affiliates',
+      termsUrl: 'https://www.upwork.com/legal',
+      notes: 'Buyer-only. Verify cap wording during recheck.',
+      membershipRequired: false,
+      publicPostingAllowed: null,
+      affiliateUrl: 'https://www.upwork.com/affiliates?rws_ref=sample',
+      verifiedOn: '2026-11-06',
+      needsRecheck: true,
+      termsCheckedAt: null,
+      status: 'draft',
+    },
+    {
+      id: makeUuid('50000000', 5),
+      slug: 'paraform-recruiter',
+      name: 'Paraform',
+      companyName: 'Paraform',
+      programKind: 'recruiter',
+      hiresFor: 'Recruiter marketplace (full-time roles at startups)',
+      payoutText:
+        'Success fee on placement; page shows an example 80% fee split. Amount varies by role; not a fixed published fee.',
+      whoCanRefer: 'Independent recruiters and agencies',
+      geography: 'US & remote startups',
+      programUrl: 'https://www.paraform.com/recruiters',
+      termsUrl: 'https://www.paraform.com/recruiting-agreement',
+      notes: null,
+      membershipRequired: false,
+      publicPostingAllowed: null,
+      affiliateUrl: null,
+      verifiedOn: '2026-11-06',
+      needsRecheck: true,
+      termsCheckedAt: null,
+      status: 'draft',
+    },
+    {
+      id: makeUuid('50000000', 6),
+      slug: 'braintrust',
+      name: 'Braintrust',
+      companyName: 'Braintrust',
+      programKind: 'worker',
+      hiresFor: 'Freelance tech roles (engineers, designers)',
+      payoutText:
+        "Talent: 1% of the talent's billings, up to $10K worth of BTRST tokens. Paid in the BTRST token, not cash.",
+      whoCanRefer: 'Any Braintrust account holder (need not be approved talent)',
+      geography: 'Global',
+      programUrl:
+        'https://support.usebraintrust.com/hc/en-us/articles/14305692793367-Referring-Talent-to-Braintrust',
+      termsUrl: 'https://www.usebraintrust.com/terms',
+      notes: 'Token payout is a caution — never represent BTRST tokens as cash.',
+      membershipRequired: true,
+      publicPostingAllowed: null,
+      affiliateUrl: null,
+      verifiedOn: '2026-11-06',
+      needsRecheck: true,
+      termsCheckedAt: null,
+      status: 'draft',
+    },
+    {
+      id: makeUuid('50000000', 7),
+      slug: 'onfrontiers',
+      name: 'OnFrontiers',
+      companyName: 'OnFrontiers',
+      programKind: 'worker',
+      hiresFor: 'Paid expert consultations',
+      payoutText:
+        "A fixed bonus after the referred expert's first paid consultation (within 12 months); amount not published.",
+      whoCanRefer: 'Existing OnFrontiers experts',
+      geography: 'Not stated',
+      programUrl: 'https://support.onfrontiers.com/help-center/experts/expert-referral-policy/',
+      termsUrl: null,
+      notes: 'Policy forbids posting links on public job boards or sponsored ads.',
+      membershipRequired: true,
+      publicPostingAllowed: false,
       affiliateUrl: null,
       verifiedOn: '2026-11-06',
       needsRecheck: true,
@@ -560,6 +687,7 @@ function createInitialPreviewState(): PreviewState {
     reports,
     sources,
     referrals,
+    referralClicks: [],
     audit,
     categories,
     calibration: {
@@ -602,7 +730,10 @@ export function getPreviewSnapshot(autoApproveEnabled: boolean): AdminSnapshot {
     rejected: state.jobs.filter((j) => j.status === 'rejected'),
     reports: state.reports.filter((r) => r.status === 'open'),
     sources: state.sources,
-    referrals: state.referrals,
+    referrals: state.referrals.map((r) => ({
+      ...r,
+      clickCount: state.referralClicks.filter((c) => c.programId === r.id).length,
+    })),
     audit: [...state.audit].sort((a, b) => b.id - a.id),
     categories: state.categories,
     calibration: cal,
@@ -1021,6 +1152,13 @@ export function previewUpdateReferral(actor: string, input: UpdateReferralInput)
     ...(input.status !== undefined ? { status: input.status } : {}),
   };
 
+  if (next.status === 'published' && current.slug.trim().toLowerCase() === 'onfrontiers') {
+    throw new AppError(
+      'INVALID_INPUT',
+      'OnFrontiers explicitly forbids public job-board posting and cannot be published.',
+    );
+  }
+
   if (
     next.status === 'published' &&
     (next.needsRecheck || next.publicPostingAllowed !== true || !next.termsCheckedAt)
@@ -1044,4 +1182,98 @@ export function previewUpdateReferral(actor: string, input: UpdateReferralInput)
     aiVerdict: null,
     aiAgreed: null,
   });
+}
+
+function toCompanySlug(companyName: string): string {
+  return companyName
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function mapAdminReferralToPublic(item: AdminReferralItem): ReferralProgramPublic {
+  return ReferralProgramPublicSchema.parse({
+    id: item.id,
+    slug: item.slug,
+    name: item.name,
+    programKind: item.programKind,
+    hiresFor: item.hiresFor,
+    payoutText: item.payoutText,
+    whoCanRefer: item.whoCanRefer,
+    geography: item.geography,
+    programUrl: item.programUrl,
+    termsUrl: item.termsUrl,
+    membershipRequired: item.membershipRequired,
+    affiliateUrl: item.affiliateUrl,
+    termsCheckedAt: item.termsCheckedAt,
+    updatedAt: item.termsCheckedAt ?? item.verifiedOn,
+    companySlug: toCompanySlug(item.companyName),
+    companyName: item.companyName,
+  });
+}
+
+export function listPreviewPublishedReferrals(kind?: ProgramKind): ReferralProgramPublic[] {
+  const state = getPreviewState();
+  return state.referrals
+    .filter((r) => {
+      if (r.status !== 'published') return false;
+      if (r.needsRecheck || r.publicPostingAllowed !== true || !r.termsCheckedAt) return false;
+      if (kind && r.programKind !== kind) return false;
+      return isReferralProgramPubliclyAllowed({
+        slug: r.slug,
+        companySlug: toCompanySlug(r.companyName),
+        companyName: r.companyName,
+      });
+    })
+    .map(mapAdminReferralToPublic);
+}
+
+export function getPreviewPublishedReferralBySlug(slug: string): ReferralProgramPublic | null {
+  const found = listPreviewPublishedReferrals().find((r) => r.slug === slug);
+  return found ?? null;
+}
+
+export function trackPreviewReferralClick(
+  programId: string,
+  channel: string,
+  country: string | null,
+): string | null {
+  const state = getPreviewState();
+  const targetProgram = state.referrals.find((r) => r.id === programId);
+  if (
+    !targetProgram ||
+    targetProgram.status !== 'published' ||
+    targetProgram.needsRecheck ||
+    targetProgram.publicPostingAllowed !== true ||
+    !targetProgram.termsCheckedAt
+  ) {
+    return null;
+  }
+  if (
+    !isReferralProgramPubliclyAllowed({
+      slug: targetProgram.slug,
+      companySlug: toCompanySlug(targetProgram.companyName),
+      companyName: targetProgram.companyName,
+    })
+  ) {
+    return null;
+  }
+  const targetUrl = targetProgram.affiliateUrl ?? targetProgram.programUrl;
+  if (!targetUrl.startsWith('https://')) {
+    return null;
+  }
+  state.referralClicks.push({
+    programId,
+    channel,
+    country,
+    at: new Date().toISOString(),
+  });
+  return targetUrl;
+}
+
+export function getPreviewReferralClickCount(programId?: string): number {
+  const state = getPreviewState();
+  if (!programId) return state.referralClicks.length;
+  return state.referralClicks.filter((c) => c.programId === programId).length;
 }

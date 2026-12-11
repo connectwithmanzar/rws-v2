@@ -303,7 +303,13 @@ export async function fetchAdminSnapshot(
         `SELECT rp.id, rp.slug, rp.name, c.name AS company_name, rp.program_kind, rp.hires_for,
                 rp.payout_text, rp.who_can_refer, rp.geography, rp.program_url, rp.terms_url,
                 rp.notes, rp.membership_required, rp.public_posting_allowed, rp.affiliate_url,
-                rp.verified_on, rp.needs_recheck, rp.terms_checked_at, rp.status
+                rp.verified_on, rp.needs_recheck, rp.terms_checked_at, rp.status,
+                (
+                  SELECT count(*)::int
+                  FROM public.click_events ce
+                  WHERE ce.referral_program_id = rp.id
+                    AND ce.kind = 'referral_out'
+                ) AS click_count
          FROM public.referral_programs rp
          JOIN public.companies c ON c.id = rp.company_id
          WHERE rp.deleted_at IS NULL
@@ -390,6 +396,7 @@ export async function fetchAdminSnapshot(
       needsRecheck: Boolean(rp.needs_recheck),
       termsCheckedAt: rp.terms_checked_at ? String(rp.terms_checked_at) : null,
       status: String(rp.status) as AdminReferralItem['status'],
+      clickCount: typeof rp.click_count === 'number' ? rp.click_count : Number(rp.click_count ?? 0),
     }));
 
     const audit: AdminAuditItem[] = auditRes.rows.map((a) => ({
@@ -1282,6 +1289,7 @@ export async function updateReferralTx(
     await exec.transaction(async (tx) => {
       const currentRes = await tx.query<{
         id: string;
+        slug: string;
         payout_text: string;
         who_can_refer: string | null;
         geography: string | null;
@@ -1294,7 +1302,7 @@ export async function updateReferralTx(
         terms_checked_at: string | null;
         status: 'draft' | 'published' | 'retired';
       }>(
-        `SELECT id, payout_text, who_can_refer, geography, terms_url, affiliate_url, notes,
+        `SELECT id, slug, payout_text, who_can_refer, geography, terms_url, affiliate_url, notes,
                 membership_required, public_posting_allowed, needs_recheck, terms_checked_at, status
          FROM public.referral_programs
          WHERE id = $1::uuid AND deleted_at IS NULL
@@ -1308,6 +1316,12 @@ export async function updateReferralTx(
       }
 
       const nextStatus = input.status ?? current.status;
+      if (nextStatus === 'published' && current.slug.toLowerCase() === 'onfrontiers') {
+        throw new AppError(
+          'INVALID_INPUT',
+          'OnFrontiers explicitly forbids public job-board posting and cannot be published.',
+        );
+      }
       const nextNeedsRecheck = input.needsRecheck ?? current.needs_recheck;
       const nextPublicPostingAllowed =
         input.publicPostingAllowed !== undefined

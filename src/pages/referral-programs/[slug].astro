@@ -1,0 +1,307 @@
+---
+import { AlertTriangle, ArrowLeft, CalendarCheck2, ExternalLink } from 'lucide-react';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DisclosureLabel from '../../components/referrals/DisclosureLabel';
+import '../../styles/jobs.css';
+import '../../styles/pages.css';
+import '../../styles/referrals.css';
+import {
+  WORK_TYPE_LABELS,
+  formatLocationRule,
+  formatPayDisplay,
+  formatRelativeAge,
+} from '../../lib/jobs/filters';
+import { loadReferralProgramDetail } from '../../lib/referrals/service';
+import {
+  REFERRAL_KIND_META,
+  detectPayoutCaution,
+  formatMembershipLabel,
+  formatReferralCheckedDate,
+  isNavigableExternalUrl,
+  normalizeReferralDateIso,
+} from '../../lib/referrals/sort';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+import { buildBreadcrumbSchema, normalizeSiteUrl } from '../../lib/seo/schema';
+import { resolveSiteOrigin } from '../../lib/seo/sitemap';
+
+const slug = Astro.params.slug?.trim() ?? '';
+const rawEnv = getRuntimeEnv();
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const stateParam = isPreview ? Astro.url.searchParams.get('state')?.trim().toLowerCase() : null;
+
+const detail = await loadReferralProgramDetail(slug, rawEnv, {
+  allowPreviewSample: isPreview && (stateParam === 'success' || stateParam === 'long'),
+});
+
+if (!detail) {
+  Astro.response.status = 404;
+}
+
+const program = detail?.program ?? null;
+const relatedJobs = detail?.relatedJobs ?? [];
+const kindMeta = program ? REFERRAL_KIND_META[program.programKind] : null;
+const caution = program ? detectPayoutCaution(program.payoutText) : null;
+const checkedHuman = program ? formatReferralCheckedDate(program.termsCheckedAt) : null;
+const checkedIso = program
+  ? (normalizeReferralDateIso(program.termsCheckedAt) ?? undefined)
+  : undefined;
+const termsUrl = program && isNavigableExternalUrl(program.termsUrl) ? program.termsUrl : null;
+
+const canonicalUrl = program
+  ? `${siteOrigin}/referral-programs/${program.slug}`
+  : `${siteOrigin}/referral-programs/${encodeURIComponent(slug || 'missing')}`;
+
+const breadcrumbItems = program
+  ? [
+      { name: 'Home', url: '/' },
+      { name: 'Referral programs', url: '/referral-programs' },
+      { name: program.name, url: `/referral-programs/${program.slug}` },
+    ]
+  : [
+      { name: 'Home', url: '/' },
+      { name: 'Referral programs', url: '/referral-programs' },
+      { name: 'Program not found', url: canonicalUrl },
+    ];
+
+const jsonLd = program ? [buildBreadcrumbSchema(siteOrigin, breadcrumbItems)] : [];
+---
+
+<Base
+  title={program
+    ? `${program.name} Referral Program — Terms & Payout | Remote Work Syndicate`
+    : 'Referral program not found — Remote Work Syndicate'}
+  description={program
+    ? `${program.name} (${kindMeta?.badgeLabel}). Payout quoted verbatim: ${program.payoutText}`
+    : 'This referral program is either unpublished or could not be found.'}
+  canonical={canonicalUrl}
+  robotsContent={program ? undefined : 'noindex, nofollow'}
+  jsonLd={jsonLd}
+>
+  <main id="main-content" class="wrap ref-shell">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    {
+      program && kindMeta ? (
+        <div class="ref-detail-layout" data-state={stateParam === 'long' ? 'long' : 'success'}>
+          <div class="ref-detail-main">
+            <section class="surface-card surface-card--ink">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s3); flex-wrap: wrap;">
+                <div>
+                  <span class="page-eyebrow">{program.companyName}</span>
+                  <h1 class="page-title" style="margin-top: var(--s1);">
+                    {program.name}
+                  </h1>
+                </div>
+                <span class="pill-neutral">{kindMeta.badgeLabel}</span>
+              </div>
+
+              {program.hiresFor && (
+                <p class="page-lead" style="margin-top: var(--s1);">
+                  <strong>What they hire for:</strong> {program.hiresFor}
+                </p>
+              )}
+
+              <blockquote class="ref-payout-quote">
+                <span class="ref-payout-quote__label">
+                  Stated payout (quoted from official terms)
+                </span>
+                <p class="ref-payout-quote__text">{program.payoutText}</p>
+                <span class="ref-payout-quote__checked">
+                  <CalendarCheck2 size={15} strokeWidth={2} aria-hidden="true" />
+                  <span>
+                    Checked on <time datetime={checkedIso}>{checkedHuman}</time>
+                  </span>
+                </span>
+              </blockquote>
+
+              {caution && (
+                <p class="ref-caution-box" role="note">
+                  <AlertTriangle
+                    size={16}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    style={{ flexShrink: 0 }}
+                  />
+                  <span>{caution}</span>
+                </p>
+              )}
+
+              <dl class="ref-facts">
+                <div class="ref-fact">
+                  <dt>Program type</dt>
+                  <dd>
+                    {kindMeta.heading} — {kindMeta.description}
+                  </dd>
+                </div>
+                <div class="ref-fact">
+                  <dt>Who can refer</dt>
+                  <dd>{program.whoCanRefer ?? 'Check official program page'}</dd>
+                </div>
+                <div class="ref-fact">
+                  <dt>Membership requirement</dt>
+                  <dd>{formatMembershipLabel(program.membershipRequired)}</dd>
+                </div>
+                <div class="ref-fact">
+                  <dt>Geography</dt>
+                  <dd>{program.geography ?? 'Not stated on program page'}</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="surface-card" aria-labelledby="ref-faq-heading">
+              <h2 id="ref-faq-heading" class="section-heading">
+                Program FAQ
+              </h2>
+              <div class="ref-faq-list">
+                <div class="ref-faq-item">
+                  <h3>How does this referral program pay?</h3>
+                  <p>
+                    Quoted verbatim from {program.companyName}&apos;s public documentation (checked{' '}
+                    <time datetime={checkedIso}>{checkedHuman}</time>):{' '}
+                    <strong>{program.payoutText}</strong>
+                  </p>
+                  {caution && <p class="field-hint">{caution}</p>}
+                </div>
+
+                <div class="ref-faq-item">
+                  <h3>Who can participate and what rules apply?</h3>
+                  <p>
+                    Eligibility: {program.whoCanRefer ?? 'See the official terms before sharing.'} (
+                    {formatMembershipLabel(program.membershipRequired)}; geography:{' '}
+                    {program.geography ?? 'not specified'}). Never spam candidates or refer anyone
+                    without their explicit consent.
+                  </p>
+                </div>
+
+                <div class="ref-faq-item">
+                  <h3>Does Remote Work Syndicate get paid for referrals?</h3>
+                  <p>
+                    {program.affiliateUrl
+                      ? 'RWS may earn a fee if you join through this link, at no cost to you. Inclusion and alphabetical order are never influenced by affiliate fees.'
+                      : 'No. This listing links directly to the company’s own referral page and RWS earns zero commission or referral fee here.'}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="surface-card" aria-labelledby="ref-related-jobs-heading">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); flex-wrap: wrap;">
+                <h2 id="ref-related-jobs-heading" class="section-heading">
+                  Live remote roles at {program.companyName}
+                </h2>
+                <a href={`/companies/${program.companySlug}`} class="btn-quiet-inline">
+                  View company profile
+                </a>
+              </div>
+
+              {relatedJobs.length === 0 ? (
+                <p class="field-hint">
+                  No currently approved live roles from {program.companyName} in our jobs feed right
+                  now. Check <a href="/jobs">all vetted remote roles</a> or follow the program page
+                  directly.
+                </p>
+              ) : (
+                <div class="similar-grid">
+                  {relatedJobs.map((role) => {
+                    const pay = formatPayDisplay(role);
+                    return (
+                      <article class="similar-card">
+                        <div>
+                          <p class="field-hint">
+                            {WORK_TYPE_LABELS[role.workType]} · {formatLocationRule(role)} · Checked{' '}
+                            {formatRelativeAge(role.linkCheckedAt ?? role.approvedAt)}
+                          </p>
+                          <h3 style="margin-top: var(--s1);">
+                            <a class="similar-card__title" href={`/jobs/${role.slug}`}>
+                              {role.title}
+                            </a>
+                          </h3>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--s2); flex-wrap: wrap;">
+                          <span
+                            class:list={[
+                              'tabular',
+                              pay.isMissing ? 'pay-figure--missing' : 'pay-figure',
+                            ]}
+                          >
+                            {pay.text}
+                          </span>
+                          <a
+                            href={`/go/${role.id}?ch=web`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-quiet-inline"
+                          >
+                            Apply
+                          </a>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          </div>
+
+          <aside class="ref-detail-aside" aria-label="Program links and disclosure">
+            <div class="surface-card surface-card--ink">
+              <h2 class="section-heading">Visit official program</h2>
+              <DisclosureLabel hasAffiliate={Boolean(program.affiliateUrl)} />
+
+              <a
+                href={`/go/ref/${program.id}?ch=web`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary-full"
+              >
+                <span>Open {program.companyName} program</span>
+                <ExternalLink size={16} strokeWidth={1.75} aria-hidden="true" />
+              </a>
+
+              {termsUrl && (
+                <a
+                  href={termsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-quiet-inline"
+                  style="justify-content: center;"
+                >
+                  <span>Read official terms</span>
+                  <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              )}
+
+              <a
+                href="/referral-programs"
+                class="btn-quiet-inline"
+                style="justify-content: center;"
+              >
+                <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />
+                <span>All referral programs</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      ) : (
+        <section class="surface-card" data-state="missing">
+          <span class="page-eyebrow">HTTP 404 · Not found</span>
+          <h1 class="page-title">Referral program not found</h1>
+          <p class="page-lead">
+            This referral program is either not published yet (awaiting terms verification) or
+            excluded because its rules restrict public job-board posting.
+          </p>
+          <div style="display: flex; gap: var(--s3); flex-wrap: wrap;">
+            <a href="/referral-programs" class="btn-primary">
+              Back to referral programs
+            </a>
+            <a href="/jobs" class="btn-quiet-inline">
+              Browse vetted jobs
+            </a>
+          </div>
+        </section>
+      )
+    }
+  </main>
+</Base>
