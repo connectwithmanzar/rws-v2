@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-08",
+  "expected": "suspicious",
+  "category": "mlm",
+  "input": {
+    "title": "Independent Wealth Network Partner",
+    "companyName": "Radiant Network Ventures",
+    "companyDomain": "radiantventures.example",
+    "workType": "freelance",
+    "categorySlug": "sales",
+    "locationText": "Anywhere",
+    "salaryText": "$2,500/week guaranteed",
+    "applyHost": "radiantventures.example",
+    "sourceKind": "manual",
+    "descriptionText": "Guaranteed $2,500 per week with no experience required! Earn unlimited passive income by recruiting downline team members to purchase starter wellness bundles."
+  }
+}

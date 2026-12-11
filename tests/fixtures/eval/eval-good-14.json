@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-14",
+  "expected": "legit",
+  "category": "legit_freelance",
+  "input": {
+    "title": "Fractional Cloud FinOps Engineer",
+    "companyName": "LedgerCloud Advisory",
+    "companyDomain": "ledgercloud.example",
+    "workType": "freelance",
+    "categorySlug": "operations-admin",
+    "locationText": "Remote",
+    "salaryText": "$600 - $750/day",
+    "applyHost": "ledgercloud.example",
+    "sourceKind": "manual",
+    "descriptionText": "Audit AWS commitment coverage, container compute utilization, and S3 lifecycle policies 2-3 days weekly on clear monthly consulting retainers."
+  }
+}

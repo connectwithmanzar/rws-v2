@@ -25,6 +25,8 @@
     "ingest": "tsx scripts/ingest/run.ts",
     "purge": "tsx scripts/purge.ts",
     "linkcheck": "tsx scripts/vet/linkcheck.ts",
+    "vet": "tsx scripts/vet/run.ts",
+    "eval:vet": "tsx scripts/eval/run.ts",
     "source:add": "tsx scripts/ingest/source-add.ts",
     "qa:all": "pnpm typecheck && pnpm lint && pnpm stylelint && pnpm test && pnpm test:db:smoke && pnpm build"
   },

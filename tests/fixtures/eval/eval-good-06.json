@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-06",
+  "expected": "legit",
+  "category": "legit_ai_training",
+  "input": {
+    "title": "TypeScript & Python AI Code Reviewer",
+    "companyName": "Meridian Eval Labs",
+    "companyDomain": "meridianeval.example",
+    "workType": "ai_training",
+    "categorySlug": "ai-training-data",
+    "locationText": "Global Remote",
+    "salaryText": "$45 - $65/hr",
+    "applyHost": "meridianeval.example",
+    "sourceKind": "manual",
+    "descriptionText": "Evaluate coding model outputs, write deterministic unit test assertions, and score multi-turn reasoning traces with flexible 10-25 weekly hours."
+  }
+}

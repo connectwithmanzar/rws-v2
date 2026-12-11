@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-18",
+  "expected": "legit",
+  "category": "legit_full_time",
+  "input": {
+    "title": "Remote Enterprise Account Executive",
+    "companyName": "ClearMetric SaaS",
+    "companyDomain": "clearmetric.example",
+    "workType": "full_time",
+    "categorySlug": "sales",
+    "locationText": "Remote Europe (UK / EU)",
+    "salaryText": "€85,000 - €110,000 base",
+    "applyHost": "clearmetric.example",
+    "sourceKind": "remotive_api",
+    "descriptionText": "Lead full-cycle enterprise sales evaluations across European engineering buyers alongside solutions engineers with fixed salary plus commission."
+  }
+}

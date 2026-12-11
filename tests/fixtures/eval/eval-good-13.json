@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-13",
+  "expected": "legit",
+  "category": "legit_ai_training",
+  "input": {
+    "title": "Bilingual German LLM Safety Evaluator",
+    "companyName": "LinguaBench AI",
+    "companyDomain": "linguabench.example",
+    "workType": "ai_training",
+    "categorySlug": "ai-training-data",
+    "locationText": "Remote (EU / Global)",
+    "salaryText": "$35 - $48/hr",
+    "applyHost": "linguabench.example",
+    "sourceKind": "manual",
+    "descriptionText": "Write structured German evaluation prompts and verify factual accuracy and cultural nuance across safety benchmark rubrics for 10-20 hours per week."
+  }
+}

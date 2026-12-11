@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-12",
+  "expected": "legit",
+  "category": "legit_ats",
+  "input": {
+    "title": "Ubuntu Kernel Security Engineer",
+    "companyName": "Canonical",
+    "companyDomain": "canonical.com",
+    "workType": "full_time",
+    "categorySlug": "software-engineering",
+    "locationText": "Home-based Worldwide",
+    "salaryText": null,
+    "applyHost": "boards.greenhouse.io",
+    "sourceKind": "greenhouse_board",
+    "descriptionText": "Backport upstream Linux kernel security patches, coordinate CVE disclosures, and maintain automated test suites across LTS architectures."
+  }
+}
