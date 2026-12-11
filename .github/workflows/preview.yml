@@ -7,7 +7,7 @@ on:
     branches: [build/v2]
 
 concurrency:
-  group: preview-${{ github.ref }}
+  group: preview-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -59,6 +59,8 @@ jobs:
           WORKER_ENV: preview
           ACCESS_MODE: preview-mock
           DISABLE_OUTBOUND_SENDS: 'true'
+          TURNSTILE_KEYS_ARE_TEST: ${{ vars.TURNSTILE_KEYS_ARE_TEST || 'true' }}
+          AUTO_APPROVE_ENABLED: 'false'
           PUBLIC_SITE_URL: https://rws.workers.dev
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA' }}
         run: pnpm build
@@ -68,28 +70,37 @@ jobs:
         if: steps.cf-check.outputs.enabled == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA' }}
-          PUBLIC_DB: ${{ secrets.DATABASE_URL_PUBLIC_PREVIEW }}
-          ADMIN_DB: ${{ secrets.DATABASE_URL_ADMIN_PREVIEW }}
-          HASH_SEC: ${{ secrets.HASH_SECRET }}
-          RESEND_SEND: ${{ secrets.RESEND_API_KEY_SEND }}
-          TURNSTILE_SEC: ${{ secrets.TURNSTILE_SECRET_KEY }}
+          DATABASE_URL_PUBLIC: ${{ secrets.DATABASE_URL_PUBLIC_PREVIEW }}
+          DATABASE_URL_ADMIN: ${{ secrets.DATABASE_URL_ADMIN_PREVIEW }}
+          HASH_SECRET: ${{ secrets.HASH_SECRET }}
+          RESEND_API_KEY_SEND: ${{ secrets.RESEND_API_KEY_SEND }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
         run: |
           set -euo pipefail
-          # Check if Worker rws exists; deploy once to *.workers.dev if not yet created
-          if ! pnpm exec wrangler deployments list --name rws >/dev/null 2>&1; then
+          SECRETS_FILE="$(mktemp)"
+          trap 'rm -f "$SECRETS_FILE"' EXIT
+          node -e '
+            const fs = require("node:fs");
+            const keys = [
+              "DATABASE_URL_PUBLIC",
+              "DATABASE_URL_ADMIN",
+              "HASH_SECRET",
+              "RESEND_API_KEY_SEND",
+              "TURNSTILE_SECRET_KEY",
+            ];
+            const out = {};
+            for (const k of keys) {
+              if (process.env[k]) out[k] = process.env[k];
+            }
+            fs.writeFileSync(process.argv[1], JSON.stringify(out), { mode: 0o600 });
+          ' "$SECRETS_FILE"
+
+          if ! pnpm exec cf workers versions list >/dev/null 2>&1; then
             echo "Initial creation of preview Worker rws on *.workers.dev"
-            pnpm exec wrangler deploy --no-bundle --var "PUBLIC_TURNSTILE_SITE_KEY:${PUBLIC_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}"
+            pnpm exec cf deploy --prebuilt --secrets-file "$SECRETS_FILE" --message "Initial preview ${GITHUB_SHA::7}"
           fi
 
-          # Push preview Worker secrets safely without echoing values
-          if [ -n "$PUBLIC_DB" ]; then printf '%s' "$PUBLIC_DB" | pnpm exec wrangler secret put DATABASE_URL_PUBLIC --name rws; fi
-          if [ -n "$ADMIN_DB" ]; then printf '%s' "$ADMIN_DB" | pnpm exec wrangler secret put DATABASE_URL_ADMIN --name rws; fi
-          if [ -n "$HASH_SEC" ]; then printf '%s' "$HASH_SEC" | pnpm exec wrangler secret put HASH_SECRET --name rws; fi
-          if [ -n "$RESEND_SEND" ]; then printf '%s' "$RESEND_SEND" | pnpm exec wrangler secret put RESEND_API_KEY_SEND --name rws; fi
-          if [ -n "$TURNSTILE_SEC" ]; then printf '%s' "$TURNSTILE_SEC" | pnpm exec wrangler secret put TURNSTILE_SECRET_KEY --name rws; fi
-
-          UPLOAD_OUT="$(pnpm exec wrangler versions upload --no-bundle --var "PUBLIC_TURNSTILE_SITE_KEY:${PUBLIC_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}" --message "PR/push preview ${GITHUB_SHA::7}")"
+          UPLOAD_OUT="$(pnpm exec cf workers versions create --prebuilt --secrets-file "$SECRETS_FILE" --message "PR/push preview ${GITHUB_SHA::7}")"
           echo "$UPLOAD_OUT"
           PREVIEW_URL="$(printf '%s\n' "$UPLOAD_OUT" | grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' | head -n 1 || true)"
           echo "preview_url=${PREVIEW_URL}" >> "$GITHUB_OUTPUT"

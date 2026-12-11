@@ -38,25 +38,39 @@ jobs:
           WORKER_ENV: production
           ACCESS_MODE: access
           DISABLE_OUTBOUND_SENDS: ${{ vars.DISABLE_OUTBOUND_SENDS || 'false' }}
+          TURNSTILE_KEYS_ARE_TEST: ${{ vars.TURNSTILE_KEYS_ARE_TEST || 'false' }}
+          AUTO_APPROVE_ENABLED: ${{ vars.AUTO_APPROVE_ENABLED || 'false' }}
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://rws.workers.dev' }}
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
           CF_ACCESS_TEAM_DOMAIN: ${{ vars.CF_ACCESS_TEAM_DOMAIN }}
           CF_ACCESS_AUD: ${{ vars.CF_ACCESS_AUD }}
         run: pnpm build
 
-      - name: Push production secrets and deploy Worker
+      - name: Deploy Worker with production secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          PUBLIC_DB: ${{ secrets.DATABASE_URL_PUBLIC }}
-          ADMIN_DB: ${{ secrets.DATABASE_URL_ADMIN }}
-          HASH_SEC: ${{ secrets.HASH_SECRET }}
-          RESEND_SEND: ${{ secrets.RESEND_API_KEY_SEND }}
-          TURNSTILE_SEC: ${{ secrets.TURNSTILE_SECRET_KEY }}
+          DATABASE_URL_PUBLIC: ${{ secrets.DATABASE_URL_PUBLIC }}
+          DATABASE_URL_ADMIN: ${{ secrets.DATABASE_URL_ADMIN }}
+          HASH_SECRET: ${{ secrets.HASH_SECRET }}
+          RESEND_API_KEY_SEND: ${{ secrets.RESEND_API_KEY_SEND }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
         run: |
           set -euo pipefail
-          printf '%s' "$PUBLIC_DB" | pnpm exec wrangler secret put DATABASE_URL_PUBLIC --name rws
-          printf '%s' "$ADMIN_DB" | pnpm exec wrangler secret put DATABASE_URL_ADMIN --name rws
-          printf '%s' "$HASH_SEC" | pnpm exec wrangler secret put HASH_SECRET --name rws
-          printf '%s' "$RESEND_SEND" | pnpm exec wrangler secret put RESEND_API_KEY_SEND --name rws
-          printf '%s' "$TURNSTILE_SEC" | pnpm exec wrangler secret put TURNSTILE_SECRET_KEY --name rws
-          pnpm exec wrangler deploy --no-bundle --var "WORKER_ENV:production" --var "ACCESS_MODE:access" --var "PUBLIC_SITE_URL:${{ vars.PUBLIC_SITE_URL || 'https://rws.workers.dev' }}" --var "PUBLIC_TURNSTILE_SITE_KEY:${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}"
+          SECRETS_FILE="$(mktemp)"
+          trap 'rm -f "$SECRETS_FILE"' EXIT
+          node -e '
+            const fs = require("node:fs");
+            const keys = [
+              "DATABASE_URL_PUBLIC",
+              "DATABASE_URL_ADMIN",
+              "HASH_SECRET",
+              "RESEND_API_KEY_SEND",
+              "TURNSTILE_SECRET_KEY",
+            ];
+            const out = {};
+            for (const k of keys) {
+              if (process.env[k]) out[k] = process.env[k];
+            }
+            fs.writeFileSync(process.argv[1], JSON.stringify(out), { mode: 0o600 });
+          ' "$SECRETS_FILE"
+          pnpm exec cf deploy --prebuilt --secrets-file "$SECRETS_FILE" --message "Production deploy ${GITHUB_SHA::7}"

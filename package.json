@@ -48,6 +48,7 @@
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@vitest/coverage-v8": "^5.1.2",
+    "cf": "^1.1.0",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
