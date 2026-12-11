@@ -1,0 +1,561 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import StateBlock from '../components/StateBlock.astro';
+import Skeleton from '../components/Skeleton.astro';
+
+const swatches = [
+  { name: 'Canvas', token: '--bg-canvas', hex: '#F3F5F4', contrast: '15.8:1 primary text (AAA)' },
+  { name: 'Surface', token: '--bg-surface', hex: '#FBFCFB', contrast: '16.8:1 primary text (AAA)' },
+  { name: 'Sunken', token: '--bg-sunken', hex: '#E7EBE9', contrast: '14.4:1 primary text (AAA)' },
+  { name: 'Tint', token: '--bg-tint', hex: '#E1E7FA', contrast: '14.0:1 primary text (AAA)' },
+  { name: 'Inverse', token: '--bg-inverse', hex: '#0F1B2D', contrast: '15.8:1 inverse text (AAA)' },
+  {
+    name: 'Border control',
+    token: '--border-control',
+    hex: '#7A8582',
+    contrast: '3.5:1 non-text AA',
+  },
+  {
+    name: 'Accent action',
+    token: '--accent-action',
+    hex: '#2444CC',
+    contrast: '7.6:1 white text (AAA)',
+  },
+  { name: 'Positive', token: '--positive', hex: '#1F6B4A', contrast: '5.5:1 on tint (AA)' },
+  { name: 'Warning', token: '--warning', hex: '#8A5300', contrast: '5.7:1 on tint (AA)' },
+  { name: 'Negative', token: '--negative', hex: '#B42318', contrast: '5.7:1 on tint (AA)' },
+];
+
+const longTitle =
+  'Principal Distributed Systems and Remote Developer Experience Engineer with Deep Asynchronous Documentation Habits Globally';
+const longCompany = 'International Asynchronous Cloud Infrastructure Cooperative Holdings Ltd';
+const longTags = [
+  'TypeScript',
+  'PostgreSQL',
+  'Cloudflare Workers',
+  'Astro',
+  'React',
+  'Distributed Systems',
+  'Async Writing',
+  'API Design',
+  'Security',
+  'Accessibility',
+  'Performance',
+  'Observability',
+];
+
+const activeState = Astro.url.searchParams.get('state') ?? 'all';
+---
+
+<Base
+  title="Meridian Design Styleguide — RWS v2"
+  description="Design tokens, typography scale, contrast notes, controls, and the five UI states for Remote Work Syndicate v2."
+  noindex={true}
+  zone="app"
+>
+  <div class="shell guide">
+    <header class="guide__header">
+      <p class="guide__eyebrow">DESIGN.md contract · Meridian (Direction C)</p>
+      <h1 class="guide__title">Design tokens &amp; UI states</h1>
+      <p class="guide__intro">
+        Flat, bordered, mineral surfaces with Bricolage Grotesque display headings and Figtree body
+        copy. Cobalt accent stays within 10% of the viewport.
+      </p>
+    </header>
+
+    <section class="guide__section" aria-labelledby="type-heading">
+      <h2 id="type-heading" class="guide__h2">1. Typography scale</h2>
+      <div class="panel type-list">
+        <div class="type-row">
+          <span class="type-meta tabular">--fs-hero · 5.5rem</span>
+          <p class="sample-hero">Global remote</p>
+        </div>
+        <div class="type-row">
+          <span class="type-meta tabular">--fs-2xl · 3.5rem</span>
+          <p class="sample-2xl">Vetted shortlist</p>
+        </div>
+        <div class="type-row">
+          <span class="type-meta tabular">--fs-xl · 2rem</span>
+          <p class="sample-xl tabular">$140,000 – $175,000 / year</p>
+        </div>
+        <div class="type-row">
+          <span class="type-meta tabular">--fs-lg · 1.375rem</span>
+          <p class="sample-lg">Card &amp; state heading (22px)</p>
+        </div>
+        <div class="type-row">
+          <span class="type-meta tabular">--fs-md · 1.0625rem</span>
+          <p class="sample-md">
+            Default body copy at 17px, max width 68ch for comfortable reading.
+          </p>
+        </div>
+        <div class="type-row">
+          <span class="type-meta tabular">--fs-sm · 0.9375rem</span>
+          <p class="sample-sm">Inputs, buttons, navigation, and metadata rows (15px).</p>
+        </div>
+        <div class="type-row">
+          <span class="type-meta tabular">--fs-xs · 0.8125rem</span>
+          <p class="sample-xs">Minimum font size: labels, tags, and contrast notes (13px).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide__section" aria-labelledby="colour-heading">
+      <h2 id="colour-heading" class="guide__h2">2. Colours &amp; WCAG AA contrast</h2>
+      <div class="swatch-grid">
+        {
+          swatches.map((swatch) => (
+            <article class="swatch-card">
+              <div class="swatch-chip" style={`background-color: var(${swatch.token});`} />
+              <div class="swatch-info">
+                <h3 class="swatch-name">{swatch.name}</h3>
+                <p class="swatch-token">
+                  <code>{swatch.token}</code> · <span class="tabular">{swatch.hex}</span>
+                </p>
+                <p class="swatch-contrast">{swatch.contrast}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="guide__section" aria-labelledby="controls-heading">
+      <h2 id="controls-heading" class="guide__h2">3. Buttons, inputs &amp; pills</h2>
+      <div class="panel controls-stack">
+        <div class="button-row">
+          <Button variant="primary">Primary action</Button>
+          <Button variant="quiet">Quiet action</Button>
+          <Button variant="ghost">Ghost action</Button>
+          <Button variant="primary" size="dense">Dense 44px</Button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="sg-search">Role keyword</label>
+            <input
+              class="input"
+              id="sg-search"
+              name="q"
+              type="search"
+              placeholder="e.g. TypeScript, AI trainer, async support"
+            />
+            <span class="field-hint">Uses 1.5px --border-control (3.5:1 non-text AA).</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="sg-worktype">Work type</label>
+            <select class="select" id="sg-worktype" name="type">
+              <option value="">All work types</option>
+              <option value="full_time">Full-time</option>
+              <option value="part_time">Part-time</option>
+              <option value="freelance">Freelance</option>
+              <option value="ai_training">AI training</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pill-row">
+          <button class="pill" type="button" aria-pressed="true">Full-time</button>
+          <button class="pill" type="button" aria-pressed="false">Part-time</button>
+          <button class="pill" type="button" aria-pressed="false">Freelance</button>
+          <button class="pill" type="button" aria-pressed="false">AI training</button>
+        </div>
+
+        <label class="check-row" for="sg-consent">
+          <input class="check-input" id="sg-consent" type="checkbox" />
+          <span>I agree to receive weekly remote role digests (never pre-ticked).</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="guide__section" aria-labelledby="states-heading">
+      <h2 id="states-heading" class="guide__h2">4. The five UI states</h2>
+
+      <div class="states-stack">
+        {
+          (activeState === 'all' || activeState === 'loading') && (
+            <div class="state-group">
+              <h3 class="state-group__label">Loading state (static skeleton)</h3>
+              <Skeleton kind="card" count={1} />
+            </div>
+          )
+        }
+
+        {
+          (activeState === 'all' || activeState === 'empty') && (
+            <div class="state-group">
+              <h3 class="state-group__label">Empty state</h3>
+              <StateBlock
+                variant="empty"
+                title="No roles match these filters"
+                description="Try clearing a country or work-type filter, or sign up for alerts when matching roles pass vetting."
+                actionLabel="Clear filters"
+                actionHref="/styleguide"
+                secondaryLabel="Get alerts for this search"
+                secondaryHref="/alerts"
+              />
+            </div>
+          )
+        }
+
+        {
+          (activeState === 'all' || activeState === 'error') && (
+            <div class="state-group">
+              <h3 class="state-group__label">Error state</h3>
+              <StateBlock
+                variant="error"
+                title="Could not load roles right now"
+                description="A temporary network hiccup prevented loading the list. Your filters are preserved."
+                actionLabel="Try again"
+                retryId="sg-retry-btn"
+                secondaryLabel="Report a problem"
+                secondaryHref="/report"
+              />
+            </div>
+          )
+        }
+
+        {
+          (activeState === 'all' || activeState === 'long') && (
+            <div class="state-group">
+              <h3 class="state-group__label">
+                Long-text stress state (120-char title, 60-char company, 12 tags, 5-figure pay)
+              </h3>
+              <article class="long-card" data-state="long">
+                <div class="long-card__mark" aria-hidden="true">
+                  IA
+                </div>
+                <div class="long-card__main">
+                  <h4 class="long-card__title">{longTitle}</h4>
+                  <p class="long-card__company" title={longCompany}>
+                    {longCompany}
+                  </p>
+                  <div class="long-card__tags">
+                    {longTags.map((tag) => (
+                      <span class="tag-chip">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+                <div class="long-card__pay tabular">$185,000 – $240,000 / year</div>
+              </article>
+            </div>
+          )
+        }
+
+        {
+          (activeState === 'all' || activeState === 'success') && (
+            <div class="state-group">
+              <h3 class="state-group__label">Success state</h3>
+              <StateBlock
+                variant="success"
+                title="Check your inbox to confirm"
+                description="We sent a confirmation link. You stay unsubscribed until you open that link."
+                actionLabel="Browse live roles"
+                actionHref="/jobs"
+              />
+            </div>
+          )
+        }
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .guide {
+    padding-block: var(--s7) var(--s8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s7);
+  }
+
+  .guide__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+  }
+
+  .guide__eyebrow {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .guide__title {
+    font-size: var(--fs-xl);
+    line-height: 1.1;
+    font-weight: 800;
+  }
+
+  .guide__intro {
+    font-size: var(--fs-md);
+    color: var(--text-secondary);
+  }
+
+  .guide__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s4);
+  }
+
+  .guide__h2 {
+    font-size: var(--fs-lg);
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  .panel {
+    background-color: var(--bg-surface);
+    border: var(--bw) solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    padding: var(--s5);
+  }
+
+  .type-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s4);
+  }
+
+  .type-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s1);
+    padding-bottom: var(--s4);
+    border-bottom: var(--bw) solid var(--border-subtle);
+  }
+
+  .type-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .type-meta {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .sample-hero {
+    font-family: var(--font-display);
+    font-size: var(--fs-hero);
+    line-height: 0.94;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .sample-2xl {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .sample-xl {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    line-height: 1.1;
+    font-weight: 800;
+  }
+
+  .sample-lg {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  .sample-md {
+    font-size: var(--fs-md);
+    line-height: 1.6;
+  }
+
+  .sample-sm {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .sample-xs {
+    font-size: var(--fs-xs);
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: var(--s4);
+  }
+
+  .swatch-card {
+    background-color: var(--bg-surface);
+    border: var(--bw) solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+
+  .swatch-chip {
+    height: 72px;
+    border-bottom: var(--bw) solid var(--border-subtle);
+  }
+
+  .swatch-info {
+    padding: var(--s4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s1);
+  }
+
+  .swatch-name {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+  }
+
+  .swatch-token,
+  .swatch-contrast {
+    font-size: var(--fs-xs);
+    color: var(--text-secondary);
+  }
+
+  .controls-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s5);
+  }
+
+  .button-row,
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s4);
+  }
+
+  .states-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s5);
+  }
+
+  .state-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .state-group__label {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .long-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: var(--s4);
+    align-items: start;
+    padding: var(--s5);
+    border: var(--bw) solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    background-color: var(--bg-surface);
+  }
+
+  .long-card__mark {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r);
+    background-color: var(--bg-sunken);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--fs-sm);
+  }
+
+  .long-card__main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .long-card__title {
+    font-size: var(--fs-lg);
+    line-height: 1.25;
+    font-weight: 700;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .long-card__company {
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .long-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--s1) var(--s3);
+    border-radius: var(--r-pill);
+    background-color: var(--bg-sunken);
+    color: var(--text-secondary);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+
+  .long-card__pay {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--positive);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .panel,
+    .long-card {
+      padding: var(--s4);
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .long-card {
+      grid-template-columns: 44px minmax(0, 1fr);
+    }
+
+    .long-card__pay {
+      grid-column: 1 / -1;
+      white-space: normal;
+    }
+  }
+</style>

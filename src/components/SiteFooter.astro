@@ -1,0 +1,144 @@
+---
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <p class="site-footer__headline">Remote roles vetted before they reach your week.</p>
+      <p class="site-footer__sub">
+        Free global shortlist. Always links to the original posting. Referral disclosures are
+        labelled in plain English.
+      </p>
+    </div>
+
+    <div class="site-footer__cols">
+      <div class="site-footer__col">
+        <h2 class="site-footer__col-title">Browse</h2>
+        <ul class="site-footer__list">
+          <li><a href="/jobs">Search vetted roles</a></li>
+          <li><a href="/referral-programs">Referral programs</a></li>
+          <li><a href="/match">On-device Match me</a></li>
+          <li><a href="/alerts">Weekly email alerts</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__col-title">Standards</h2>
+        <ul class="site-footer__list">
+          <li><a href="/how-we-vet">How we vet</a></li>
+          <li><a href="/how-we-make-money">How we make money</a></li>
+          <li><a href="/affiliate-disclosure">Affiliate disclosure</a></li>
+          <li><a href="/report">Report a listing</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__col-title">Legal</h2>
+        <ul class="site-footer__list">
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/styleguide">Design styleguide</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap site-footer__meta">
+    <p>&copy; {year} Remote Work Syndicate. No pay-to-rank. CVs never leave your device.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+    padding-block: var(--s8) var(--s6);
+    margin-top: var(--s8);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr);
+    gap: var(--s7);
+    padding-bottom: var(--s7);
+    border-bottom: var(--bw) solid var(--text-secondary);
+  }
+
+  .site-footer__headline {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-on-inverse);
+    margin-bottom: var(--s4);
+    text-wrap: balance;
+  }
+
+  .site-footer__sub {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--border-subtle);
+  }
+
+  .site-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s6);
+  }
+
+  .site-footer__col-title {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--border-strong);
+    margin-bottom: var(--s3);
+  }
+
+  .site-footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-footer__list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-on-inverse);
+    font-size: var(--fs-sm);
+    text-decoration: none;
+  }
+
+  .site-footer__list a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    color: var(--text-on-inverse);
+  }
+
+  .site-footer__meta {
+    padding-top: var(--s5);
+    font-size: var(--fs-xs);
+    color: var(--border-strong);
+  }
+
+  @media (max-width: 900px) {
+    .site-footer__inner {
+      grid-template-columns: 1fr;
+      gap: var(--s6);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .site-footer__cols {
+      grid-template-columns: 1fr;
+      gap: var(--s5);
+    }
+  }
+</style>

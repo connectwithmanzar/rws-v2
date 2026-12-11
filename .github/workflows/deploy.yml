@@ -1,0 +1,62 @@
+name: Deploy Production
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build production bundle
+        env:
+          WORKER_ENV: production
+          ACCESS_MODE: access
+          DISABLE_OUTBOUND_SENDS: ${{ vars.DISABLE_OUTBOUND_SENDS || 'false' }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://rws.workers.dev' }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+          CF_ACCESS_TEAM_DOMAIN: ${{ vars.CF_ACCESS_TEAM_DOMAIN }}
+          CF_ACCESS_AUD: ${{ vars.CF_ACCESS_AUD }}
+        run: pnpm build
+
+      - name: Push production secrets and deploy Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PUBLIC_DB: ${{ secrets.DATABASE_URL_PUBLIC }}
+          ADMIN_DB: ${{ secrets.DATABASE_URL_ADMIN }}
+          HASH_SEC: ${{ secrets.HASH_SECRET }}
+          RESEND_SEND: ${{ secrets.RESEND_API_KEY_SEND }}
+          TURNSTILE_SEC: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$PUBLIC_DB" | pnpm exec wrangler secret put DATABASE_URL_PUBLIC --name rws
+          printf '%s' "$ADMIN_DB" | pnpm exec wrangler secret put DATABASE_URL_ADMIN --name rws
+          printf '%s' "$HASH_SEC" | pnpm exec wrangler secret put HASH_SECRET --name rws
+          printf '%s' "$RESEND_SEND" | pnpm exec wrangler secret put RESEND_API_KEY_SEND --name rws
+          printf '%s' "$TURNSTILE_SEC" | pnpm exec wrangler secret put TURNSTILE_SECRET_KEY --name rws
+          pnpm exec wrangler deploy --no-bundle --var "WORKER_ENV:production" --var "ACCESS_MODE:access" --var "PUBLIC_SITE_URL:${{ vars.PUBLIC_SITE_URL || 'https://rws.workers.dev' }}" --var "PUBLIC_TURNSTILE_SITE_KEY:${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}"

@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import StateBlock from '../components/StateBlock.astro';
+---
+
+<Base
+  title="Remote Work Syndicate — Hand-vetted global remote roles"
+  description="A free, global shortlist of hand-vetted remote roles and verified referral programs. Search here, apply on the original posting."
+  zone="marketing"
+>
+  <section class="hero wrap">
+    <p class="eyebrow">Meridian preview · Chunk 1 skeleton</p>
+    <h1 class="hero-display">Remote roles vetted for real people.</h1>
+    <p class="hero-lede">
+      Remote Work Syndicate v2 is a free, global shortlist of hand-vetted remote roles and verified
+      referral programs. Every listing links directly to the original posting.
+    </p>
+    <div class="hero-actions">
+      <Button variant="primary" href="/styleguide">Inspect design styleguide</Button>
+      <Button variant="quiet" href="/jobs">Search roles (coming soon)</Button>
+    </div>
+  </section>
+
+  <section class="wrap preview-states">
+    <h2 class="section-title">Build status</h2>
+    <StateBlock
+      variant="empty"
+      title="Vetted shortlist lands in upcoming chunks"
+      description="The database schema, design tokens, and environment validation are live. Search, vetting, and alerts are next."
+      actionLabel="Open /styleguide"
+      actionHref="/styleguide"
+    />
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: var(--s9) var(--s7);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s5);
+  }
+
+  .eyebrow {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .hero-lede {
+    font-size: var(--fs-lg);
+    line-height: 1.45;
+    color: var(--text-secondary);
+    max-width: 56ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    padding-top: var(--s2);
+  }
+
+  .preview-states {
+    padding-bottom: var(--s8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s4);
+  }
+
+  .section-title {
+    font-size: var(--fs-xl);
+    line-height: 1.1;
+    font-weight: 800;
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      padding-block: var(--s8) var(--s6);
+    }
+  }
+</style>

@@ -1,0 +1,163 @@
+---
+export interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+
+const navItems = [
+  { href: '/jobs', label: 'Jobs' },
+  { href: '/referral-programs', label: 'Referral programs' },
+  { href: '/match', label: 'Match me' },
+  { href: '/alerts', label: 'Alerts' },
+  { href: '/how-we-vet', label: 'How we vet' },
+];
+
+function isCurrent(href: string, path: string): boolean {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">Remote Work Syndicate</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                class="site-nav__link"
+                href={item.href}
+                aria-current={isCurrent(item.href, currentPath) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: var(--header-h);
+    background-color: var(--bg-canvas);
+    border-bottom: var(--bw) solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s5);
+    padding-block: var(--s3);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s3);
+    min-height: 44px;
+    color: var(--text-primary);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .brand:hover {
+    color: var(--text-primary);
+  }
+
+  .brand__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r);
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 800;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .site-nav {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--s1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--s2) var(--s4);
+    border-radius: var(--r-pill);
+    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-1) var(--ease),
+      color var(--dur-1) var(--ease);
+  }
+
+  .site-nav__link:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-sunken);
+  }
+
+  .site-nav__link[aria-current='page'] {
+    background-color: var(--bg-sunken);
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 900px) {
+    .site-header__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--s2);
+    }
+
+    .site-nav {
+      margin-inline: calc(var(--s2) * -1);
+      padding-inline: var(--s2);
+    }
+  }
+</style>

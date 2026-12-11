@@ -1,0 +1,72 @@
+# RWS v2 Overnight Build Log
+
+- **Branch:** `build/v2` (from `main`)
+- **Run start (UTC):** `2026-12-11T20:12:18Z` (`2026-12-12 01:42:18 IST`)
+- **Mode:** Unattended overnight build (Chunks 1–14 + Stretch Backlog S1–S9)
+
+## Chunk Progress
+
+| #   | Chunk                                                   | Status      | Commit SHA | Checks (typecheck / lint / stylelint / unit / smoke / build / e2e) | Notes                                                                      |
+| --- | ------------------------------------------------------- | ----------- | ---------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| 01  | Repo setup, CI, env validation and design tokens        | DONE        | pending    | typecheck/lint/stylelint/unit(9)/smoke/build/e2e(2) pass           | Astro 7 + `@astrojs/cloudflare@15` + Meridian tokens + `/styleguide` + CI/preview/deploy workflows |
+| 02  | Database layer, roles and RLS tests                     | PENDING     | -          | -                                                                  | -                                                                          |
+| 03  | Ingestion workers (APIs and ATS boards)                 | PENDING     | -          | -                                                                  | -                                                                          |
+| 04  | Rules engine, risk score and link checks                | PENDING     | -          | -                                                                  | -                                                                          |
+| 05  | AI vetter and summariser with budget guard and eval     | PENDING     | -          | -                                                                  | -                                                                          |
+| 06  | Admin: vetting queue, manual add, audit log, spot-check | PENDING     | -          | -                                                                  | -                                                                          |
+| 07  | Calibration checkpoint and auto-approve gate            | PENDING     | -          | -                                                                  | -                                                                          |
+| 08  | App shell, /jobs search and filters                     | PENDING     | -          | -                                                                  | -                                                                          |
+| 09  | Role pages, company pages and SEO                       | PENDING     | -          | -                                                                  | -                                                                          |
+| 10  | Match me (CV or 5 questions, on-device)                 | PENDING     | -          | -                                                                  | -                                                                          |
+| 11  | Referral programs page                                  | PENDING     | -          | -                                                                  | -                                                                          |
+| 12  | Alerts: email digest, Telegram and WhatsApp drafts      | PENDING     | -          | -                                                                  | -                                                                          |
+| 13  | Landing page and how-we-vet                             | PENDING     | -          | -                                                                  | -                                                                          |
+| 14  | Hardening and launch checklist                          | PENDING     | -          | -                                                                  | -                                                                          |
+
+## Stretch Backlog
+
+| ID  | Item                                                                | Status  | Commit SHA | Notes |
+| --- | ------------------------------------------------------------------- | ------- | ---------- | ----- |
+| S1  | Tests & coverage (>= 85% `src/lib` & `src/pages/api`)               | PENDING | -          | -     |
+| S2  | Visual QA (1440 & 390 screenshots in `qa/`)                         | PENDING | -          | -     |
+| S3  | Accessibility audit & fixes                                         | PENDING | -          | -     |
+| S4  | Performance / Lighthouse mobile                                     | PENDING | -          | -     |
+| S5  | SEO programmatic pages & `docs/SEO-PLAN.md`                         | PENDING | -          | -     |
+| S6  | Admin UX polish                                                     | PENDING | -          | -     |
+| S7  | Preview sample data seeding (Neon `preview` only)                   | PENDING | -          | -     |
+| S8  | Documentation (`ARCHITECTURE.md`, `RUNBOOK.md`, ADRs, `MORNING.md`) | PENDING | -          | -     |
+| S9  | OWASP hardening review & `SECURITY-NOTES.md`                        | PENDING | -          | -     |
+
+## Mocked or Waiting on a Secret
+
+- `NEON_API_KEY` (LATER) -> Per-PR Neon branch automation -> `.github/workflows/migrate.yml` / `.github/workflows/ci.yml` uses static `preview` Neon branch (`NEON_PREVIEW_BRANCH_ID`).
+- `TURNSTILE_SECRET_KEY` / `PUBLIC_TURNSTILE_SITE_KEY` (TEST) -> Turnstile forms -> `src/env.ts` + Turnstile components (using Cloudflare official always-pass test keys with `TURNSTILE_KEYS_ARE_TEST=true`).
+- `ACCESS_MODE=preview-mock`, `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD` (LATER) -> Admin auth -> `src/middleware.ts`, `src/lib/access.ts` (real JWT verification built and tested with mocked JWKS; previews run `preview-mock` on `WORKER_ENV=preview` only).
+- `RESEND_API_KEY_BROADCAST`, `RESEND_AUDIENCE_ID`, `EMAIL_FROM` (MOCK/LATER) -> Weekly digest broadcast & custom sender -> `scripts/digest/send.ts` (degrades to dry-run when missing or `DISABLE_OUTBOUND_SENDS=true`).
+- `TELEGRAM_CHANNEL_ID` (MOCK/LATER) -> Channel posting -> `scripts/digest/send.ts` (stays dry-run draft until channel created and `DISABLE_OUTBOUND_SENDS=false`).
+- `PUBLIC_TELEGRAM_URL`, `PUBLIC_WHATSAPP_URL` (MOCK) -> Community channel buttons -> UI shows disabled/placeholder state when `#` or unset.
+- `SENTRY_DSN` (MOCK/SKIP) -> Error tracking -> Skipped per `SECRETS.md` (Workers Logs used instead).
+
+## Decisions
+
+- **2026-12-11T20:12:18Z (Chunk 1):** Copied all specification files (`DESIGN.md`, `SECRETS.md`, `QA-CHECKLIST.md`, `0001`–`0003`, `grant_login_roles.sql`, `schema-smoke.test.mjs`) verbatim from `origin/build-pack` to avoid transcription discrepancies.
+- **2026-12-11T20:12:18Z (Chunk 1):** Self-hosting `Bricolage Grotesque` and `Figtree` variable latin `.woff2` files in `public/fonts/` via `@fontsource-variable/*` packages so there are zero runtime Google Fonts requests.
+- **2026-12-11T20:23:00Z (Chunk 1):** `@astrojs/cloudflare@15` uses `@cloudflare/vite-plugin` and emits the built Worker into `.cloudflare/output/v1/workers/default/bundle/entry.mjs` with static assets under `.cloudflare/output/v1/workers/default/assets` (and requires `cloudflare.config.ts` alongside `wrangler.jsonc`); configured `wrangler.jsonc` with `no_bundle: true` and updated `preview.yml`/`deploy.yml` accordingly, verified with `wrangler versions upload --dry-run`.
+- **2026-12-11T20:23:00Z (Chunk 1):** Used `eslint-plugin-jsx-a11y-x` (ESLint 10 compatible fork of `eslint-plugin-jsx-a11y`) + `eslint-plugin-astro` `flat/jsx-a11y-strict`, and ignored verbatim `db/tests/schema-smoke.test.mjs` in ESLint/Prettier so build-pack SQL/test files remain untouched.
+
+## Retries and Blockers
+
+_None yet._
+
+## Manzar's Morning To-Do
+
+- Review and merge draft PR `build/v2` -> `main` after verifying CI & preview.
+- Create real Turnstile widget keys (`TURNSTILE_SECRET_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`) and set `TURNSTILE_KEYS_ARE_TEST=false`.
+- Create Cloudflare Access app for `/admin/*` and configure `ACCESS_MODE=access`, `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`.
+- Verify sending domain in Resend (DNS records) + create Resend Audience (`RESEND_AUDIENCE_ID`) and Broadcast key (`RESEND_API_KEY_BROADCAST`), set `EMAIL_FROM`.
+- Create Telegram channel (`TELEGRAM_CHANNEL_ID`) and public invite URLs (`PUBLIC_TELEGRAM_URL`, `PUBLIC_WHATSAPP_URL`).
+- Optionally set `NEON_API_KEY` for per-PR ephemeral Neon branches.
+- Create GitHub `production` Environment with required reviewer and enable branch protection on `main`.
+- Run calibration week (50+ reviewed decisions at >= 95% agreement and 100+ human approvals) before considering `AUTO_APPROVE_ENABLED=true`.
+- Review legal drafts (`/privacy`, `/terms`) and recheck seeded referral programs before publishing them.
+- Follow `docs/LAUNCH.md` for production go/no-go.
