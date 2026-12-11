@@ -1,0 +1,57 @@
+---
+import type { ReferralProgramPublic } from '../../schemas/referrals';
+
+export interface Props {
+  programs: ReadonlyArray<ReferralProgramPublic>;
+}
+
+const { programs } = Astro.props;
+---
+
+{
+  programs.length >= 1 && (
+    <section class="marketing-section" aria-labelledby="referral-teaser-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="section-kicker">Verified referral directory</span>
+            <h2 id="referral-teaser-heading" class="section-heading">
+              Checked referral programs
+            </h2>
+            <p class="section-sub">
+              Official talent referral programs whose public sharing rules we verified against the
+              published terms—never hidden behind undisclosed links.
+            </p>
+          </div>
+          <a href="/referral-programs" class="section-action-link">
+            View all referral programs
+          </a>
+        </div>
+
+        <div class="referral-teaser-grid">
+          {programs.map((program) => (
+            <article class="referral-teaser-card">
+              {program.affiliateUrl && (
+                <span class="referral-teaser-card__disclosure">
+                  Includes labelled referral link
+                </span>
+              )}
+              <h3 class="vet-step-card__title">
+                <a href={`/referral-programs/${program.slug}`}>{program.name}</a>
+              </h3>
+              <p class="vet-step-card__body">
+                {program.hiresFor
+                  ? `Focus: ${program.hiresFor}`
+                  : 'Verified public referral program'}
+                {program.geography ? ` · ${program.geography}` : ''}
+              </p>
+              <p class="referral-teaser-card__payout">
+                <strong>Quoted payout:</strong> "{program.payoutText}"
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

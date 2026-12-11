@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-07",
+  "expected": "legit",
+  "category": "legit_freelance",
+  "input": {
+    "title": "Freelance Accessibility Specialist",
+    "companyName": "CivicWeb Digital",
+    "companyDomain": "civicweb.example",
+    "workType": "freelance",
+    "categorySlug": "design",
+    "locationText": "Remote",
+    "salaryText": "$3,500 - $5,000 per audit project",
+    "applyHost": "civicweb.example",
+    "sourceKind": "remotive_api",
+    "descriptionText": "Deliver WCAG 2.2 AA accessibility audits covering screen-reader testing, keyboard navigation, and remediation guidance on fixed project retainers."
+  }
+}

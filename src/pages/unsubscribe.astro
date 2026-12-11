@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import '../styles/pages.css';
+import '../styles/alerts.css';
+import { unsubscribeAlertToken } from '../lib/alerts/service';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { getClientIp } from '../lib/security';
+import { normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+const token = Astro.url.searchParams.get('token')?.trim() ?? '';
+const ip = getClientIp(Astro.request);
+
+// Handle RFC 8058 one-click POST (List-Unsubscribe=One-Click) cleanly
+if (Astro.request.method === 'POST') {
+  const contentType = Astro.request.headers.get('content-type') ?? '';
+  let postToken = token;
+  if (!postToken && contentType.includes('application/x-www-form-urlencoded')) {
+    const rawBody = await Astro.request.text();
+    const form = new URLSearchParams(rawBody);
+    postToken = form.get('token')?.trim() ?? '';
+  } else {
+    await Astro.request.text().catch(() => '');
+  }
+
+  if (!postToken) {
+    return new Response('Missing unsubscribe token\n', {
+      status: 400,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    });
+  }
+
+  const outcome = await unsubscribeAlertToken({
+    rawToken: postToken,
+    ip,
+    overrideEnv: rawEnv,
+  });
+
+  if (outcome.rateLimited) {
+    return new Response('Too many requests\n', {
+      status: 429,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+    });
+  }
+
+  return new Response(outcome.ok ? 'Unsubscribed\n' : 'Token invalid or already unsubscribed\n', {
+    status: outcome.ok ? 200 : 404,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
+  });
+}
+
+const rawState = Astro.url.searchParams.get('state')?.trim();
+const stateOverride =
+  isPreview &&
+  (rawState === 'loading' ||
+    rawState === 'empty' ||
+    rawState === 'error' ||
+    rawState === 'long' ||
+    rawState === 'success')
+    ? rawState
+    : null;
+
+let unsubscribed = false;
+let rateLimited = false;
+
+if (stateOverride === 'success' || stateOverride === 'long') {
+  unsubscribed = true;
+} else if (stateOverride === 'error' || stateOverride === 'empty') {
+  unsubscribed = false;
+} else if (token.length > 0 && stateOverride !== 'loading') {
+  const outcome = await unsubscribeAlertToken({
+    rawToken: token,
+    ip,
+    overrideEnv: rawEnv,
+  });
+  unsubscribed = outcome.ok;
+  rateLimited = Boolean(outcome.rateLimited);
+}
+
+if (rateLimited) {
+  Astro.response.status = 429;
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+
+const canonicalUrl = `${siteOrigin}/unsubscribe`;
+---
+
+<Base
+  title="Unsubscribe from alerts — Remote Work Syndicate"
+  description="One-click unsubscribe from Remote Work Syndicate email alerts."
+  canonical={canonicalUrl}
+  robotsContent="noindex, nofollow"
+  zone="app"
+>
+  <div class="shell alerts-shell">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', href: '/' },
+        { name: 'Weekly alerts', href: '/alerts' },
+        { name: 'Unsubscribe' },
+      ]}
+    />
+
+    {
+      stateOverride === 'loading' ? (
+        <section class="alerts-token-card" aria-busy="true">
+          <div class="alerts-skeleton" style="width: 40%;" />
+          <div class="alerts-skeleton" style="width: 85%; height: 32px;" />
+        </section>
+      ) : unsubscribed ? (
+        <section class="alerts-token-card" role="status" data-testid="unsubscribe-success">
+          <span class="alerts-token-badge alerts-token-badge--ok">Unsubscribed</span>
+          <h1 class="page-title" style="font-size: var(--fs-xl);">
+            You are unsubscribed
+          </h1>
+          <p class="page-lead">
+            We have removed your address from future weekly digests. If you ever decide to return,
+            you will need to confirm your address again via double opt-in.
+          </p>
+          <div class="alerts-token-actions">
+            <a class="btn-primary-full" style="width: auto; padding-inline: 24px;" href="/jobs">
+              Browse vetted roles
+            </a>
+            <a class="btn-quiet-inline" href="/alerts">
+              Re-subscribe on Alerts
+            </a>
+          </div>
+        </section>
+      ) : rateLimited ? (
+        <section class="alerts-token-card" role="alert">
+          <span class="alerts-token-badge alerts-token-badge--error">Too many attempts</span>
+          <h1 class="page-title" style="font-size: var(--fs-xl);">
+            Please wait a moment and try again
+          </h1>
+          <p class="page-lead">
+            We temporarily rate-limited unsubscribe link lookups from this connection.
+          </p>
+        </section>
+      ) : (
+        <section class="alerts-token-card" role="alert" data-testid="unsubscribe-invalid">
+          <span class="alerts-token-badge alerts-token-badge--error">
+            Link already used or invalid
+          </span>
+          <h1 class="page-title" style="font-size: var(--fs-xl);">
+            This unsubscribe link is no longer active
+          </h1>
+          <p class="page-lead">
+            If you already unsubscribed with this link, you will not receive future digest emails.
+            Need help? Review your settings on the Alerts page.
+          </p>
+          <div class="alerts-token-actions">
+            <a class="btn-primary-full" style="width: auto; padding-inline: 24px;" href="/alerts">
+              Open Alerts page
+            </a>
+            <a class="btn-quiet-inline" href="/jobs">
+              Browse vetted roles
+            </a>
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>

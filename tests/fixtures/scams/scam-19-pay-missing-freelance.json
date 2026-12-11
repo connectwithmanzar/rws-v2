@@ -1,0 +1,28 @@
+{
+  "expectedReason": "pay_missing",
+  "expectedBand": "high",
+  "input": {
+    "title": "Freelance Python Scraper",
+    "companyName": "DataHarbor Inc",
+    "companyDomain": "dataharbor.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 450,
+    "descriptionText": "Build resilient headless data pipelines and scheduled ETL parsers for public regulatory datasets. Deliver clean JSON schemas with automated validation tests on a flexible freelance schedule.",
+    "workType": "freelance",
+    "categorySlug": "data-ml",
+    "applyUrl": "https://dataharbor.example/apply/scraper",
+    "sourceUrl": "https://dataharbor.example/jobs/scraper",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": null,
+    "payMax": null,
+    "currency": null,
+    "payPeriod": null,
+    "salaryText": null,
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

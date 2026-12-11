@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { MatchWizard } from '../components/match/MatchWizard';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import '../styles/jobs.css';
+import '../styles/match.css';
+
+const rawEnv = getRuntimeEnv();
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+const rawState = Astro.url.searchParams.get('state');
+const stateOverride =
+  isPreview &&
+  (rawState === 'loading' ||
+    rawState === 'empty' ||
+    rawState === 'error' ||
+    rawState === 'long' ||
+    rawState === 'success')
+    ? rawState
+    : undefined;
+
+const siteOrigin = Astro.url.origin;
+
+if (stateOverride === 'error') {
+  Astro.response.headers.set('Cache-Control', 'no-store');
+} else {
+  Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+}
+---
+
+<Base
+  title="Match me privately — Remote Work Syndicate"
+  description="Drop your CV or answer 5 questions to rank vetted remote roles locally in your browser. Your CV never leaves your device."
+  canonical={`${siteOrigin}/match`}
+  robotsContent={stateOverride ? 'noindex, follow' : 'index, follow'}
+  zone="app"
+>
+  <MatchWizard client:load stateOverride={stateOverride} isPreview={isPreview} />
+</Base>

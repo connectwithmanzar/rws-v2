@@ -1,0 +1,386 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CheckedPanel from '../../components/CheckedPanel.astro';
+import HoursRuler from '../../components/HoursRuler.astro';
+import '../../styles/jobs.css';
+import '../../styles/pages.css';
+import {
+  WORK_TYPE_LABELS,
+  formatHoursLabel,
+  formatLocationRule,
+  formatPayDisplay,
+  formatRelativeAge,
+  getCompanyInitials,
+} from '../../lib/jobs/filters';
+import { loadRolePageData } from '../../lib/jobs/service';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+import { buildBreadcrumbSchema, normalizeSiteUrl } from '../../lib/seo/schema';
+import { resolveSiteOrigin } from '../../lib/seo/sitemap';
+
+const slug = Astro.params.slug?.trim() ?? '';
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const roleData = await loadRolePageData(slug, rawEnv);
+
+if (roleData.kind === 'missing') {
+  Astro.response.status = 404;
+} else if (roleData.kind === 'gone') {
+  Astro.response.status = 410;
+}
+
+const isLive = roleData.kind === 'live';
+const isGone = roleData.kind === 'gone';
+const job = isLive ? roleData.job : null;
+const similarJobs = isLive ? roleData.similarJobs : isGone ? roleData.similarJobs : [];
+
+const pageTitle = job
+  ? `${job.title} at ${job.companyName} — Remote Work Syndicate`
+  : isGone
+    ? `${roleData.title ?? 'Closed remote role'} (No longer open) — Remote Work Syndicate`
+    : 'Role not found — Remote Work Syndicate';
+
+const pageDescription = job
+  ? `${WORK_TYPE_LABELS[job.workType]} remote role at ${job.companyName}. ${
+      formatPayDisplay(job).text
+    }. ${job.summary ?? 'Hand-vetted listing linking back to the original posting.'}`
+  : isGone
+    ? 'This vetted remote role is no longer open. Browse similar active remote roles on Remote Work Syndicate.'
+    : 'This remote role listing could not be found.';
+
+const canonicalUrl = job
+  ? `${siteOrigin}/jobs/${job.slug}`
+  : `${siteOrigin}/jobs/${encodeURIComponent(slug || 'missing')}`;
+
+const breadcrumbItems = job
+  ? [
+      { name: 'Home', url: '/' },
+      { name: 'Jobs', url: '/jobs' },
+      ...(job.categorySlug && job.categoryName
+        ? [{ name: job.categoryName, url: `/remote-jobs/${job.categorySlug}` }]
+        : []),
+      { name: job.title, url: `/jobs/${job.slug}` },
+    ]
+  : [
+      { name: 'Home', url: '/' },
+      { name: 'Jobs', url: '/jobs' },
+      { name: isGone ? 'Role closed' : 'Not found', url: canonicalUrl },
+    ];
+
+const jsonLd = isLive ? [buildBreadcrumbSchema(siteOrigin, breadcrumbItems)] : [];
+
+const payInfo = job ? formatPayDisplay(job) : null;
+const hoursLabel = job ? formatHoursLabel(job) : null;
+const shouldShowRuler =
+  job !== null &&
+  (job.hoursMin !== null ||
+    job.hoursMax !== null ||
+    job.tzMinOffset !== null ||
+    job.tzMaxOffset !== null);
+const checkedAge = job ? formatRelativeAge(job.linkCheckedAt ?? job.approvedAt) : null;
+const seniorityLabel = job?.seniority
+  ? job.seniority.charAt(0).toUpperCase() + job.seniority.slice(1)
+  : 'Not specified';
+---
+
+<Base
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalUrl}
+  robotsContent={isLive ? undefined : isGone ? 'noindex, follow' : 'noindex, nofollow'}
+  zone="app"
+  ogType={isLive ? 'article' : 'website'}
+  jsonLd={jsonLd}
+>
+  <div class="shell page-shell">
+    <Breadcrumbs
+      items={breadcrumbItems.map((b, i) =>
+        i === breadcrumbItems.length - 1 ? { name: b.name } : { name: b.name, href: b.url },
+      )}
+    />
+
+    {
+      roleData.isPreviewSampleFallback && (
+        <div class="preview-note-pill" style="align-self: flex-start;">
+          Preview sample dataset active (DATABASE_URL_PUBLIC not set locally)
+        </div>
+      )
+    }
+
+    {
+      isLive && job && payInfo && (
+        <>
+          <div class="role-layout">
+            <article class="role-main">
+              <section class="surface-card">
+                <div class="role-header">
+                  <div class="company-mark" aria-hidden="true">
+                    {getCompanyInitials(job.companyName)}
+                  </div>
+                  <div class="role-header__meta">
+                    <div class="role-header__company-line">
+                      <a href={`/companies/${job.companySlug}`} style="font-weight: 700;">
+                        {job.companyName}
+                      </a>
+                      <span>· Tier {job.companyTier}</span>
+                      {job.categorySlug && job.categoryName && (
+                        <span>
+                          · <a href={`/remote-jobs/${job.categorySlug}`}>{job.categoryName}</a>
+                        </span>
+                      )}
+                    </div>
+                    <h1 class="page-title">{job.title}</h1>
+                  </div>
+                </div>
+
+                {job.summary && <p class="page-lead">{job.summary}</p>}
+
+                <div class="role-facts-grid">
+                  <div>
+                    <span class="role-fact__label">Work type</span>
+                    <span class="role-fact__value">{WORK_TYPE_LABELS[job.workType]}</span>
+                  </div>
+                  <div>
+                    <span class="role-fact__label">Eligibility</span>
+                    <span class="role-fact__value">{formatLocationRule(job)}</span>
+                  </div>
+                  <div>
+                    <span class="role-fact__label">Hours</span>
+                    <span class="role-fact__value">{hoursLabel ?? 'Check posting'}</span>
+                  </div>
+                  <div>
+                    <span class="role-fact__label">Seniority</span>
+                    <span class="role-fact__value">{seniorityLabel}</span>
+                  </div>
+                  <div>
+                    <span class="role-fact__label">Compensation</span>
+                    <span class="role-fact__value tabular">{payInfo.text}</span>
+                  </div>
+                  <div>
+                    <span class="role-fact__label">Last checked</span>
+                    <span class="role-fact__value tabular">{checkedAge}</span>
+                  </div>
+                </div>
+
+                {job.skills.length > 0 && (
+                  <div>
+                    <h2 style="font-size: var(--fs-sm); font-weight: 700; margin-bottom: var(--s2);">
+                      Skills mentioned
+                    </h2>
+                    <ul class="pill-list">
+                      {job.skills.map((skill) => (
+                        <li class="pill-item">{skill}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {shouldShowRuler && (
+                  <HoursRuler
+                    hoursMin={job.hoursMin}
+                    hoursMax={job.hoursMax}
+                    tzMinOffset={job.tzMinOffset}
+                    tzMaxOffset={job.tzMaxOffset}
+                    locationPolicy={job.locationPolicy}
+                    animate={false}
+                  />
+                )}
+              </section>
+
+              <CheckedPanel job={job} />
+            </article>
+
+            <aside class="role-aside" aria-label="Apply and source attribution">
+              <div class="surface-card surface-card--ink">
+                <div>
+                  <span class="field-hint">Compensation</span>
+                  <div
+                    class:list={[
+                      'tabular',
+                      payInfo.isMissing ? 'pay-figure--missing' : 'pay-figure pay-figure--xl',
+                    ]}
+                    style="margin-top: var(--s1);"
+                  >
+                    {payInfo.text}
+                  </div>
+                </div>
+
+                <a
+                  href={`/go/${job.id}?ch=web`}
+                  class="btn-primary-full"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Apply on {job.sourceName}
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 3h6v6" />
+                    <path d="M10 14 21 3" />
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  </svg>
+                </a>
+
+                <p class="field-hint">
+                  Original posting:{' '}
+                  <a href={job.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    {job.sourceAttribution ?? `Found on ${job.sourceName}`}
+                  </a>
+                </p>
+
+                <hr style="border: 0; border-top: var(--bw) solid var(--border-subtle); width: 100%; margin: 0;" />
+
+                <div style="display: flex; flex-direction: column; gap: var(--s2);">
+                  <a href={`/companies/${job.companySlug}`} class="btn-quiet-inline">
+                    More roles at {job.companyName}
+                  </a>
+                  <a
+                    href={`/report?job=${encodeURIComponent(job.id)}`}
+                    style="font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted);"
+                  >
+                    Report an issue with this listing
+                  </a>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          {similarJobs.length > 0 && (
+            <section aria-labelledby="similar-roles-heading">
+              <h2
+                id="similar-roles-heading"
+                style="font-size: var(--fs-lg); font-weight: 700; margin-bottom: var(--s4);"
+              >
+                Similar live remote roles
+              </h2>
+              <div class="similar-grid">
+                {similarJobs.map((sim) => {
+                  const simPay = formatPayDisplay(sim);
+                  return (
+                    <article class="similar-card">
+                      <div>
+                        <p class="field-hint">
+                          {sim.companyName} · {WORK_TYPE_LABELS[sim.workType]}
+                        </p>
+                        <h3 style="margin-top: var(--s1);">
+                          <a class="similar-card__title" href={`/jobs/${sim.slug}`}>
+                            {sim.title}
+                          </a>
+                        </h3>
+                      </div>
+                      <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--s2); flex-wrap: wrap;">
+                        <span
+                          class:list={[
+                            'tabular',
+                            simPay.isMissing ? 'pay-figure--missing' : 'pay-figure',
+                          ]}
+                        >
+                          {simPay.text}
+                        </span>
+                        <span class="field-hint">{formatLocationRule(sim)}</span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </>
+      )
+    }
+
+    {
+      isGone && (
+        <>
+          <section class="surface-card surface-card--ink" data-state="gone">
+            <span class="page-eyebrow">HTTP 410 · Listing retired</span>
+            <h1 class="page-title">
+              {roleData.title
+                ? `${roleData.title} is no longer open`
+                : 'This role is no longer open'}
+            </h1>
+            <p class="page-lead">
+              We remove or retire listings as soon as the original posting closes, expires, or fails
+              our link checks. Browse active vetted roles below or set up weekly alerts.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--s3);">
+              <a href="/jobs" class="btn-quiet-inline">
+                Browse all vetted roles
+              </a>
+              <a href="/alerts" class="btn-quiet-inline">
+                Get weekly role alerts
+              </a>
+            </div>
+          </section>
+
+          {similarJobs.length > 0 && (
+            <section aria-labelledby="gone-similar-heading">
+              <h2
+                id="gone-similar-heading"
+                style="font-size: var(--fs-lg); font-weight: 700; margin-bottom: var(--s4);"
+              >
+                Similar live roles open right now
+              </h2>
+              <div class="similar-grid">
+                {similarJobs.map((sim) => {
+                  const simPay = formatPayDisplay(sim);
+                  return (
+                    <article class="similar-card">
+                      <div>
+                        <p class="field-hint">
+                          {sim.companyName} · {WORK_TYPE_LABELS[sim.workType]}
+                        </p>
+                        <h3 style="margin-top: var(--s1);">
+                          <a class="similar-card__title" href={`/jobs/${sim.slug}`}>
+                            {sim.title}
+                          </a>
+                        </h3>
+                      </div>
+                      <span
+                        class:list={[
+                          'tabular',
+                          simPay.isMissing ? 'pay-figure--missing' : 'pay-figure',
+                        ]}
+                      >
+                        {simPay.text}
+                      </span>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </>
+      )
+    }
+
+    {
+      !isLive && !isGone && (
+        <section class="surface-card" data-state="missing">
+          <span class="page-eyebrow">HTTP 404 · Not found</span>
+          <h1 class="page-title">We could not find that role</h1>
+          <p class="page-lead">
+            The link may be mistyped or the posting may have never passed vetting. Search currently
+            approved roles or try on-device Match me.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--s3);">
+            <a href="/jobs" class="btn-quiet-inline">
+              Search vetted roles
+            </a>
+            <a href="/match" class="btn-quiet-inline">
+              Try Match me
+            </a>
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>

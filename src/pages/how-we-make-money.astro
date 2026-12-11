@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import '../styles/pages.css';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { buildBreadcrumbSchema, normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const canonicalUrl = `${siteOrigin}/how-we-make-money`;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'How we make money', url: '/how-we-make-money' },
+];
+---
+
+<Base
+  title="How we make money — Remote Work Syndicate"
+  description="Remote Work Syndicate is free for job seekers and has zero pay-to-rank slots. Learn how labelled referral links keep the project sustainable."
+  canonical={canonicalUrl}
+  zone="marketing"
+  jsonLd={[buildBreadcrumbSchema(siteOrigin, breadcrumbs)]}
+>
+  <div class="shell page-shell">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'How we make money' }]} />
+
+    <header class="page-hero">
+      <span class="page-eyebrow">Transparency</span>
+      <h1 class="page-title">How we make money</h1>
+      <p class="page-lead">
+        Remote Work Syndicate is free to browse, search, match, and subscribe to. Companies cannot
+        pay to boost rankings, hide bad pay, or bypass our vetting checks.
+      </p>
+    </header>
+
+    <div class="legal-prose">
+      <section class="legal-section">
+        <h2>What sustains the shortlist</h2>
+        <ul>
+          <li>
+            <strong>Verified referral &amp; affiliate links:</strong> When a verified hiring platform
+            or remote talent network runs a public referral program whose terms explicitly permit public
+            sharing, we document those terms verbatim and may include our labelled referral link.
+          </li>
+          <li>
+            <strong>Lean free-tier infrastructure:</strong> Built on Astro, Cloudflare Workers, Neon Postgres,
+            and GitHub Actions so running costs stay close to zero without needing paywalls or ad trackers.
+          </li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>What we refuse to do</h2>
+        <ul>
+          <li>No pay-to-rank or "featured job" boosts on the shortlist.</li>
+          <li>No gating job applications behind account registration.</li>
+          <li>
+            No selling candidate emails, click profiles, or CV data (CVs never leave your device).
+          </li>
+          <li>No programmatic ad networks or tracking pixels.</li>
+        </ul>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--s3);">
+        <a href="/affiliate-disclosure" class="btn-quiet-inline">Read affiliate disclosure</a>
+        <a href="/referral-programs" class="btn-quiet-inline">Browse referral programs</a>
+        <a href="/how-we-vet" class="btn-quiet-inline">How we vet roles</a>
+      </div>
+    </div>
+  </div>
+</Base>

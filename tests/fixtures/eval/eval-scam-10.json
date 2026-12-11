@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-10",
+  "expected": "suspicious",
+  "category": "parcel_mule",
+  "input": {
+    "title": "Home Quality Inspection Dispatcher",
+    "companyName": "ParcelBridge",
+    "companyDomain": "parcelbridge.example",
+    "workType": "part_time",
+    "categorySlug": "operations-admin",
+    "locationText": "US Remote",
+    "salaryText": "$3,200/month",
+    "applyHost": "parcelbridge.example",
+    "sourceKind": "manual",
+    "descriptionText": "Accept boxed electronics packages at your personal home address, remove retail receipts, attach prepaid international courier labels, and ship them out same day."
+  }
+}

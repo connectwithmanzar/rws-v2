@@ -1,0 +1,70 @@
+---
+import '../../styles/admin.css';
+import Base from '../../layouts/Base.astro';
+import AdminBannerStrip from '../../components/admin/AdminBannerStrip.astro';
+import { AdminDraftsView } from '../../components/admin/AdminDraftsView';
+import type { ViewStateOverride } from '../../components/admin/AdminWorkspace';
+import { loadAdminChannelPosts } from '../../lib/alerts/service';
+import { loadCalibrationReport } from '../../lib/admin/service';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+
+const adminAuth = Astro.locals.adminAuth;
+if (!adminAuth) {
+  return new Response('403 Forbidden', { status: 403 });
+}
+
+const rawEnv = getRuntimeEnv();
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+const rawState = isPreview ? Astro.url.searchParams.get('state') : null;
+const stateOverride: ViewStateOverride =
+  rawState === 'loading' ||
+  rawState === 'empty' ||
+  rawState === 'error' ||
+  rawState === 'long' ||
+  rawState === 'success'
+    ? rawState
+    : null;
+
+const [calibrationReport, draftsData] = await Promise.all([
+  loadCalibrationReport(rawEnv),
+  loadAdminChannelPosts(rawEnv),
+]);
+---
+
+<Base
+  title="Channel Drafts — Admin — RWS v2"
+  description="Review, edit, approve, and copy Telegram and WhatsApp channel drafts."
+  noindex={true}
+  zone="admin"
+>
+  <div class="shell admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="admin-header__eyebrow">RWS Operations · Telegram &amp; WhatsApp</p>
+        <h1 class="admin-header__title">Channel Drafts</h1>
+      </div>
+      <div class="admin-header__meta">
+        <a href="/admin">Vetting</a>
+        <span>·</span>
+        <a href="/admin/digest">Weekly digest</a>
+        <span>·</span>
+        <a href="/admin/calibration">Calibration</a>
+      </div>
+    </header>
+
+    <AdminBannerStrip
+      showMockBanner={adminAuth.showMockBanner}
+      turnstileKeysAreTest={adminAuth.turnstileKeysAreTest}
+      usingPreviewMockDb={calibrationReport.usingPreviewMockDb || draftsData.usingPreviewMockDb}
+      calibration={calibrationReport.calibration}
+      autoApproveEnabled={calibrationReport.autoApproveEnabled}
+    />
+
+    <AdminDraftsView
+      client:load
+      initialPosts={draftsData.posts}
+      csrfToken={Astro.locals.csrfToken ?? ''}
+      stateOverride={stateOverride}
+    />
+  </div>
+</Base>

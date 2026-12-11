@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import '../styles/pages.css';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { buildBreadcrumbSchema, normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const canonicalUrl = `${siteOrigin}/affiliate-disclosure`;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Affiliate disclosure', url: '/affiliate-disclosure' },
+];
+---
+
+<Base
+  title="Affiliate & referral disclosure — Remote Work Syndicate"
+  description="Plain-English disclosure explaining how Remote Work Syndicate labels referral links and keeps job rankings strictly independent."
+  canonical={canonicalUrl}
+  zone="app"
+  jsonLd={[buildBreadcrumbSchema(siteOrigin, breadcrumbs)]}
+>
+  <div class="shell page-shell">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Affiliate disclosure' }]} />
+
+    <header class="page-hero">
+      <span class="page-eyebrow">Editorial Independence</span>
+      <h1 class="page-title">Affiliate &amp; referral disclosure</h1>
+      <p class="page-lead">
+        RWS may earn a fee if you join through a labelled referral or affiliate link, at no cost to
+        you. Paid relationships never buy placement or higher rank anywhere on this site.
+      </p>
+    </header>
+
+    <div class="legal-prose">
+      <section class="legal-section">
+        <h2>Standard disclosure text</h2>
+        <div class="surface-card surface-card--ink">
+          <p style="font-weight: 700;">
+            &ldquo;RWS may earn a fee if you join through this link, at no cost to you.&rdquo;
+          </p>
+          <p class="field-hint">
+            This notice appears beside every referral program link where an affiliate or referral
+            link is active.
+          </p>
+        </div>
+      </section>
+
+      <section class="legal-section">
+        <h2>Strict boundaries</h2>
+        <ul>
+          <li>
+            <strong>No pay-to-rank in job search:</strong> Job listings on <code>/jobs</code> are sorted
+            purely by newest checked, compensation, or weekly hours — never by commercial payouts.
+          </li>
+          <li>
+            <strong>Referral directory sorted neutrally:</strong> On{' '}
+            <a href="/referral-programs">/referral-programs</a>, programs are grouped by kind
+            (Worker, Client, Recruiter) and ordered alphabetically by name, never by payout size.
+          </li>
+          <li>
+            <strong>Terms checked before publishing:</strong> Every published referral program requires
+            public posting confirmation and a recorded verification date; any program requiring re-verification
+            is held from public view automatically.
+          </li>
+          <li>
+            <strong>Excluded programs:</strong> Programs whose terms disallow public referral link sharing
+            (including OnFrontiers) are never listed or linked.
+          </li>
+        </ul>
+      </section>
+
+      <p>
+        Read more on <a href="/how-we-make-money">how we make money</a> and{' '}
+        <a href="/how-we-vet">how we vet every role</a>.
+      </p>
+    </div>
+  </div>
+</Base>

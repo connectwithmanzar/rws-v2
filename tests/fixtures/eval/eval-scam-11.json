@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-11",
+  "expected": "suspicious",
+  "category": "task_scam",
+  "input": {
+    "title": "App Optimization Click Specialist",
+    "companyName": "BoostRank Interactive",
+    "companyDomain": "boostrank.example",
+    "workType": "freelance",
+    "categorySlug": "marketing",
+    "locationText": "Worldwide",
+    "salaryText": "$150 - $400/day",
+    "applyHost": "wa.me",
+    "sourceKind": "manual",
+    "descriptionText": "Tap submit on 40 app store optimization sets daily to earn commission rebates. Occasional lucky order batches require topping up your merchant balance before withdrawing."
+  }
+}

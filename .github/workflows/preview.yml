@@ -1,0 +1,120 @@
+name: Preview
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: preview-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check Cloudflare token availability
+        id: cf-check
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping Cloudflare preview: CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID not set"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup pnpm
+        if: steps.cf-check.outputs.enabled == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        if: steps.cf-check.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.cf-check.outputs.enabled == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Worker bundle
+        if: steps.cf-check.outputs.enabled == 'true'
+        env:
+          WORKER_ENV: preview
+          ACCESS_MODE: preview-mock
+          DISABLE_OUTBOUND_SENDS: 'true'
+          TURNSTILE_KEYS_ARE_TEST: ${{ vars.TURNSTILE_KEYS_ARE_TEST || 'true' }}
+          AUTO_APPROVE_ENABLED: 'false'
+          PUBLIC_SITE_URL: https://rws.manzar298.workers.dev
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA' }}
+        run: pnpm build
+
+      - name: Ensure Worker exists and upload preview version
+        id: upload
+        if: steps.cf-check.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DATABASE_URL_PUBLIC: ${{ secrets.DATABASE_URL_PUBLIC_PREVIEW }}
+          DATABASE_URL_ADMIN: ${{ secrets.DATABASE_URL_ADMIN_PREVIEW }}
+          HASH_SECRET: ${{ secrets.HASH_SECRET }}
+          RESEND_API_KEY_SEND: ${{ secrets.RESEND_API_KEY_SEND }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          SECRETS_FILE="$(mktemp)"
+          trap 'rm -f "$SECRETS_FILE"' EXIT
+          node -e '
+            const fs = require("node:fs");
+            const keys = [
+              "DATABASE_URL_PUBLIC",
+              "DATABASE_URL_ADMIN",
+              "HASH_SECRET",
+              "RESEND_API_KEY_SEND",
+              "TURNSTILE_SECRET_KEY",
+            ];
+            const out = {};
+            for (const k of keys) {
+              if (process.env[k]) out[k] = process.env[k];
+            }
+            fs.writeFileSync(process.argv[1], JSON.stringify(out), { mode: 0o600 });
+          ' "$SECRETS_FILE"
+
+          if ! pnpm exec cf workers versions list >/dev/null 2>&1; then
+            echo "Initial creation of preview Worker rws on *.workers.dev"
+            pnpm exec cf deploy --prebuilt --secrets-file "$SECRETS_FILE" --message "Initial preview ${GITHUB_SHA::7}"
+          fi
+
+          UPLOAD_OUT="$(pnpm exec cf workers versions create --prebuilt --secrets-file "$SECRETS_FILE" --message "PR/push preview ${GITHUB_SHA::7}" 2>&1)"
+          echo "$UPLOAD_OUT"
+          PREVIEW_URL="$(printf '%s\n' "$UPLOAD_OUT" | grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' | tail -n 1 || true)"
+          echo "preview_url=${PREVIEW_URL}" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview URL on open PR
+        if: steps.cf-check.outputs.enabled == 'true' && steps.upload.outputs.preview_url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ steps.upload.outputs.preview_url }}
+        run: |
+          PR_NUM=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            PR_NUM="${{ github.event.pull_request.number }}"
+          else
+            PR_NUM="$(gh pr list --repo "${{ github.repository }}" --head "${{ github.ref_name }}" --json number --jq '.[0].number // empty')"
+          fi
+          if [ -n "$PR_NUM" ]; then
+            gh pr comment "$PR_NUM" --repo "${{ github.repository }}" --body "Cloudflare Worker preview uploaded for \`${GITHUB_SHA::7}\`: $PREVIEW_URL" || true
+          fi

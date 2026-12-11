@@ -1,0 +1,40 @@
+---
+export interface BreadcrumbLink {
+  name: string;
+  href?: string;
+}
+
+export interface Props {
+  items: ReadonlyArray<BreadcrumbLink>;
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol class="breadcrumbs__list">
+    {
+      items.map((item, idx) => {
+        const isLast = idx === items.length - 1;
+        return (
+          <li class="breadcrumbs__item">
+            {idx > 0 && (
+              <span class="breadcrumbs__sep" aria-hidden="true">
+                /
+              </span>
+            )}
+            {isLast || !item.href ? (
+              <span class="breadcrumbs__current" aria-current={isLast ? 'page' : undefined}>
+                {item.name}
+              </span>
+            ) : (
+              <a class="breadcrumbs__link" href={item.href}>
+                {item.name}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

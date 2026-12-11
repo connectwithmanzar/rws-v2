@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/marketing/Hero.astro';
+import HoursRulerShowcase from '../components/marketing/HoursRulerShowcase.astro';
+import LatestRoles from '../components/marketing/LatestRoles.astro';
+import VetSteps from '../components/marketing/VetSteps.astro';
+import AiTrainingLane from '../components/marketing/AiTrainingLane.astro';
+import ReferralTeaser from '../components/marketing/ReferralTeaser.astro';
+import AlertsBlock from '../components/marketing/AlertsBlock.astro';
+import '../styles/pages.css';
+import '../styles/jobs.css';
+import '../styles/alerts.css';
+import '../styles/marketing.css';
+import { getConsentStatement, resolveConsentTextVersion } from '../lib/alerts/consent';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { loadLandingSnapshot } from '../lib/landing/snapshot';
+import { buildWebSiteSchema, normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const canonicalUrl = `${siteOrigin}/`;
+
+const requestedState =
+  rawEnv.WORKER_ENV === 'preview' ? Astro.url.searchParams.get('state')?.trim() : null;
+
+const isPreviewState =
+  requestedState === 'loading' ||
+  requestedState === 'empty' ||
+  requestedState === 'error' ||
+  requestedState === 'long' ||
+  requestedState === 'success';
+
+if (isPreviewState) {
+  Astro.response.headers.set('Cache-Control', 'no-store');
+} else {
+  Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+}
+
+const baseSnapshot = await loadLandingSnapshot(rawEnv);
+
+const effectiveSnapshot = (() => {
+  if (requestedState === 'empty') {
+    return {
+      ...baseSnapshot,
+      totalLiveRoles: 0,
+      payStatedPct: null,
+      lastUpdatedAt: null,
+      latestRoles: [],
+      hoursRoles: [],
+      aiTrainingRoles: [],
+      publishedReferrals: [],
+    };
+  }
+  if (requestedState === 'long') {
+    return {
+      ...baseSnapshot,
+      latestRoles: baseSnapshot.latestRoles.map((role, idx) =>
+        idx === 0
+          ? {
+              ...role,
+              title:
+                'Principal Distributed Systems & Observability Platform Architect — Multi-Region Kubernetes & Telemetry Infrastructure',
+              summary:
+                'Designing deterministic scheduling pipelines, high-throughput telemetry collectors, and resilient storage abstractions for globally distributed engineering teams across Europe, North America, and APAC.',
+            }
+          : role,
+      ),
+    };
+  }
+  return baseSnapshot;
+})();
+
+const consentVersion = resolveConsentTextVersion(rawEnv);
+const consentStatement = getConsentStatement(consentVersion);
+const turnstileSiteKey =
+  typeof rawEnv.PUBLIC_TURNSTILE_SITE_KEY === 'string'
+    ? rawEnv.PUBLIC_TURNSTILE_SITE_KEY.trim()
+    : '';
+const turnstileIsTest = String(rawEnv.TURNSTILE_KEYS_ARE_TEST ?? 'true') === 'true';
+const telegramUrl =
+  typeof rawEnv.PUBLIC_TELEGRAM_URL === 'string' ? rawEnv.PUBLIC_TELEGRAM_URL.trim() : '#';
+const whatsappUrl =
+  typeof rawEnv.PUBLIC_WHATSAPP_URL === 'string' ? rawEnv.PUBLIC_WHATSAPP_URL.trim() : '#';
+---
+
+<Base
+  title="Remote Work Syndicate — Hand-vetted global remote roles"
+  description="A free, global shortlist of hand-vetted remote roles, transparent AI training pay, and verified referral programs. Search here, apply straight on the original posting."
+  canonical={canonicalUrl}
+  zone="marketing"
+  jsonLd={[buildWebSiteSchema(siteOrigin)]}
+>
+  <Hero
+    totalLiveRoles={effectiveSnapshot.totalLiveRoles}
+    payStatedPct={effectiveSnapshot.payStatedPct}
+    lastUpdatedAt={effectiveSnapshot.lastUpdatedAt}
+  />
+
+  <HoursRulerShowcase roles={effectiveSnapshot.hoursRoles} />
+
+  <LatestRoles
+    roles={effectiveSnapshot.latestRoles}
+    isLoadingState={requestedState === 'loading'}
+    isErrorState={requestedState === 'error'}
+  />
+
+  <VetSteps />
+
+  <AiTrainingLane roles={effectiveSnapshot.aiTrainingRoles} />
+
+  <ReferralTeaser programs={effectiveSnapshot.publishedReferrals} />
+
+  <AlertsBlock
+    consentVersion={consentVersion}
+    consentStatement={consentStatement}
+    turnstileSiteKey={turnstileSiteKey}
+    turnstileIsTest={turnstileIsTest}
+    telegramUrl={telegramUrl}
+    whatsappUrl={whatsappUrl}
+    stateOverride={requestedState === 'success' ? 'success' : null}
+  />
+</Base>

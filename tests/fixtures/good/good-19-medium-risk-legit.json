@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "medium",
+  "input": {
+    "title": "Remote Full-Stack TypeScript Developer",
+    "companyName": "HarborStack Studio",
+    "companyDomain": "harborstack.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 500,
+    "descriptionText": "HarborStack Studio builds accessible workflow tools for distributed nonprofits and civic organizations. We are hiring a remote TypeScript and Astro engineer to build clean server-rendered interfaces, write thorough Vitest integration suites, tune Postgres query indexes, and participate in calm weekly architectural design reviews across US and EU overlap hours.",
+    "workType": "full_time",
+    "categorySlug": "software-engineering",
+    "applyUrl": "https://apply.harborstack-portal.example/jobs/fullstack",
+    "sourceUrl": "https://harborstack.example/careers/fullstack",
+    "sourceKind": "remoteok_api",
+    "sourceTrust": 2,
+    "payMin": 125000,
+    "payMax": 150000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$125,000 - $150,000",
+    "postedAt": "2026-12-04T10:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}
