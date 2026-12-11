@@ -29,6 +29,8 @@
     "eval:vet": "tsx scripts/eval/run.ts",
     "source:add": "tsx scripts/ingest/source-add.ts",
     "seed:sample": "tsx scripts/seed/sample.ts",
+    "digest:build": "tsx scripts/digest/build.ts",
+    "digest:send": "tsx scripts/digest/send.ts",
     "qa:all": "pnpm typecheck && pnpm lint && pnpm stylelint && pnpm test && pnpm test:db:smoke && pnpm build"
   },
   "dependencies": {

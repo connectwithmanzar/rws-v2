@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { AlertForm } from '../components/alerts/AlertForm';
+import '../styles/pages.css';
+import '../styles/alerts.css';
+import { getConsentStatement, resolveConsentTextVersion } from '../lib/alerts/consent';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { buildBreadcrumbSchema, normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+
+const initialEmail = Astro.url.searchParams.get('email')?.trim() ?? '';
+const initialTopic = Astro.url.searchParams.get('topic')?.trim() ?? '';
+const rawState = Astro.url.searchParams.get('state')?.trim();
+const stateOverride =
+  isPreview &&
+  (rawState === 'loading' ||
+    rawState === 'empty' ||
+    rawState === 'error' ||
+    rawState === 'long' ||
+    rawState === 'success')
+    ? rawState
+    : null;
+
+const consentVersion = resolveConsentTextVersion(rawEnv);
+const consentStatement = getConsentStatement(consentVersion);
+const turnstileSiteKey =
+  typeof rawEnv.PUBLIC_TURNSTILE_SITE_KEY === 'string'
+    ? rawEnv.PUBLIC_TURNSTILE_SITE_KEY.trim()
+    : '';
+const turnstileIsTest = String(rawEnv.TURNSTILE_KEYS_ARE_TEST ?? 'true') === 'true';
+
+const telegramUrl =
+  typeof rawEnv.PUBLIC_TELEGRAM_URL === 'string' && rawEnv.PUBLIC_TELEGRAM_URL.startsWith('http')
+    ? rawEnv.PUBLIC_TELEGRAM_URL
+    : null;
+const whatsappUrl =
+  typeof rawEnv.PUBLIC_WHATSAPP_URL === 'string' && rawEnv.PUBLIC_WHATSAPP_URL.startsWith('http')
+    ? rawEnv.PUBLIC_WHATSAPP_URL
+    : null;
+
+const canonicalUrl = `${siteOrigin}/alerts`;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Weekly alerts', url: '/alerts' },
+];
+---
+
+<Base
+  title="Weekly vetted remote alerts — Remote Work Syndicate"
+  description="One verified weekly digest of hand-vetted remote roles. Double opt-in, unticked consent by default, and one-click unsubscribe."
+  canonical={canonicalUrl}
+  zone="app"
+  jsonLd={[buildBreadcrumbSchema(siteOrigin, breadcrumbs)]}
+>
+  <div class="shell alerts-shell">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Weekly alerts' }]} />
+
+    <header class="page-hero">
+      <span class="page-eyebrow">Weekly shortlist</span>
+      <h1 class="page-title">Get vetted remote roles once a week</h1>
+      <p class="page-lead">
+        Receive our human-checked weekly shortlist with direct employer links and stated pay. No
+        daily clutter, double opt-in confirmation, and one-click unsubscribe in every email.
+      </p>
+    </header>
+
+    <div class="alerts-grid">
+      <AlertForm
+        client:load
+        initialEmail={initialEmail}
+        initialTopic={initialTopic}
+        consentVersion={consentVersion}
+        consentStatement={consentStatement}
+        turnstileSiteKey={turnstileSiteKey}
+        turnstileIsTest={turnstileIsTest}
+        stateOverride={stateOverride}
+      />
+
+      <aside class="alerts-aside">
+        <section class="alerts-card">
+          <h2 style="font-size: var(--fs-lg);">What you receive</h2>
+          <ul class="alerts-list">
+            <li>
+              <strong>One email per week:</strong> Sent only after a human reviewer approves the edition.
+              Never automated spam.
+            </li>
+            <li>
+              <strong>Verified listings only:</strong> Every link points to the company&apos;s real careers
+              page or verified ATS posting.
+            </li>
+            <li>
+              <strong>Double opt-in &amp; instant exit:</strong> Confirm within 48 hours. Unsubscribe
+              in one click at any time without logging in.
+            </li>
+          </ul>
+        </section>
+
+        <section class="alerts-card">
+          <h2 style="font-size: var(--fs-lg);">Other alert channels</h2>
+          <div class="alerts-channel-row">
+            <div class="alerts-channel-box">
+              <strong>Telegram channel</strong>
+              <p class="alerts-help">Human-approved shortlist summaries posted after review.</p>
+              {
+                telegramUrl ? (
+                  <a href={telegramUrl} target="_blank" rel="noopener noreferrer">
+                    Open Telegram channel
+                  </a>
+                ) : (
+                  <span class="alerts-help">Channel link will appear here once published.</span>
+                )
+              }
+            </div>
+
+            <div class="alerts-channel-box">
+              <strong>WhatsApp broadcast</strong>
+              <p class="alerts-help">Curated summaries formatted for community updates.</p>
+              {
+                whatsappUrl ? (
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    Open WhatsApp channel
+                  </a>
+                ) : (
+                  <span class="alerts-help">Channel link will appear here once published.</span>
+                )
+              }
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Base>
