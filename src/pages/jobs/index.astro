@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import { JobList } from '../../components/jobs/JobList';
+import {
+  hasActiveJobFilters,
+  parseJobSearchParams,
+  serializeJobSearchParams,
+} from '../../lib/jobs/filters';
+import { loadPublicCategories, loadPublicJobs } from '../../lib/jobs/service';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+import '../../styles/jobs.css';
+
+const rawEnv = getRuntimeEnv();
+const filters = parseJobSearchParams(Astro.url.searchParams);
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+const rawState = Astro.url.searchParams.get('state');
+const stateOverride =
+  isPreview &&
+  (rawState === 'loading' ||
+    rawState === 'empty' ||
+    rawState === 'error' ||
+    rawState === 'long' ||
+    rawState === 'success')
+    ? rawState
+    : undefined;
+
+let initialData = {
+  items: [] as Awaited<ReturnType<typeof loadPublicJobs>>['data']['items'],
+  total: 0,
+  page: filters.page,
+  pageSize: filters.pageSize,
+  totalPages: 0,
+};
+let categories: Awaited<ReturnType<typeof loadPublicCategories>> = [];
+let isPreviewSampleFallback = false;
+let ssrError = stateOverride === 'error';
+
+if (!ssrError) {
+  try {
+    const [jobsResult, catList] = await Promise.all([
+      loadPublicJobs(filters, rawEnv),
+      loadPublicCategories(rawEnv),
+    ]);
+    initialData = jobsResult.data;
+    isPreviewSampleFallback = jobsResult.isPreviewSampleFallback;
+    categories = catList;
+  } catch {
+    ssrError = true;
+  }
+}
+
+const hasFilters = hasActiveJobFilters(filters) || Boolean(stateOverride);
+const siteOrigin = Astro.url.origin;
+const cleanCanonical = `${siteOrigin}/jobs`;
+
+function pageUrl(pageNum: number): string {
+  const qs = serializeJobSearchParams({ ...filters, page: pageNum }).toString();
+  return qs ? `${siteOrigin}/jobs?${qs}` : cleanCanonical;
+}
+
+const prevHref = initialData.page > 1 ? pageUrl(initialData.page - 1) : null;
+const nextHref = initialData.page < initialData.totalPages ? pageUrl(initialData.page + 1) : null;
+
+if (ssrError) {
+  Astro.response.headers.set('Cache-Control', 'no-store');
+} else {
+  Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+  Astro.response.headers.set('CDN-Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+}
+---
+
+<Base
+  title="Search Vetted Remote Roles — Remote Work Syndicate"
+  description="Browse hand-vetted full-time, part-time, freelance, and AI-training remote roles worldwide."
+  canonical={cleanCanonical}
+  robotsContent={hasFilters ? 'noindex, follow' : undefined}
+  zone="app"
+>
+  <Fragment slot="head">
+    {prevHref && <link rel="prev" href={prevHref} />}
+    {nextHref && <link rel="next" href={nextHref} />}
+  </Fragment>
+
+  <JobList
+    client:load
+    initialData={initialData}
+    initialFilters={filters}
+    categories={categories}
+    stateOverride={ssrError ? 'error' : stateOverride}
+    isPreviewSampleFallback={isPreviewSampleFallback}
+  />
+</Base>

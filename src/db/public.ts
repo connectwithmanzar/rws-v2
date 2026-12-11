@@ -128,14 +128,45 @@ function mapReferralProgramRow(row: Record<string, unknown>): ReferralProgramPub
   });
 }
 
+function payPeriodAnnualMultiplier(period: JobFilters['payPeriod']): number | null {
+  switch (period) {
+    case 'year':
+      return 1;
+    case 'month':
+      return 12;
+    case 'week':
+      return 52;
+    case 'day':
+      return 260;
+    case 'hour':
+      return 2080;
+    case 'task':
+    case 'project':
+    case undefined:
+      return null;
+    default: {
+      const _exhaustive: never = period;
+      return _exhaustive;
+    }
+  }
+}
+
 function buildJobsWhereSql(filters: JobFilters): SQL {
   const conditions: SQL[] = [sql`1 = 1`];
 
   if (filters.q && filters.q.trim().length > 0) {
     conditions.push(sql`search_tsv @@ websearch_to_tsquery('simple', ${filters.q.trim()})`);
   }
-  if (filters.workType) {
-    conditions.push(sql`work_type = ${filters.workType}`);
+  const activeWorkTypes =
+    filters.workTypes && filters.workTypes.length > 0
+      ? filters.workTypes
+      : filters.workType
+        ? [filters.workType]
+        : [];
+  if (activeWorkTypes.length === 1) {
+    conditions.push(sql`work_type = ${activeWorkTypes[0]!}`);
+  } else if (activeWorkTypes.length > 1) {
+    conditions.push(sql`work_type = ANY(${textArraySql(activeWorkTypes)})`);
   }
   if (filters.category) {
     conditions.push(sql`category_slug = ${filters.category}`);
@@ -157,6 +188,25 @@ function buildJobsWhereSql(filters: JobFilters): SQL {
   if (filters.minPayAnnual !== undefined) {
     conditions.push(
       sql`(pay_min IS NOT NULL OR pay_max IS NOT NULL) AND ${ANNUALIZED_PAY_EXPR} >= ${filters.minPayAnnual}`,
+    );
+  }
+  if (filters.payMin !== undefined && filters.payMin > 0) {
+    const period = filters.payPeriod ?? 'year';
+    const mult = payPeriodAnnualMultiplier(period);
+    if (mult !== null) {
+      const annualizedTarget = filters.payMin * mult;
+      conditions.push(
+        sql`(pay_min IS NOT NULL OR pay_max IS NOT NULL) AND ${ANNUALIZED_PAY_EXPR} >= ${annualizedTarget}`,
+      );
+    } else {
+      conditions.push(
+        sql`pay_period = ${period} AND COALESCE(pay_max, pay_min) >= ${filters.payMin}`,
+      );
+    }
+  }
+  if (filters.postedDays !== undefined) {
+    conditions.push(
+      sql`COALESCE(posted_at, approved_at) >= now() - make_interval(days => ${filters.postedDays})`,
     );
   }
   if (filters.hoursMax !== undefined) {

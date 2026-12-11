@@ -76,6 +76,7 @@ export type JobSort = z.infer<typeof JobSortSchema>;
 export const JobFiltersSchema = z.object({
   q: z.string().trim().max(120).optional(),
   workType: WorkTypeSchema.optional(),
+  workTypes: z.array(WorkTypeSchema).max(4).optional(),
   category: z
     .string()
     .trim()
@@ -91,6 +92,9 @@ export const JobFiltersSchema = z.object({
   locationPolicy: LocationPolicySchema.optional(),
   payStated: z.boolean().optional(),
   minPayAnnual: z.coerce.number().min(0).max(2_000_000).optional(),
+  payMin: z.coerce.number().min(0).max(2_000_000).optional(),
+  payPeriod: PayPeriodSchema.optional(),
+  postedDays: z.union([z.literal(7), z.literal(14), z.literal(30)]).optional(),
   hoursMax: z.coerce.number().int().min(1).max(80).optional(),
   tzOffsetMinutes: z.coerce.number().int().min(-720).max(840).optional(),
   seniority: SenioritySchema.optional(),
@@ -102,7 +106,7 @@ export const JobFiltersSchema = z.object({
     .optional(),
   sort: JobSortSchema.default('newest'),
   page: z.coerce.number().int().min(1).max(1000).default(1),
-  pageSize: z.coerce.number().int().min(1).max(50).default(25),
+  pageSize: z.coerce.number().int().min(1).max(50).default(20),
 });
 export type JobFilters = z.infer<typeof JobFiltersSchema>;
 

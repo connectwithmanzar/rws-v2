@@ -156,8 +156,16 @@ function isCurrent(href: string, path: string): boolean {
     }
 
     .site-nav {
-      margin-inline: calc(var(--s2) * -1);
-      padding-inline: var(--s2);
+      overflow-x: visible;
+    }
+
+    .site-nav__list {
+      flex-wrap: wrap;
+      gap: var(--s1);
+    }
+
+    .site-nav__link {
+      padding: var(--s2) var(--s3);
     }
   }
 </style>

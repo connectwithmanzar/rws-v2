@@ -9,6 +9,7 @@ export interface Props {
   description?: string;
   canonical?: string;
   noindex?: boolean;
+  robotsContent?: 'index, follow' | 'noindex, follow' | 'noindex, nofollow';
   zone?: 'marketing' | 'app' | 'admin';
 }
 
@@ -17,10 +18,12 @@ const {
   description = 'Hand-vetted global remote roles and verified referral programs. No accounts required; apply on the original posting.',
   canonical,
   noindex = false,
+  robotsContent,
   zone = 'app',
 } = Astro.props;
 
 const canonicalUrl = canonical ?? Astro.url.href;
+const effectiveRobots = robotsContent ?? (noindex ? 'noindex, nofollow' : null);
 ---
 
 <!doctype html>
@@ -32,7 +35,7 @@ const canonicalUrl = canonical ?? Astro.url.href;
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {effectiveRobots && <meta name="robots" content={effectiveRobots} />}
     <link
       rel="preload"
       as="font"

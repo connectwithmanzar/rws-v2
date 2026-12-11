@@ -65,6 +65,14 @@ export function buildAdminCsrfCookieHeader(token: string, requestUrl: string): s
   return parts.join('; ');
 }
 
+export function getClientIp(request: Request): string {
+  const cfIp = request.headers.get('cf-connecting-ip')?.trim();
+  if (cfIp) return cfIp;
+  const xff = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  if (xff) return xff;
+  return '0.0.0.0';
+}
+
 export function isSameOriginRequest(request: Request): boolean {
   const expectedOrigin = new URL(request.url).origin;
   const originHeader = request.headers.get('Origin');
