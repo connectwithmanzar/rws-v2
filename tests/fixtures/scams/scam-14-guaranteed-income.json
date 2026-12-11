@@ -1,0 +1,28 @@
+{
+  "expectedReason": "guaranteed_income_or_mlm",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Digital Earnings Associate",
+    "companyName": "Prosperity Stream Co",
+    "companyDomain": "prosperitystream.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 400,
+    "descriptionText": "Work just two hours a day from your phone posting affiliate promos. Guaranteed $2,500 per week with no experience required! Earn unlimited passive income right away while building your personal online side hustle.",
+    "workType": "freelance",
+    "categorySlug": "marketing",
+    "applyUrl": "https://prosperitystream.example/apply",
+    "sourceUrl": "https://prosperitystream.example/jobs/1",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 500,
+    "payMax": 2500,
+    "currency": "USD",
+    "payPeriod": "week",
+    "salaryText": "$500-$2,500/week",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

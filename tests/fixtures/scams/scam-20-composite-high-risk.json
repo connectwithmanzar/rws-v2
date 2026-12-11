@@ -1,0 +1,28 @@
+{
+  "expectedReason": null,
+  "expectedBand": "high",
+  "input": {
+    "title": "Immediate Remote Support Agent",
+    "companyName": "Mirage Outsourcing",
+    "companyDomain": "mirageoutsourcing.example",
+    "companyTier": "C",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 240,
+    "descriptionText": "Urgent hiring! Start today and apply today for immediate onboarding! Earn up to $250,000 assisting online customers remotely from home.",
+    "workType": "full_time",
+    "categorySlug": "customer-support",
+    "applyUrl": "https://thirdparty-portal-unrelated.example/apply/1",
+    "sourceUrl": "https://mirageoutsourcing.example/jobs/1",
+    "sourceKind": "remoteok_api",
+    "sourceTrust": 2,
+    "payMin": null,
+    "payMax": 250000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "up to $250,000",
+    "postedAt": "2026-09-01T00:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": true
+  }
+}

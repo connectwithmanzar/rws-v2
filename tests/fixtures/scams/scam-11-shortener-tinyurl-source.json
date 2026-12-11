@@ -1,0 +1,28 @@
+{
+  "expectedReason": "shortener_or_unrelated_url",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Bookkeeper",
+    "companyName": "Northwind Ledgers",
+    "companyDomain": "northwindledgers.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 450,
+    "descriptionText": "Maintain monthly reconciliations, prepare quarterly close packets, and collaborate with external CPAs on recurring SaaS billing audits across distributed teams.",
+    "workType": "part_time",
+    "categorySlug": "operations-admin",
+    "applyUrl": "https://northwindledgers.example/jobs/bookkeeper",
+    "sourceUrl": "https://tinyurl.com/northwind-bookkeeper",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 35,
+    "payMax": 45,
+    "currency": "USD",
+    "payPeriod": "hour",
+    "salaryText": "$35-$45/hr",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

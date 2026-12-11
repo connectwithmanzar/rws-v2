@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Design Systems Lead",
+    "companyName": "PostHog",
+    "companyDomain": "posthog.com",
+    "companyTier": "A",
+    "companyEvidenceCount": 4,
+    "domainResolvable": true,
+    "domainAgeDays": 2200,
+    "descriptionText": "PostHog builds an all-in-one suite of open source developer tools including product analytics, session replay, feature flags, and experiments. We are looking for a remote Design Systems Lead to refine typography, spacing tokens, accessible React primitives, and Figma libraries across all product squads while collaborating openly in public repositories with high autonomy.",
+    "workType": "full_time",
+    "categorySlug": "design",
+    "applyUrl": "https://jobs.ashbyhq.com/posthog/design-systems",
+    "sourceUrl": "https://jobs.ashbyhq.com/posthog/design-systems",
+    "sourceKind": "ashby_board",
+    "sourceTrust": 5,
+    "payMin": 150000,
+    "payMax": 185000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$150k-$185k",
+    "postedAt": "2026-12-05T14:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

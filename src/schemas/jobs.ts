@@ -24,6 +24,9 @@ export type PaySource = z.infer<typeof PaySourceSchema>;
 export const RiskBandSchema = z.enum(['low', 'medium', 'high']);
 export type RiskBand = z.infer<typeof RiskBandSchema>;
 
+export const LinkStatusSchema = z.enum(['unchecked', 'live', 'redirect', 'dead']);
+export type LinkStatus = z.infer<typeof LinkStatusSchema>;
+
 export const JobStatusSchema = z.enum([
   'ingested',
   'vetting',

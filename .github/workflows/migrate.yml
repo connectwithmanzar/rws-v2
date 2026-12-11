@@ -65,6 +65,8 @@ jobs:
         if: steps.db-check.outputs.preview_enabled == 'true'
         env:
           RUN_NEON_DB_TESTS: 'true'
+          WORKER_ENV: preview
+          ACCESS_MODE: preview-mock
           DATABASE_URL_PUBLIC_PREVIEW: ${{ secrets.DATABASE_URL_PUBLIC_PREVIEW }}
           DATABASE_URL_ADMIN_PREVIEW: ${{ secrets.DATABASE_URL_ADMIN_PREVIEW }}
           DATABASE_URL_WORKER_PREVIEW: ${{ secrets.DATABASE_URL_WORKER_PREVIEW }}

@@ -1,0 +1,28 @@
+{
+  "expectedReason": "shortener_or_unrelated_url",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Operations Associate",
+    "companyName": "Cedarline Group",
+    "companyDomain": "cedarline.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 450,
+    "descriptionText": "Coordinate remote vendor onboarding, track weekly KPIs across engineering and finance teams, and manage documentation updates in Notion across global offices.",
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "applyUrl": "https://bit.ly/cedarline-apply-now",
+    "sourceUrl": "https://cedarline.example/careers",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 70000,
+    "payMax": 85000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$70,000 - $85,000",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

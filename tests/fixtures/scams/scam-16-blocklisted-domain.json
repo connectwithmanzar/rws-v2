@@ -1,0 +1,29 @@
+{
+  "expectedReason": "blocklisted",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Software Engineer",
+    "companyName": "BadActor Corp",
+    "companyDomain": "badactor-jobs.example",
+    "companyTier": "C",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 400,
+    "descriptionText": "Build full stack web applications in TypeScript and React with a remote engineering team supporting global SaaS workflows and distributed services.",
+    "workType": "full_time",
+    "categorySlug": "software-engineering",
+    "applyUrl": "https://badactor-jobs.example/apply",
+    "sourceUrl": "https://badactor-jobs.example/careers",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 120000,
+    "payMax": 140000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$120k-$140k",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false,
+    "blocklist": [{ "kind": "domain", "value": "badactor-jobs.example" }]
+  }
+}

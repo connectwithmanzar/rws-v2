@@ -63,6 +63,8 @@ describe.skipIf(!RUN_LIVE)('Neon preview branch live role & RLS verification', (
     );
 
     const db = publicDb({
+      WORKER_ENV: 'preview',
+      ACCESS_MODE: 'preview-mock',
       DATABASE_URL_PUBLIC: process.env.DATABASE_URL_PUBLIC_PREVIEW,
     });
     const [cats, jobs, refs] = await Promise.all([

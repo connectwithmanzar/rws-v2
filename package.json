@@ -24,6 +24,7 @@
     "db:migrate:dry": "tsx scripts/migrate.ts --dry-run",
     "ingest": "tsx scripts/ingest/run.ts",
     "purge": "tsx scripts/purge.ts",
+    "linkcheck": "tsx scripts/vet/linkcheck.ts",
     "source:add": "tsx scripts/ingest/source-add.ts",
     "qa:all": "pnpm typecheck && pnpm lint && pnpm stylelint && pnpm test && pnpm test:db:smoke && pnpm build"
   },

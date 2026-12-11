@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Senior Search Relevance Engineer",
+    "companyName": "Elastic",
+    "companyDomain": "elastic.co",
+    "companyTier": "A",
+    "companyEvidenceCount": 5,
+    "domainResolvable": true,
+    "domainAgeDays": 4500,
+    "descriptionText": "Join Elastic's distributed search engineering group working from home anywhere in EMEA or the Americas. You will tune hybrid BM25 and dense vector ranking pipelines, design offline evaluation benchmarks, optimize JVM memory efficiency for large shards, and collaborate with product engineering squads across Apache Lucene and Elasticsearch releases.",
+    "workType": "full_time",
+    "categorySlug": "data-ml",
+    "applyUrl": "https://jobs.greenhouse.io/elastic/jobs/900112",
+    "sourceUrl": "https://jobs.greenhouse.io/elastic/jobs/900112",
+    "sourceKind": "greenhouse_board",
+    "sourceTrust": 5,
+    "payMin": 160000,
+    "payMax": 195000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$160,000 - $195,000",
+    "postedAt": "2026-12-06T12:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "expectedReason": "messaging_app_apply",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Content Moderator",
+    "companyName": "SignalWave Ops",
+    "companyDomain": "signalwave.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 400,
+    "descriptionText": "Review flagged community posts and escalate policy violations asynchronously from anywhere. Fast onboarding available today through our recruiting desk for qualified applicants around the world.",
+    "workType": "part_time",
+    "categorySlug": "operations-admin",
+    "applyUrl": "https://t.me/signalwave_hiring",
+    "sourceUrl": "https://signalwave.example/jobs/mod",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 25,
+    "payMax": 35,
+    "currency": "USD",
+    "payPeriod": "hour",
+    "salaryText": "$25-$35/hr",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}
