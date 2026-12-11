@@ -1,85 +1,123 @@
 ---
 import Base from '../layouts/Base.astro';
-import Button from '../components/Button.astro';
-import StateBlock from '../components/StateBlock.astro';
+import Hero from '../components/marketing/Hero.astro';
+import HoursRulerShowcase from '../components/marketing/HoursRulerShowcase.astro';
+import LatestRoles from '../components/marketing/LatestRoles.astro';
+import VetSteps from '../components/marketing/VetSteps.astro';
+import AiTrainingLane from '../components/marketing/AiTrainingLane.astro';
+import ReferralTeaser from '../components/marketing/ReferralTeaser.astro';
+import AlertsBlock from '../components/marketing/AlertsBlock.astro';
+import '../styles/pages.css';
+import '../styles/jobs.css';
+import '../styles/alerts.css';
+import '../styles/marketing.css';
+import { getConsentStatement, resolveConsentTextVersion } from '../lib/alerts/consent';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { loadLandingSnapshot } from '../lib/landing/snapshot';
+import { buildWebSiteSchema, normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const canonicalUrl = `${siteOrigin}/`;
+
+const requestedState =
+  rawEnv.WORKER_ENV === 'preview' ? Astro.url.searchParams.get('state')?.trim() : null;
+
+const isPreviewState =
+  requestedState === 'loading' ||
+  requestedState === 'empty' ||
+  requestedState === 'error' ||
+  requestedState === 'long' ||
+  requestedState === 'success';
+
+if (isPreviewState) {
+  Astro.response.headers.set('Cache-Control', 'no-store');
+} else {
+  Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+}
+
+const baseSnapshot = await loadLandingSnapshot(rawEnv);
+
+const effectiveSnapshot = (() => {
+  if (requestedState === 'empty') {
+    return {
+      ...baseSnapshot,
+      totalLiveRoles: 0,
+      payStatedPct: null,
+      lastUpdatedAt: null,
+      latestRoles: [],
+      hoursRoles: [],
+      aiTrainingRoles: [],
+      publishedReferrals: [],
+    };
+  }
+  if (requestedState === 'long') {
+    return {
+      ...baseSnapshot,
+      latestRoles: baseSnapshot.latestRoles.map((role, idx) =>
+        idx === 0
+          ? {
+              ...role,
+              title:
+                'Principal Distributed Systems & Observability Platform Architect — Multi-Region Kubernetes & Telemetry Infrastructure',
+              summary:
+                'Designing deterministic scheduling pipelines, high-throughput telemetry collectors, and resilient storage abstractions for globally distributed engineering teams across Europe, North America, and APAC.',
+            }
+          : role,
+      ),
+    };
+  }
+  return baseSnapshot;
+})();
+
+const consentVersion = resolveConsentTextVersion(rawEnv);
+const consentStatement = getConsentStatement(consentVersion);
+const turnstileSiteKey =
+  typeof rawEnv.PUBLIC_TURNSTILE_SITE_KEY === 'string'
+    ? rawEnv.PUBLIC_TURNSTILE_SITE_KEY.trim()
+    : '';
+const turnstileIsTest = String(rawEnv.TURNSTILE_KEYS_ARE_TEST ?? 'true') === 'true';
+const telegramUrl =
+  typeof rawEnv.PUBLIC_TELEGRAM_URL === 'string' ? rawEnv.PUBLIC_TELEGRAM_URL.trim() : '#';
+const whatsappUrl =
+  typeof rawEnv.PUBLIC_WHATSAPP_URL === 'string' ? rawEnv.PUBLIC_WHATSAPP_URL.trim() : '#';
 ---
 
 <Base
   title="Remote Work Syndicate — Hand-vetted global remote roles"
-  description="A free, global shortlist of hand-vetted remote roles and verified referral programs. Search here, apply on the original posting."
+  description="A free, global shortlist of hand-vetted remote roles, transparent AI training pay, and verified referral programs. Search here, apply straight on the original posting."
+  canonical={canonicalUrl}
   zone="marketing"
+  jsonLd={[buildWebSiteSchema(siteOrigin)]}
 >
-  <section class="hero wrap">
-    <p class="eyebrow">Meridian preview · Chunk 1 skeleton</p>
-    <h1 class="hero-display">Remote roles vetted for real people.</h1>
-    <p class="hero-lede">
-      Remote Work Syndicate v2 is a free, global shortlist of hand-vetted remote roles and verified
-      referral programs. Every listing links directly to the original posting.
-    </p>
-    <div class="hero-actions">
-      <Button variant="primary" href="/styleguide">Inspect design styleguide</Button>
-      <Button variant="quiet" href="/jobs">Search roles (coming soon)</Button>
-    </div>
-  </section>
+  <Hero
+    totalLiveRoles={effectiveSnapshot.totalLiveRoles}
+    payStatedPct={effectiveSnapshot.payStatedPct}
+    lastUpdatedAt={effectiveSnapshot.lastUpdatedAt}
+  />
 
-  <section class="wrap preview-states">
-    <h2 class="section-title">Build status</h2>
-    <StateBlock
-      variant="empty"
-      title="Vetted shortlist lands in upcoming chunks"
-      description="The database schema, design tokens, and environment validation are live. Search, vetting, and alerts are next."
-      actionLabel="Open /styleguide"
-      actionHref="/styleguide"
-    />
-  </section>
+  <HoursRulerShowcase roles={effectiveSnapshot.hoursRoles} />
+
+  <LatestRoles
+    roles={effectiveSnapshot.latestRoles}
+    isLoadingState={requestedState === 'loading'}
+    isErrorState={requestedState === 'error'}
+  />
+
+  <VetSteps />
+
+  <AiTrainingLane roles={effectiveSnapshot.aiTrainingRoles} />
+
+  <ReferralTeaser programs={effectiveSnapshot.publishedReferrals} />
+
+  <AlertsBlock
+    consentVersion={consentVersion}
+    consentStatement={consentStatement}
+    turnstileSiteKey={turnstileSiteKey}
+    turnstileIsTest={turnstileIsTest}
+    telegramUrl={telegramUrl}
+    whatsappUrl={whatsappUrl}
+    stateOverride={requestedState === 'success' ? 'success' : null}
+  />
 </Base>
-
-<style>
-  .hero {
-    padding-block: var(--s9) var(--s7);
-    display: flex;
-    flex-direction: column;
-    gap: var(--s5);
-  }
-
-  .eyebrow {
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .hero-lede {
-    font-size: var(--fs-lg);
-    line-height: 1.45;
-    color: var(--text-secondary);
-    max-width: 56ch;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s3);
-    padding-top: var(--s2);
-  }
-
-  .preview-states {
-    padding-bottom: var(--s8);
-    display: flex;
-    flex-direction: column;
-    gap: var(--s4);
-  }
-
-  .section-title {
-    font-size: var(--fs-xl);
-    line-height: 1.1;
-    font-weight: 800;
-  }
-
-  @media (max-width: 900px) {
-    .hero {
-      padding-block: var(--s8) var(--s6);
-    }
-  }
-</style>

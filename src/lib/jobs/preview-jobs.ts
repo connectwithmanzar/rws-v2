@@ -244,6 +244,13 @@ const EXTRA_ROLES: JobPublic[] = Array.from({ length: 20 }, (_, idx) => {
   const allowedCountries = countriesByRow[idx % countriesByRow.length]!;
   const locationPolicy: JobPublic['locationPolicy'] =
     allowedCountries.length === 0 ? 'anywhere' : 'countries';
+  const tzWindows: ReadonlyArray<[number | null, number | null]> = [
+    [-480, -300],
+    [0, 180],
+    [330, 540],
+    [null, null],
+  ];
+  const [tzMinOffset, tzMaxOffset] = tzWindows[idx % tzWindows.length]!;
 
   return {
     id: makeUuid(num),
@@ -258,8 +265,8 @@ const EXTRA_ROLES: JobPublic[] = Array.from({ length: 20 }, (_, idx) => {
     locationPolicy,
     allowedCountries,
     allowedRegions: [],
-    tzMinOffset: -300,
-    tzMaxOffset: 330,
+    tzMinOffset,
+    tzMaxOffset,
     payMin: isHourly ? 35 + idx * 2 : 95000 + idx * 3000,
     payMax: isHourly ? 50 + idx * 2 : 120000 + idx * 3000,
     currency: 'USD',

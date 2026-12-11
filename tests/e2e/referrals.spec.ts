@@ -162,6 +162,11 @@ test.describe('Chunk 11 /referral-programs directory, detail page, and /go/ref/[
       expect(draftGoRes.status()).toBe(404);
       const badUuidRes = await page.request.get('/go/ref/not-a-uuid', { maxRedirects: 0 });
       expect(badUuidRes.status()).toBe(404);
+
+      // Landing page renders conditional ReferralTeaser once >= 1 referral program is published
+      await page.goto('/');
+      await expect(page.locator('#referral-teaser-heading')).toBeVisible();
+      await expect(page.locator('.referral-teaser-card').first()).toContainText('Quoted payout:');
     } finally {
       // Restore draft status in preview state so subsequent tests start cleanly at 0 published
       for (const target of [bairesdev!, upwork!, paraform!]) {

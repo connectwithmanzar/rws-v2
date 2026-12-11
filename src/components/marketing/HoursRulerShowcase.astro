@@ -1,0 +1,134 @@
+---
+import type { JobPublic } from '../../schemas/jobs';
+import { formatHoursLabel, WORK_TYPE_LABELS } from '../../lib/jobs/filters';
+
+export interface Props {
+  roles: ReadonlyArray<JobPublic>;
+}
+
+const { roles } = Astro.props;
+
+function formatUtcOffset(minutes: number): string {
+  const sign = minutes >= 0 ? '+' : '-';
+  const abs = Math.abs(minutes);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  return m === 0 ? `UTC${sign}${h}` : `UTC${sign}${h}:${String(m).padStart(2, '0')}`;
+}
+
+function computeBarGeometry(job: JobPublic): {
+  hasTimezoneBand: boolean;
+  leftPct: number;
+  widthPct: number;
+  caption: string;
+} {
+  const hasTimezoneBand = job.tzMinOffset !== null && job.tzMaxOffset !== null;
+  if (hasTimezoneBand) {
+    const startUtcHours = Math.max(0, Math.min(20, 9 - Math.round((job.tzMaxOffset ?? 0) / 60)));
+    const endUtcHours = Math.max(
+      startUtcHours + 4,
+      Math.min(24, 17 - Math.round((job.tzMinOffset ?? 0) / 60)),
+    );
+    const leftPct = Math.round((startUtcHours / 24) * 100);
+    const widthPct = Math.max(
+      16,
+      Math.min(92 - leftPct, Math.round(((endUtcHours - startUtcHours) / 24) * 100)),
+    );
+    return {
+      hasTimezoneBand: true,
+      leftPct,
+      widthPct,
+      caption: `${formatUtcOffset(job.tzMinOffset!)} to ${formatUtcOffset(job.tzMaxOffset!)}`,
+    };
+  }
+
+  const hoursText = formatHoursLabel(job) ?? 'Flexible hours';
+  return {
+    hasTimezoneBand: false,
+    leftPct: 6,
+    widthPct: 88,
+    caption: `${hoursText} · Async`,
+  };
+}
+---
+
+{
+  roles.length >= 3 && (
+    <section class="marketing-section" aria-labelledby="hours-showcase-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="section-kicker">Schedule overlap</span>
+            <h2 id="hours-showcase-heading" class="section-heading">
+              Roles that fit your hours
+            </h2>
+            <p class="section-sub">
+              Compare core overlap windows and async schedules on a single 24-hour UTC track before
+              you open a single posting.
+            </p>
+          </div>
+          <a href="/match" class="section-action-link">
+            Filter by your timezone in Match me
+          </a>
+        </div>
+
+        <div class="hours-showcase">
+          <div class="hours-showcase__grid">
+            {roles.map((role, index) => {
+              const geom = computeBarGeometry(role);
+              return (
+                <div class="hours-showcase__row">
+                  <div class="hours-showcase__role">
+                    <a href={`/jobs/${role.slug}`} class="hours-showcase__role-link">
+                      {role.title}
+                    </a>
+                    <span class="hours-showcase__role-meta tabular">
+                      {role.companyName} · {WORK_TYPE_LABELS[role.workType]} · {geom.caption}
+                    </span>
+                  </div>
+
+                  <div class="hours-showcase__track" aria-hidden="true">
+                    <div class="hours-showcase__overlap" />
+                    <div
+                      class:list={[
+                        'hours-showcase__bar',
+                        !geom.hasTimezoneBand && 'hours-showcase__bar--async',
+                      ]}
+                      style={`--bar-index: ${index}; ${
+                        geom.hasTimezoneBand
+                          ? `left: ${geom.leftPct}%; width: ${geom.widthPct}%;`
+                          : ''
+                      }`}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div class="hours-showcase__axis" aria-hidden="true">
+            <div class="hours-showcase__axis-spacer" />
+            <div class="hours-showcase__ticks tabular">
+              <span>00:00 UTC</span>
+              <span>06:00</span>
+              <span>12:00</span>
+              <span>18:00</span>
+              <span>24:00 UTC</span>
+            </div>
+          </div>
+
+          <div class="hours-showcase__legend">
+            <span class="hours-showcase__legend-item">
+              <span class="hours-ruler__dot hours-ruler__dot--overlap" aria-hidden="true" />
+              Core daytime overlap band
+            </span>
+            <span class="hours-showcase__legend-item">
+              <span class="hours-ruler__dot hours-ruler__dot--role" aria-hidden="true" />
+              Employer timezone window (solid) or async schedule (dashed)
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

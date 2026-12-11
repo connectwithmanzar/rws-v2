@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -160,8 +161,6 @@ const html = `<!doctype html>
 </body>
 </html>`;
 
-import fsSync from 'node:fs';
-
 async function run() {
   const systemChrome = '/usr/local/bin/google-chrome';
   const useSystem = fsSync.existsSync(systemChrome);
@@ -171,11 +170,34 @@ async function run() {
       : undefined,
   );
   try {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    await fs.mkdir(publicDir, { recursive: true });
+
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     await page.setContent(html);
-    await fs.mkdir(path.resolve(process.cwd(), 'public'), { recursive: true });
-    await page.screenshot({ path: path.resolve(process.cwd(), 'public/og-default.png') });
+    await page.screenshot({ path: path.resolve(publicDir, 'og-default.png') });
     console.info('Generated public/og-default.png');
+
+    const svgText = await fs.readFile(path.resolve(publicDir, 'favicon.svg'), 'utf8');
+    const iconHtml = `<!doctype html><html><body style="margin:0;padding:0;background:transparent">${svgText}</body></html>`;
+
+    const p32 = await browser.newPage({ viewport: { width: 32, height: 32 } });
+    await p32.setContent(iconHtml);
+    await p32.screenshot({
+      path: path.resolve(publicDir, 'favicon-32x32.png'),
+      omitBackground: true,
+    });
+    await p32.close();
+    console.info('Generated public/favicon-32x32.png');
+
+    const p180 = await browser.newPage({ viewport: { width: 180, height: 180 } });
+    await p180.setContent(iconHtml);
+    await p180.screenshot({
+      path: path.resolve(publicDir, 'apple-touch-icon.png'),
+      omitBackground: true,
+    });
+    await p180.close();
+    console.info('Generated public/apple-touch-icon.png');
   } finally {
     await browser.close();
   }

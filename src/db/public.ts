@@ -283,6 +283,65 @@ export async function listJobs(
   }
 }
 
+export interface LandingMetrics {
+  totalLiveRoles: number;
+  payStatedPct: number | null;
+  lastUpdatedAt: string | null;
+}
+
+export async function getLandingMetrics(db: QueryableDb): Promise<LandingMetrics> {
+  try {
+    const res = await db.execute(
+      sql`SELECT
+            count(*)::int AS total_live_roles,
+            count(*) FILTER (WHERE pay_min IS NOT NULL OR pay_max IS NOT NULL)::int AS pay_stated_count,
+            max(COALESCE(approved_at, updated_at))::text AS last_updated_at
+          FROM public.public_jobs`,
+    );
+    const row = res.rows[0] ?? {};
+    const totalLiveRoles = Number((row.total_live_roles as number | string | undefined) ?? 0);
+    const payCount = Number((row.pay_stated_count as number | string | undefined) ?? 0);
+    const payStatedPct = totalLiveRoles > 0 ? Math.round((payCount / totalLiveRoles) * 100) : null;
+    const lastUpdatedAt =
+      typeof row.last_updated_at === 'string' && row.last_updated_at.length > 0
+        ? row.last_updated_at
+        : null;
+    return {
+      totalLiveRoles,
+      payStatedPct,
+      lastUpdatedAt,
+    };
+  } catch (err) {
+    throw mapDbError(err);
+  }
+}
+
+export async function listHoursRoles(db: QueryableDb, limit = 4): Promise<JobPublic[]> {
+  const safeLimit = Math.max(1, Math.min(20, Math.trunc(limit)));
+  try {
+    const res = await db.execute(
+      sql`SELECT id, slug, title, summary, work_type, seniority, skills,
+                 hours_min, hours_max, location_policy, allowed_countries, allowed_regions,
+                 tz_min_offset, tz_max_offset, pay_min, pay_max, currency, pay_period, pay_source,
+                 apply_url, source_url, posted_at, valid_through, approved_at, updated_at,
+                 risk_band, link_checked_at, company_id, company_slug, company_name,
+                 company_domain, company_tier, category_slug, category_name,
+                 source_name, source_kind, source_attribution
+          FROM public.public_jobs
+          WHERE (tz_min_offset IS NOT NULL AND tz_max_offset IS NOT NULL)
+             OR hours_min IS NOT NULL
+             OR hours_max IS NOT NULL
+          ORDER BY (tz_min_offset IS NOT NULL AND tz_max_offset IS NOT NULL) DESC,
+                   approved_at DESC NULLS LAST,
+                   updated_at DESC
+          LIMIT ${safeLimit}`,
+    );
+    return res.rows.map(mapJobRow);
+  } catch (err) {
+    throw mapDbError(err);
+  }
+}
+
 export async function getJobBySlug(db: QueryableDb, slug: string): Promise<JobPublic | null> {
   if (!slug || slug.length > 140) return null;
   try {

@@ -325,7 +325,10 @@ export const JobList: React.FC<JobListProps> = ({
           onClear={handleClearFilters}
         />
 
-        <section className="jobs-results-col" aria-label="Search results">
+        <section className="jobs-results-col" aria-labelledby="jobs-results-heading">
+          <h2 id="jobs-results-heading" className="sr-only">
+            Search results
+          </h2>
           <div className="jobs-toolbar">
             <p
               className="jobs-count tabular"
