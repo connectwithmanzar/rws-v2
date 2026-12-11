@@ -11,6 +11,8 @@ import type {
   AdminReportItem,
   AdminSnapshot,
   AdminSourceItem,
+  CalibrationDisagreementItem,
+  CalibrationReport,
   ManualAddInput,
   ResolveReportInput,
   UpdateReferralInput,
@@ -33,6 +35,7 @@ interface PreviewState {
     agreedCount: number;
     humanApprovals: number;
   };
+  disagreements: CalibrationDisagreementItem[];
   nextAuditId: number;
 }
 
@@ -532,6 +535,26 @@ function createInitialPreviewState(): PreviewState {
     },
   ];
 
+  const disagreements: CalibrationDisagreementItem[] = [
+    {
+      reviewActionId: makeUuid('80000000', 1),
+      jobId: makeUuid('10000000', 200),
+      jobTitle: 'Global Data Entry Partner (Unclear Payment Model)',
+      jobSlug: 'global-data-entry-unclear-pay',
+      companyName: 'QuickTask Ventures',
+      sourceUrl: 'https://quicktask.example/jobs/data-entry',
+      applyUrl: 'https://quicktask.example/apply/data-entry',
+      humanAction: 'reject',
+      reasonCode: 'low_quality',
+      note: 'AI rated uncertain/low confidence; rejected for vague payout rules and unverifiable client.',
+      aiVerdict: 'legit',
+      aiConfidence: 0.62,
+      riskScore: 44,
+      actor: 'preview-admin@example.invalid',
+      createdAt: '2026-12-11T14:20:00.000Z',
+    },
+  ];
+
   return {
     jobs,
     reports,
@@ -544,6 +567,7 @@ function createInitialPreviewState(): PreviewState {
       agreedCount: 11,
       humanApprovals: 10,
     },
+    disagreements,
     nextAuditId: 2,
   };
 }
@@ -584,6 +608,30 @@ export function getPreviewSnapshot(autoApproveEnabled: boolean): AdminSnapshot {
     calibration: cal,
     autoApproveEnabled,
     calibrationMet: isCalibrationMet(cal).met,
+    usingPreviewMockDb: true,
+  };
+}
+
+export function getPreviewCalibrationReport(autoApproveEnabled: boolean): CalibrationReport {
+  const state = getPreviewState();
+  const cal = {
+    decisions: state.calibration.decisions,
+    agreement:
+      state.calibration.decisions > 0
+        ? Number((state.calibration.agreedCount / state.calibration.decisions).toFixed(4))
+        : null,
+    humanApprovals: state.calibration.humanApprovals,
+  };
+  const gate = isCalibrationMet(cal);
+  return {
+    calibration: cal,
+    autoApproveEnabled,
+    calibrationMet: gate.met,
+    blockingReasons: [
+      ...(autoApproveEnabled ? [] : ['AUTO_APPROVE_ENABLED is false']),
+      ...gate.reasons,
+    ],
+    disagreements: state.disagreements.slice(0, 50),
     usingPreviewMockDb: true,
   };
 }
@@ -695,7 +743,32 @@ export function previewApplyJobAction(
   const aiAgreed = computeAiAgreed(current.aiVerdict, reviewAction);
   if (aiAgreed !== null) {
     state.calibration.decisions += 1;
-    if (aiAgreed) state.calibration.agreedCount += 1;
+    if (aiAgreed) {
+      state.calibration.agreedCount += 1;
+    } else if (
+      reviewAction === 'approve' ||
+      reviewAction === 'reject' ||
+      reviewAction === 'spot_check_ok' ||
+      reviewAction === 'spot_check_fail'
+    ) {
+      state.disagreements.unshift({
+        reviewActionId: crypto.randomUUID(),
+        jobId,
+        jobTitle: next.title,
+        jobSlug: next.slug,
+        companyName: next.companyName,
+        sourceUrl: next.sourceUrl,
+        applyUrl: next.applyUrl,
+        humanAction: reviewAction,
+        reasonCode: 'reasonCode' in input ? input.reasonCode : null,
+        note: input.note ?? null,
+        aiVerdict: current.aiVerdict,
+        aiConfidence: current.aiConfidence,
+        riskScore: current.riskScore,
+        actor,
+        createdAt: new Date().toISOString(),
+      });
+    }
   }
 
   state.jobs[idx] = next;

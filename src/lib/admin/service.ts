@@ -3,6 +3,7 @@ import {
   applyJobActionTx,
   createPoolAdminExecutor,
   fetchAdminSnapshot,
+  fetchCalibrationReport,
   manualAddJobTx,
   resolveReportTx,
   updateReferralTx,
@@ -13,6 +14,7 @@ import { validateWorkerEnv, type RawEnvMap } from '../../env';
 import type {
   AdminJobActionInput,
   AdminSnapshot,
+  CalibrationReport,
   ManualAddInput,
   ResolveReportInput,
   UpdateReferralInput,
@@ -20,6 +22,7 @@ import type {
 } from '../../schemas/admin';
 import { AppError } from '../errors';
 import {
+  getPreviewCalibrationReport,
   getPreviewSnapshot,
   previewApplyJobAction,
   previewManualAddJob,
@@ -67,6 +70,14 @@ export async function loadAdminSnapshot(rawEnv: RawEnvMap): Promise<AdminSnapsho
     return getPreviewSnapshot(autoApprove);
   }
   return withAdminPool(rawEnv, (exec) => fetchAdminSnapshot(exec, autoApprove));
+}
+
+export async function loadCalibrationReport(rawEnv: RawEnvMap): Promise<CalibrationReport> {
+  const { useMock, autoApprove } = shouldUsePreviewMockDb(rawEnv);
+  if (useMock) {
+    return getPreviewCalibrationReport(autoApprove);
+  }
+  return withAdminPool(rawEnv, (exec) => fetchCalibrationReport(exec, autoApprove));
 }
 
 export async function performJobAction(

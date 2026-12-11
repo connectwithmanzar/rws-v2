@@ -377,3 +377,36 @@ export const AdminSnapshotSchema = z.object({
   usingPreviewMockDb: z.boolean(),
 });
 export type AdminSnapshot = z.infer<typeof AdminSnapshotSchema>;
+
+export const CalibrationDisagreementItemSchema = z.object({
+  reviewActionId: z.uuid(),
+  jobId: z.uuid(),
+  jobTitle: z.string(),
+  jobSlug: z.string(),
+  companyName: z.string(),
+  sourceUrl: z.string(),
+  applyUrl: z.string(),
+  humanAction: z.enum(['approve', 'reject', 'spot_check_ok', 'spot_check_fail']),
+  reasonCode: z.string().nullable(),
+  note: z.string().nullable(),
+  aiVerdict: z.enum(['legit', 'uncertain', 'suspicious']).nullable(),
+  aiConfidence: NullableNumber,
+  riskScore: z.number().int().nullable(),
+  actor: z.string(),
+  createdAt: NullableDateIso,
+});
+export type CalibrationDisagreementItem = z.infer<typeof CalibrationDisagreementItemSchema>;
+
+export const CalibrationReportSchema = z.object({
+  calibration: z.object({
+    decisions: z.number().int(),
+    agreement: z.number().nullable(),
+    humanApprovals: z.number().int(),
+  }),
+  autoApproveEnabled: z.boolean(),
+  calibrationMet: z.boolean(),
+  blockingReasons: z.array(z.string()),
+  disagreements: z.array(CalibrationDisagreementItemSchema),
+  usingPreviewMockDb: z.boolean(),
+});
+export type CalibrationReport = z.infer<typeof CalibrationReportSchema>;

@@ -2,7 +2,8 @@
 import '../../styles/admin.css';
 import Base from '../../layouts/Base.astro';
 import AdminBannerStrip from '../../components/admin/AdminBannerStrip.astro';
-import { loadAdminSnapshot } from '../../lib/admin/service';
+import { CalibrationPanel } from '../../components/admin/CalibrationPanel';
+import { loadCalibrationReport } from '../../lib/admin/service';
 import { getRuntimeEnv } from '../../lib/runtime-env';
 
 const adminAuth = Astro.locals.adminAuth;
@@ -10,12 +11,22 @@ if (!adminAuth) {
   return new Response('403 Forbidden', { status: 403 });
 }
 
-const snapshot = await loadAdminSnapshot(getRuntimeEnv());
+const rawState = Astro.url.searchParams.get('state');
+const stateOverride =
+  rawState === 'loading' ||
+  rawState === 'empty' ||
+  rawState === 'error' ||
+  rawState === 'long' ||
+  rawState === 'success'
+    ? rawState
+    : undefined;
+
+const report = await loadCalibrationReport(getRuntimeEnv());
 ---
 
 <Base
   title="Calibration Checkpoint — Admin — RWS v2"
-  description="AI vs human vetting calibration status and auto-approve gate."
+  description="AI vs human vetting calibration status, disagreements, and auto-approve gate."
   noindex={true}
   zone="admin"
 >
@@ -33,18 +44,11 @@ const snapshot = await loadAdminSnapshot(getRuntimeEnv());
     <AdminBannerStrip
       showMockBanner={adminAuth.showMockBanner}
       turnstileKeysAreTest={adminAuth.turnstileKeysAreTest}
-      usingPreviewMockDb={snapshot.usingPreviewMockDb}
-      calibration={snapshot.calibration}
-      autoApproveEnabled={snapshot.autoApproveEnabled}
+      usingPreviewMockDb={report.usingPreviewMockDb}
+      calibration={report.calibration}
+      autoApproveEnabled={report.autoApproveEnabled}
     />
 
-    <section class="admin-form-card">
-      <h2>Auto-approve gate status</h2>
-      <p>
-        Decisions: {snapshot.calibration.decisions}/50 · Human approvals:{' '}
-        {snapshot.calibration.humanApprovals}/100 · Auto-approve:{' '}
-        {snapshot.autoApproveEnabled ? 'ON' : 'OFF'}
-      </p>
-    </section>
+    <CalibrationPanel client:load report={report} stateOverride={stateOverride} />
   </div>
 </Base>

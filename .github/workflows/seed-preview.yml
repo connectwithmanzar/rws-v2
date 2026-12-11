@@ -1,0 +1,59 @@
+name: Seed Preview Samples
+
+on:
+  push:
+    branches: [build/v2]
+    paths:
+      - 'scripts/seed/**'
+      - '.github/workflows/seed-preview.yml'
+      - 'db/migrations/**'
+
+concurrency:
+  group: seed-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  seed-preview:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/build/v2'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check preview DB secret availability
+        id: db-check
+        env:
+          WORKER_PREVIEW: ${{ secrets.DATABASE_URL_WORKER_PREVIEW }}
+        run: |
+          if [ -z "$WORKER_PREVIEW" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping preview seed: DATABASE_URL_WORKER_PREVIEW is not set"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Seed 30 SAMPLE roles into Neon preview branch (idempotent)
+        if: steps.db-check.outputs.enabled == 'true'
+        env:
+          DATABASE_URL_WORKER_PREVIEW: ${{ secrets.DATABASE_URL_WORKER_PREVIEW }}
+          DATABASE_URL_WORKER: ${{ secrets.DATABASE_URL_WORKER }}
+          DATABASE_URL_MIGRATE: ${{ secrets.DATABASE_URL_MIGRATE }}
+        run: |
+          pnpm seed:sample
+          RERUN_OUT="$(pnpm seed:sample)"
+          echo "$RERUN_OUT"
+          echo "$RERUN_OUT" | grep -q "insertedJobs=0"

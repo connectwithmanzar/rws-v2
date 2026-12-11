@@ -590,6 +590,56 @@
   width: 100%;
 }
 
+.cal-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s4);
+}
+
+.cal-metric {
+  border: var(--bw) solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: var(--s4);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.cal-metric__label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cal-metric__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-metric__target {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+}
+
+.cal-banner {
+  border: var(--bw) solid var(--border-ink);
+  border-radius: var(--r-lg);
+  padding: var(--s4) var(--s5);
+  background-color: var(--bg-tint);
+  color: var(--text-primary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
 @media (max-width: 960px) {
   .admin-queue-grid {
     grid-template-columns: 1fr;
@@ -600,7 +650,8 @@
   }
 
   .review-card__grid,
-  .admin-form-grid {
+  .admin-form-grid,
+  .cal-metrics {
     grid-template-columns: 1fr;
   }
 }

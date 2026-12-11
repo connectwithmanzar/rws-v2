@@ -8,6 +8,7 @@ import { computeRiskScore, type CompanyTier } from '../../scripts/vet/score';
 import { AppError, mapDbError } from '../lib/errors';
 import {
   AdminSnapshotSchema,
+  CalibrationReportSchema,
   type AdminJobActionInput,
   type AdminJobItem,
   type AdminReferralItem,
@@ -15,6 +16,8 @@ import {
   type AdminSnapshot,
   type AdminSourceItem,
   type AdminAuditItem,
+  type CalibrationDisagreementItem,
+  type CalibrationReport,
   type ManualAddInput,
   type ResolveReportInput,
   type UpdateReferralInput,
@@ -420,6 +423,94 @@ export async function fetchAdminSnapshot(
       calibration,
       autoApproveEnabled,
       calibrationMet: isCalibrationMet(calibration).met,
+      usingPreviewMockDb: false,
+    });
+  } catch (err) {
+    throw mapDbError(err);
+  }
+}
+
+export async function fetchCalibrationReport(
+  exec: AdminSqlExecutor,
+  autoApproveEnabled: boolean,
+): Promise<CalibrationReport> {
+  try {
+    const [calibration, rowsRes] = await Promise.all([
+      fetchCalibrationStatus(exec),
+      exec.query<{
+        review_action_id: string;
+        job_id: string;
+        job_title: string;
+        job_slug: string;
+        company_name: string;
+        source_url: string;
+        apply_url: string;
+        human_action: string;
+        reason_code: string | null;
+        note: string | null;
+        ai_verdict: string | null;
+        ai_confidence: string | number | null;
+        risk_score: number | null;
+        actor: string;
+        created_at: string;
+      }>(
+        `SELECT ra.id AS review_action_id,
+                ra.job_id,
+                j.title AS job_title,
+                j.slug AS job_slug,
+                c.name AS company_name,
+                j.source_url,
+                j.apply_url,
+                ra.action AS human_action,
+                ra.reason_code,
+                ra.note,
+                ra.ai_verdict,
+                j.ai_confidence,
+                j.risk_score,
+                ra.actor,
+                ra.created_at
+         FROM public.review_actions ra
+         JOIN public.jobs j ON j.id = ra.job_id
+         JOIN public.companies c ON c.id = j.company_id
+         WHERE ra.actor <> 'system'
+           AND ra.ai_agreed = false
+           AND ra.action IN ('approve', 'reject', 'spot_check_ok', 'spot_check_fail')
+         ORDER BY ra.created_at DESC
+         LIMIT 50`,
+      ),
+    ]);
+
+    const gate = isCalibrationMet(calibration);
+    const blockingReasons = [
+      ...(autoApproveEnabled ? [] : ['AUTO_APPROVE_ENABLED is false']),
+      ...gate.reasons,
+    ];
+
+    const disagreements: CalibrationDisagreementItem[] = rowsRes.rows.map((r) => ({
+      reviewActionId: String(r.review_action_id),
+      jobId: String(r.job_id),
+      jobTitle: String(r.job_title),
+      jobSlug: String(r.job_slug),
+      companyName: String(r.company_name),
+      sourceUrl: String(r.source_url),
+      applyUrl: String(r.apply_url),
+      humanAction: r.human_action as CalibrationDisagreementItem['humanAction'],
+      reasonCode: r.reason_code ? String(r.reason_code) : null,
+      note: r.note ? String(r.note) : null,
+      aiVerdict: r.ai_verdict ? (String(r.ai_verdict) as CalibrationDisagreementItem['aiVerdict']) : null,
+      aiConfidence:
+        r.ai_confidence === null || r.ai_confidence === undefined ? null : Number(r.ai_confidence),
+      riskScore: r.risk_score === null || r.risk_score === undefined ? null : Number(r.risk_score),
+      actor: String(r.actor),
+      createdAt: String(r.created_at),
+    }));
+
+    return CalibrationReportSchema.parse({
+      calibration,
+      autoApproveEnabled,
+      calibrationMet: gate.met,
+      blockingReasons,
+      disagreements,
       usingPreviewMockDb: false,
     });
   } catch (err) {
