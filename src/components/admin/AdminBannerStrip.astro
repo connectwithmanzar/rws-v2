@@ -1,0 +1,82 @@
+---
+import { AlertTriangle, KeyRound, ShieldAlert } from 'lucide-react';
+import type { CalibrationStatus } from '../../lib/vet/auto-approve';
+
+export interface Props {
+  showMockBanner: boolean;
+  turnstileKeysAreTest: boolean;
+  usingPreviewMockDb: boolean;
+  calibration: CalibrationStatus;
+  autoApproveEnabled: boolean;
+}
+
+const {
+  showMockBanner,
+  turnstileKeysAreTest,
+  usingPreviewMockDb,
+  calibration,
+  autoApproveEnabled,
+} = Astro.props;
+
+const agreementPct =
+  calibration.agreement === null ? '—' : `${(calibration.agreement * 100).toFixed(1)}%`;
+---
+
+<div class="admin-banners">
+  {
+    showMockBanner && (
+      <div
+        class="admin-banner admin-banner--mock-auth"
+        role="status"
+        data-testid="preview-mock-banner"
+      >
+        <span class="admin-banner__lead">
+          <ShieldAlert size={18} strokeWidth={1.75} aria-hidden="true" />
+          PREVIEW MOCK AUTH
+        </span>
+        <span>
+          ACCESS_MODE=preview-mock (preview environment only). Configure Cloudflare Access before
+          production.
+        </span>
+      </div>
+    )
+  }
+
+  {
+    turnstileKeysAreTest && (
+      <div
+        class="admin-banner admin-banner--test-keys"
+        role="status"
+        data-testid="turnstile-test-banner"
+      >
+        <span class="admin-banner__lead">
+          <KeyRound size={18} strokeWidth={1.75} aria-hidden="true" />
+          Turnstile TEST keys active
+        </span>
+        <span>Public forms accept Cloudflare always-pass test tokens until real keys are set.</span>
+      </div>
+    )
+  }
+
+  {
+    usingPreviewMockDb && (
+      <div class="admin-banner admin-banner--test-keys" role="status">
+        <span class="admin-banner__lead">
+          <AlertTriangle size={18} strokeWidth={1.75} aria-hidden="true" />
+          In-memory preview store active
+        </span>
+        <span>
+          DATABASE_URL_ADMIN is not set in this local preview runtime; writes stay in memory.
+        </span>
+      </div>
+    )
+  }
+
+  <div class="admin-banner admin-banner--calibration">
+    <span class="admin-banner__lead tabular">
+      Auto-approve is {autoApproveEnabled ? 'ON' : 'OFF'} · {calibration.decisions}/50 calibration
+      decisions · {agreementPct} AI agreement · {calibration.humanApprovals}/100 human approvals
+    </span>
+    <a href="/admin/calibration">Calibration checkpoint</a>
+  </div>
+</div>

@@ -6,6 +6,7 @@ export default defineConfig({
     alias: {
       '@': path.resolve(import.meta.dirname, 'src'),
       'cloudflare:workers': path.resolve(import.meta.dirname, 'tests/mocks/cloudflare-workers.ts'),
+      'astro:middleware': path.resolve(import.meta.dirname, 'tests/mocks/astro-middleware.ts'),
     },
   },
   test: {
@@ -16,6 +17,7 @@ export default defineConfig({
       'tests/ingest/**/*.test.ts',
       'tests/vet/**/*.test.ts',
       'tests/llm/**/*.test.ts',
+      'tests/admin/**/*.test.ts',
     ],
     coverage: {
       provider: 'v8',
