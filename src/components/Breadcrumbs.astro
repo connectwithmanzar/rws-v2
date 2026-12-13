@@ -18,11 +18,6 @@ const { items } = Astro.props;
         const isLast = idx === items.length - 1;
         return (
           <li class="breadcrumbs__item">
-            {idx > 0 && (
-              <span class="breadcrumbs__sep" aria-hidden="true">
-                /
-              </span>
-            )}
             {isLast || !item.href ? (
               <span class="breadcrumbs__current" aria-current={isLast ? 'page' : undefined}>
                 {item.name}

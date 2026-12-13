@@ -125,10 +125,39 @@ test.describe('QA audit fixes', () => {
     expect(
       await boxHeight(page.locator('.role-header__company-line a').first()),
     ).toBeGreaterThanOrEqual(44);
-    const itemRects = await page
-      .locator('.breadcrumbs__item')
-      .evaluateAll((items) => items.map((item) => item.getClientRects().length));
-    expect(itemRects.every((count) => count === 1)).toBe(true);
+    expect(
+      await boxHeight(page.getByRole('link', { name: 'Read how our vetting process works' })),
+    ).toBeGreaterThanOrEqual(44);
+    expect(
+      await boxHeight(page.getByRole('link', { name: 'Report an issue with this listing' })),
+    ).toBeGreaterThanOrEqual(44);
+    const crumbLines = await page.locator('.breadcrumbs__item').evaluateAll((items) =>
+      items.map((item, index) => {
+        const current = item.querySelector('.breadcrumbs__current');
+        return {
+          text: item.textContent?.trim() ?? '',
+          after: getComputedStyle(item, '::after').content,
+          isLast: index === items.length - 1,
+          currentRects: current ? current.getClientRects().length : 0,
+        };
+      }),
+    );
+    expect(crumbLines.every((line) => !line.text.startsWith('/'))).toBe(true);
+    expect(crumbLines.filter((line) => !line.isLast).every((line) => line.after === '"/"')).toBe(
+      true,
+    );
+    expect(crumbLines.at(-1)?.currentRects).toBe(1);
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const rulerRows = page.locator('a.hours-showcase__row');
+    await expect(rulerRows).toHaveCount(4);
+    const rulerCount = await rulerRows.count();
+    for (let i = 0; i < rulerCount; i++) {
+      expect(await boxHeight(rulerRows.nth(i))).toBeGreaterThanOrEqual(44);
+      expect(
+        await boxHeight(page.locator('.hours-showcase__role-link').nth(i)),
+      ).toBeGreaterThanOrEqual(44);
+    }
 
     await page.goto('/alerts', { waitUntil: 'domcontentloaded' });
     expect(await boxHeight(page.locator('.check-hit').first())).toBeGreaterThanOrEqual(44);
@@ -144,6 +173,12 @@ test.describe('QA audit fixes', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('footer a[href="/styleguide"]')).toHaveCount(0);
+    const brandBox = await page.locator('.brand').boundingBox();
+    const navBox = await page.locator('.site-nav').boundingBox();
+    expect(brandBox).not.toBeNull();
+    expect(navBox).not.toBeNull();
+    expect(navBox!.y).toBeGreaterThanOrEqual(brandBox!.y + brandBox!.height - 2);
+    expect(navBox!.width).toBeGreaterThan(300);
     const navYs = await page
       .locator('.site-nav__link')
       .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().y));
@@ -152,11 +187,14 @@ test.describe('QA audit fixes', () => {
 
     await page.goto('/admin', { waitUntil: 'domcontentloaded' });
     const spot = page.getByTestId('admin-tab-spot-check');
-    await spot.scrollIntoViewIfNeeded();
     const spotBox = await spot.boundingBox();
     expect(spotBox).not.toBeNull();
     expect(spotBox!.x).toBeGreaterThanOrEqual(0);
     expect(spotBox!.x + spotBox!.width).toBeLessThanOrEqual(390);
+    const tabsWrap = await page
+      .locator('.admin-tabs')
+      .evaluate((el) => getComputedStyle(el).flexWrap);
+    expect(tabsWrap).toBe('wrap');
 
     await page.goto('/admin/calibration', { waitUntil: 'domcontentloaded' });
     const bannerBg = await page

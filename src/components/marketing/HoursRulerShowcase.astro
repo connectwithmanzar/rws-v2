@@ -77,11 +77,9 @@ function computeBarGeometry(job: JobPublic): {
             {roles.map((role, index) => {
               const geom = computeBarGeometry(role);
               return (
-                <div class="hours-showcase__row">
+                <a class="hours-showcase__row" href={`/jobs/${role.slug}`}>
                   <div class="hours-showcase__role">
-                    <a href={`/jobs/${role.slug}`} class="hours-showcase__role-link">
-                      {role.title}
-                    </a>
+                    <span class="hours-showcase__role-link">{role.title}</span>
                     <span class="hours-showcase__role-meta tabular">
                       {role.companyName} · {WORK_TYPE_LABELS[role.workType]} · {geom.caption}
                     </span>
@@ -101,7 +99,7 @@ function computeBarGeometry(job: JobPublic): {
                       }`}
                     />
                   </div>
-                </div>
+                </a>
               );
             })}
           </div>

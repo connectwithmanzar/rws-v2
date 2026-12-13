@@ -27,8 +27,15 @@
 .breadcrumbs__item {
   display: inline-flex;
   align-items: center;
-  gap: var(--s2);
-  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.breadcrumbs__item:not(:last-child)::after {
+  content: '/';
+  margin-inline-start: var(--s2);
+  color: var(--border-strong);
+  flex: none;
 }
 
 .breadcrumbs__link {
@@ -46,13 +53,39 @@
   text-underline-offset: 4px;
 }
 
-.breadcrumbs__sep {
-  color: var(--border-strong);
-}
-
 .breadcrumbs__current {
   color: var(--text-primary);
   font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inline-hit {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-block: -12px;
+  text-decoration: none;
+}
+
+.inline-hit:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.inline-hit--sm {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent-action);
+}
+
+.inline-hit--xs {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .page-hero {

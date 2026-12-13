@@ -89,14 +89,17 @@
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: thin;
+  scroll-snap-type: x proximity;
   padding-bottom: var(--s1);
   border-bottom: var(--bw) solid var(--border-subtle);
+  mask-image: linear-gradient(to right, var(--bg-inverse) calc(100% - 28px), transparent);
 }
 
 .admin-tab {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
+  scroll-snap-align: start;
   min-height: 44px;
   padding: var(--s2) var(--s4);
   border-radius: var(--r-pill);
@@ -656,6 +659,19 @@
 }
 
 @media (max-width: 760px) {
+  .admin-shell {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .admin-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    mask-image: none;
+    row-gap: var(--s2);
+  }
+
   .admin-table thead {
     display: none;
   }
