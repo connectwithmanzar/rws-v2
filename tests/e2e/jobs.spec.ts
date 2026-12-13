@@ -11,16 +11,22 @@ test.describe('Chunk 8 /jobs search, filters, /api/jobs, and /go/[id]', () => {
     await expect(page.getByTestId('jobs-count')).toContainText('Showing 1–20 of 25 vetted roles');
     await expect(page.locator('link[rel="next"]')).toHaveAttribute('href', /page=2/);
 
-    // Verify mobile header nav items fit cleanly inside 390px without clipping
+    // Mobile header nav stays on one horizontally scrolling row
     await page.setViewportSize({ width: 390, height: 844 });
     const navLinks = page.locator('.site-nav__link');
     const navCount = await navLinks.count();
     expect(navCount).toBe(5);
-    for (let i = 0; i < navCount; i++) {
+    const firstBox = await navLinks.first().boundingBox();
+    expect(firstBox).not.toBeNull();
+    for (let i = 1; i < navCount; i++) {
       const box = await navLinks.nth(i).boundingBox();
       expect(box).not.toBeNull();
-      expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+      expect(Math.abs(box!.y - firstBox!.y)).toBeLessThan(2);
     }
+    const navScrolls = await page.locator('.site-nav').evaluate((el) => {
+      return el.scrollWidth > el.clientWidth + 1;
+    });
+    expect(navScrolls).toBe(true);
 
     // Return to desktop to interact with sidebar filter & /api/jobs
     await page.setViewportSize({ width: 1440, height: 900 });

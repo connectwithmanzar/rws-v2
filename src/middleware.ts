@@ -133,6 +133,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
       const secured = applySecurityHeaders(denied, {
         pathname: url.pathname,
         requestUrl: context.request.url,
+        forwardedProto: context.request.headers.get('x-forwarded-proto'),
         workerEnv: env.WORKER_ENV,
         isAdmin: adminRoute,
         requestId,
@@ -163,6 +164,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
       const secured = applySecurityHeaders(preflight, {
         pathname: url.pathname,
         requestUrl: context.request.url,
+        forwardedProto: context.request.headers.get('x-forwarded-proto'),
         workerEnv: env.WORKER_ENV,
         isAdmin: adminRoute,
         requestId,
@@ -199,6 +201,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
         const secured = applySecurityHeaders(limited, {
           pathname: url.pathname,
           requestUrl: context.request.url,
+          forwardedProto: context.request.headers.get('x-forwarded-proto'),
           workerEnv: env.WORKER_ENV,
           isAdmin: adminRoute,
           requestId,
@@ -221,6 +224,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
       const secured = applySecurityHeaders(response, {
         pathname: url.pathname,
         requestUrl: context.request.url,
+        forwardedProto: context.request.headers.get('x-forwarded-proto'),
         workerEnv: env.WORKER_ENV,
         isAdmin: false,
         requestId,
@@ -250,6 +254,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
       const secured = applySecurityHeaders(denied, {
         pathname: url.pathname,
         requestUrl: context.request.url,
+        forwardedProto: context.request.headers.get('x-forwarded-proto'),
         workerEnv: env.WORKER_ENV,
         isAdmin: true,
         requestId,
@@ -291,6 +296,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
         const secured = applySecurityHeaders(denied, {
           pathname: url.pathname,
           requestUrl: context.request.url,
+          forwardedProto: context.request.headers.get('x-forwarded-proto'),
           workerEnv: env.WORKER_ENV,
           isAdmin: true,
           requestId,
@@ -320,6 +326,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
           const secured = applySecurityHeaders(limited, {
             pathname: url.pathname,
             requestUrl: context.request.url,
+            forwardedProto: context.request.headers.get('x-forwarded-proto'),
             workerEnv: env.WORKER_ENV,
             isAdmin: true,
             requestId,
@@ -346,6 +353,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
         const secured = applySecurityHeaders(unavailable, {
           pathname: url.pathname,
           requestUrl: context.request.url,
+          forwardedProto: context.request.headers.get('x-forwarded-proto'),
           workerEnv: env.WORKER_ENV,
           isAdmin: true,
           requestId,
@@ -367,6 +375,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const secured = applySecurityHeaders(response, {
       pathname: url.pathname,
       requestUrl: context.request.url,
+      forwardedProto: context.request.headers.get('x-forwarded-proto'),
       workerEnv: env.WORKER_ENV,
       isAdmin: true,
       requestId,
@@ -413,6 +422,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const secured = applySecurityHeaders(errResponse, {
       pathname: url.pathname,
       requestUrl: context.request.url,
+      forwardedProto: context.request.headers.get('x-forwarded-proto'),
       workerEnv: env.WORKER_ENV,
       isAdmin: adminRoute,
       requestId,

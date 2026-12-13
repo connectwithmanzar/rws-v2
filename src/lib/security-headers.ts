@@ -8,33 +8,28 @@ export interface SecurityHeaderOptions {
   scriptHashes?: string[];
   styleHashes?: string[];
   isHtml?: boolean;
+  forwardedProto?: string | null;
 }
 
 const VALID_CSP_HASH_RE = /^'sha(?:256|384|512)-[A-Za-z0-9+/=_-]+'/;
 
-export function shouldSendHsts(requestUrl: string, workerEnv: string): boolean {
-  if (workerEnv !== 'production') {
-    return false;
-  }
+export function shouldSendHsts(
+  requestUrl: string,
+  _workerEnv: string,
+  forwardedProto?: string | null,
+): boolean {
   let parsed: URL;
   try {
     parsed = new URL(requestUrl);
   } catch {
     return false;
   }
-  if (parsed.protocol !== 'https:') {
-    return false;
-  }
+  const forwarded = forwardedProto?.split(',')[0]?.trim().toLowerCase() ?? '';
+  const proto = forwarded.length > 0 ? forwarded : parsed.protocol.replace(':', '');
+  if (proto !== 'https') return false;
+  if (forwarded === 'https') return true;
   const host = parsed.hostname.toLowerCase();
-  if (
-    !host ||
-    host === 'localhost' ||
-    host === '127.0.0.1' ||
-    host === '::1' ||
-    host === '[::1]' ||
-    host.endsWith('.workers.dev') ||
-    host.endsWith('.pages.dev')
-  ) {
+  if (!host || host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') {
     return false;
   }
   return true;
@@ -176,7 +171,7 @@ export function applySecurityHeaders(response: Response, opts: SecurityHeaderOpt
   headers.set('X-Frame-Options', 'DENY');
   headers.set('X-Request-Id', opts.requestId);
 
-  if (shouldSendHsts(opts.requestUrl, opts.workerEnv)) {
+  if (shouldSendHsts(opts.requestUrl, opts.workerEnv, opts.forwardedProto)) {
     headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   } else {
     headers.delete('Strict-Transport-Security');

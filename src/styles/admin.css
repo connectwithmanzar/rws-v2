@@ -84,14 +84,13 @@
   display: flex;
   align-items: center;
   gap: var(--s2);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
-  scrollbar-width: none;
+  scrollbar-width: thin;
   padding-bottom: var(--s1);
   border-bottom: var(--bw) solid var(--border-subtle);
-}
-
-.admin-tabs::-webkit-scrollbar {
-  display: none;
 }
 
 .admin-tab {
@@ -631,7 +630,7 @@
   border: var(--bw) solid var(--border-ink);
   border-radius: var(--r-lg);
   padding: var(--s4) var(--s5);
-  background-color: var(--bg-tint);
+  background-color: var(--bg-surface);
   color: var(--text-primary);
   display: flex;
   flex-wrap: wrap;

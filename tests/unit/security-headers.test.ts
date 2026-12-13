@@ -9,14 +9,16 @@ import {
 } from '../../src/lib/security-headers';
 
 describe('security headers & CORS hardening', () => {
-  it('enables HSTS only for HTTPS custom domains in production', () => {
+  it('sends HSTS on HTTPS, including preview workers.dev, and on an explicit forwarded https proto', () => {
     expect(shouldSendHsts('https://remoteworksyndicate.org/jobs', 'production')).toBe(true);
-    expect(shouldSendHsts('https://rws.workers.dev/jobs', 'production')).toBe(false);
-    expect(shouldSendHsts('https://preview.rws.pages.dev/', 'production')).toBe(false);
+    expect(shouldSendHsts('https://rws.workers.dev/jobs', 'production')).toBe(true);
+    expect(shouldSendHsts('https://rws.manzar298.workers.dev/jobs', 'preview')).toBe(true);
+    expect(shouldSendHsts('https://preview.rws.pages.dev/', 'production')).toBe(true);
     expect(shouldSendHsts('http://remoteworksyndicate.org/', 'production')).toBe(false);
     expect(shouldSendHsts('https://localhost:4321/', 'production')).toBe(false);
     expect(shouldSendHsts('https://127.0.0.1:4321/', 'production')).toBe(false);
-    expect(shouldSendHsts('https://remoteworksyndicate.org/', 'preview')).toBe(false);
+    expect(shouldSendHsts('http://127.0.0.1:4321/jobs', 'preview', 'https')).toBe(true);
+    expect(shouldSendHsts('https://remoteworksyndicate.org/', 'preview')).toBe(true);
   });
 
   it('extracts valid SHA-256 hashes from Astro CSP headers and drops malformed tokens', () => {
@@ -100,7 +102,9 @@ describe('security headers & CORS hardening', () => {
     expect(secured.headers.get('X-Content-Type-Options')).toBe('nosniff');
     expect(secured.headers.get('Referrer-Policy')).toBe('strict-origin-when-cross-origin');
     expect(secured.headers.get('X-Frame-Options')).toBe('DENY');
-    expect(secured.headers.get('Strict-Transport-Security')).toBeNull();
+    expect(secured.headers.get('Strict-Transport-Security')).toBe(
+      'max-age=31536000; includeSubDomains',
+    );
     expect(secured.headers.get('X-Request-Id')).toBe('req-123');
 
     const safeHtml = buildSafeErrorHtml('<script>alert(1)</script>abc-123');

@@ -150,22 +150,28 @@ function isCurrent(href: string, path: string): boolean {
 
   @media (max-width: 900px) {
     .site-header__inner {
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--s2);
+      flex-wrap: nowrap;
+      gap: var(--s3);
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand__name {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .site-nav {
-      overflow-x: visible;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: auto;
     }
 
     .site-nav__list {
-      flex-wrap: wrap;
-      gap: var(--s1);
-    }
-
-    .site-nav__link {
-      padding: var(--s2) var(--s3);
+      flex-wrap: nowrap;
+      width: max-content;
     }
   }
 </style>

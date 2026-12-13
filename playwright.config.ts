@@ -35,5 +35,11 @@ export default defineConfig({
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
+    env: {
+      ...(process.env as Record<string, string>),
+      PUBLIC_SITE_URL: process.env.PUBLIC_SITE_URL ?? 'https://rws.workers.dev',
+      WORKER_ENV: process.env.WORKER_ENV ?? 'preview',
+      ACCESS_MODE: process.env.ACCESS_MODE ?? 'preview-mock',
+    },
   },
 });
