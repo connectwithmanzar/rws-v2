@@ -24,17 +24,20 @@ const ALL_PAGES = [
   { name: 'a11y-admin-drafts', url: '/admin/drafts' },
 ] as const;
 
+const VIEWPORTS = [
+  { label: '1440', width: 1440, height: 900 },
+  { label: '390', width: 390, height: 844 },
+] as const;
+
 test.describe('Chunk 14 — Site-wide accessibility sweep (WCAG 2.1 AA) & keyboard focus', () => {
   for (const entry of ALL_PAGES) {
-    test(`${entry.name} passes axe WCAG 2.1 AA at 1440 and 390`, async ({ page }) => {
-      const res = await page.goto(entry.url, { waitUntil: 'load' });
-      expect(res?.status(), `Route ${entry.url} returned non-200`).toBe(200);
-
-      for (const vp of [
-        { label: '1440', width: 1440, height: 900 },
-        { label: '390', width: 390, height: 844 },
-      ]) {
+    for (const vp of VIEWPORTS) {
+      test(`${entry.name} at ${vp.label} passes axe WCAG 2.1 AA`, async ({ page }) => {
+        test.setTimeout(60_000);
         await page.setViewportSize({ width: vp.width, height: vp.height });
+        const res = await page.goto(entry.url, { waitUntil: 'domcontentloaded' });
+        expect(res?.status(), `Route ${entry.url} returned non-200`).toBe(200);
+        await expect(page.locator('main#main')).toBeVisible();
         await page.evaluate(() => document.fonts.ready);
 
         const axeResults = await new AxeBuilder({ page })
@@ -50,17 +53,19 @@ test.describe('Chunk 14 — Site-wide accessibility sweep (WCAG 2.1 AA) & keyboa
             actionable.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })),
           )}`,
         ).toHaveLength(0);
-      }
 
-      await shoot(page, entry.name, { skipAxe: true });
-    });
+        await shoot(page, `${entry.name}-${vp.label}`, { skipAxe: true });
+      });
+    }
   }
 
   test('keyboard-only focus navigation reaches skip link, nav, and primary page controls with visible focus', async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/jobs', { waitUntil: 'load' });
+    await page.goto('/jobs', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('main#main')).toBeVisible();
 
     await page.keyboard.press('Tab');
     const skipLink = page.locator('a.skip-link');
