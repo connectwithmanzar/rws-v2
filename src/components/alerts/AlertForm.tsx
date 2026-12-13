@@ -229,11 +229,13 @@ export function AlertForm({
               <div className="alerts-chip-grid">
                 {WORK_TYPE_OPTIONS.map((opt) => (
                   <label key={opt.id} className="alerts-chip-label">
-                    <input
-                      type="checkbox"
-                      checked={workTypes.includes(opt.id)}
-                      onChange={() => toggleValue(workTypes, opt.id, setWorkTypes)}
-                    />
+                    <span className="check-hit">
+                      <input
+                        type="checkbox"
+                        checked={workTypes.includes(opt.id)}
+                        onChange={() => toggleValue(workTypes, opt.id, setWorkTypes)}
+                      />
+                    </span>
                     <span>{opt.label}</span>
                   </label>
                 ))}
@@ -245,20 +247,24 @@ export function AlertForm({
               <div className="alerts-chip-grid">
                 {CATEGORY_OPTIONS.map((opt) => (
                   <label key={opt.id} className="alerts-chip-label">
-                    <input
-                      type="checkbox"
-                      checked={categories.includes(opt.id)}
-                      onChange={() => toggleValue(categories, opt.id, setCategories)}
-                    />
+                    <span className="check-hit">
+                      <input
+                        type="checkbox"
+                        checked={categories.includes(opt.id)}
+                        onChange={() => toggleValue(categories, opt.id, setCategories)}
+                      />
+                    </span>
                     <span>{opt.label}</span>
                   </label>
                 ))}
                 <label className="alerts-chip-label">
-                  <input
-                    type="checkbox"
-                    checked={includeReferralTopic}
-                    onChange={(e) => setIncludeReferralTopic(e.target.checked)}
-                  />
+                  <span className="check-hit">
+                    <input
+                      type="checkbox"
+                      checked={includeReferralTopic}
+                      onChange={(e) => setIncludeReferralTopic(e.target.checked)}
+                    />
+                  </span>
                   <span>Referral programs</span>
                 </label>
               </div>
@@ -286,13 +292,15 @@ export function AlertForm({
         ) : null}
 
         <div className="alerts-consent-box">
-          <input
-            id={consentId}
-            name="consentChecked"
-            type="checkbox"
-            checked={consentChecked}
-            onChange={(e) => setConsentChecked(e.target.checked)}
-          />
+          <span className="check-hit">
+            <input
+              id={consentId}
+              name="consentChecked"
+              type="checkbox"
+              checked={consentChecked}
+              onChange={(e) => setConsentChecked(e.target.checked)}
+            />
+          </span>
           <label className="alerts-consent-text" htmlFor={consentId}>
             {consentStatement} <a href="/privacy">Privacy notice</a> (consent version{' '}
             {consentVersion}).

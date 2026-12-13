@@ -119,13 +119,16 @@ const seniorityLabel = job?.seniority
                   </div>
                   <div class="role-header__meta">
                     <div class="role-header__company-line">
-                      <a href={`/companies/${job.companySlug}`} style="font-weight: 700;">
+                      <a href={`/companies/${job.companySlug}`} class="hit-target">
                         {job.companyName}
                       </a>
                       <span>· Tier {job.companyTier}</span>
                       {job.categorySlug && job.categoryName && (
                         <span>
-                          · <a href={`/remote-jobs/${job.categorySlug}`}>{job.categoryName}</a>
+                          ·{' '}
+                          <a class="hit-target" href={`/remote-jobs/${job.categorySlug}`}>
+                            {job.categoryName}
+                          </a>
                         </span>
                       )}
                     </div>

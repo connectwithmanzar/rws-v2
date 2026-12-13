@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, ExternalLink, Inbox, RefreshCw, Search } from 'lucide-react';
 import {
   COUNTRY_OPTIONS,
@@ -6,6 +6,7 @@ import {
   formatHoursLabel,
   formatLocationRule,
   formatRelativeAge,
+  parseJobSearchParams,
   serializeJobSearchParams,
 } from '../../lib/jobs/filters';
 import type {
@@ -117,63 +118,110 @@ export const JobList: React.FC<JobListProps> = ({
 
   const abortRef = useRef<AbortController | null>(null);
   const skeletonTimerRef = useRef<number | null>(null);
+  const requestSeq = useRef(0);
+  const filtersRef = useRef(filters);
+  const keywordDirty = useRef(false);
+  filtersRef.current = filters;
+
+  const [showSelection, setShowSelection] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1200px)');
+    const sync = () => setShowSelection(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
     return () => {
+      mq.removeEventListener('change', sync);
       if (abortRef.current) abortRef.current.abort();
       if (skeletonTimerRef.current !== null) window.clearTimeout(skeletonTimerRef.current);
     };
   }, []);
 
-  const fetchWithFilters = async (nextFilters: JobFilters) => {
-    setFilters(nextFilters);
-    setErrorMessage(null);
+  const fetchWithFilters = useCallback(
+    async (nextFilters: JobFilters, history: 'push' | 'replace' | 'none' = 'push') => {
+      setFilters(nextFilters);
+      setErrorMessage(null);
 
-    const qs = serializeJobSearchParams(nextFilters).toString();
-    const browserUrl = qs ? `/jobs?${qs}` : '/jobs';
-    window.history.replaceState(null, '', browserUrl);
-
-    if (abortRef.current) abortRef.current.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-
-    if (skeletonTimerRef.current !== null) window.clearTimeout(skeletonTimerRef.current);
-    skeletonTimerRef.current = window.setTimeout(() => {
-      setLoadingSkeleton(true);
-    }, 150);
-
-    try {
-      const res = await fetch(qs ? `/api/jobs?${qs}` : '/api/jobs', {
-        signal: controller.signal,
-        headers: { Accept: 'application/json' },
-      });
-      if (!res.ok) {
-        throw new Error('Request failed');
+      const qs = serializeJobSearchParams(nextFilters).toString();
+      const browserUrl = qs ? `/jobs?${qs}` : '/jobs';
+      if (history !== 'none') {
+        const current = `${window.location.pathname}${window.location.search}`;
+        if (current !== browserUrl) {
+          const state = { rwsJobs: true };
+          if (history === 'push') window.history.pushState(state, '', browserUrl);
+          else window.history.replaceState(state, '', browserUrl);
+        }
       }
-      const json = (await res.json()) as JobListResponse & { ok?: boolean };
-      if (!json.ok) {
-        throw new Error('Invalid response');
+
+      if (abortRef.current) abortRef.current.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+      const seq = requestSeq.current + 1;
+      requestSeq.current = seq;
+
+      if (skeletonTimerRef.current !== null) window.clearTimeout(skeletonTimerRef.current);
+      skeletonTimerRef.current = window.setTimeout(() => {
+        if (requestSeq.current === seq) setLoadingSkeleton(true);
+      }, 150);
+
+      try {
+        const res = await fetch(qs ? `/api/jobs?${qs}` : '/api/jobs', {
+          signal: controller.signal,
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) {
+          throw new Error('Request failed');
+        }
+        const json = (await res.json()) as JobListResponse & { ok?: boolean };
+        if (!json.ok) {
+          throw new Error('Invalid response');
+        }
+        if (requestSeq.current !== seq) return;
+        setData({
+          items: json.items,
+          total: json.total,
+          page: json.page,
+          pageSize: json.pageSize,
+          totalPages: json.totalPages,
+        });
+        setSelectedJob(json.items[0] ?? null);
+        setLoadingSkeleton(false);
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        if (requestSeq.current !== seq) return;
+        setLoadingSkeleton(false);
+        setErrorMessage('Could not load roles right now. Your filters are preserved.');
+      } finally {
+        if (requestSeq.current === seq && skeletonTimerRef.current !== null) {
+          window.clearTimeout(skeletonTimerRef.current);
+          skeletonTimerRef.current = null;
+        }
       }
-      setData({
-        items: json.items,
-        total: json.total,
-        page: json.page,
-        pageSize: json.pageSize,
-        totalPages: json.totalPages,
-      });
-      setSelectedJob(json.items[0] ?? null);
-      setLoadingSkeleton(false);
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') return;
-      setLoadingSkeleton(false);
-      setErrorMessage('Could not load roles right now. Your filters are preserved.');
-    } finally {
-      if (skeletonTimerRef.current !== null) {
-        window.clearTimeout(skeletonTimerRef.current);
-        skeletonTimerRef.current = null;
-      }
-    }
-  };
+    },
+    [],
+  );
+
+  useEffect(() => {
+    const onPop = () => {
+      const next = parseJobSearchParams(new URLSearchParams(window.location.search));
+      keywordDirty.current = false;
+      setKeywordInput(next.q ?? '');
+      void fetchWithFilters(next, 'none');
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [fetchWithFilters]);
+
+  useEffect(() => {
+    if (!keywordDirty.current) return;
+    const handle = window.setTimeout(() => {
+      const current = filtersRef.current;
+      const q = keywordInput.trim() || undefined;
+      if ((current.q ?? undefined) === q) return;
+      void fetchWithFilters({ ...current, q, page: 1 }, 'replace');
+    }, 300);
+    return () => window.clearTimeout(handle);
+  }, [keywordInput, fetchWithFilters]);
 
   const handlePatchFilters = (patch: Partial<JobFilters>) => {
     const next: JobFilters = { ...filters, ...patch };
@@ -217,8 +265,9 @@ export const JobList: React.FC<JobListProps> = ({
 
   const startIdx = displayItems.length === 0 ? 0 : (data.page - 1) * data.pageSize + 1;
   const endIdx = (data.page - 1) * data.pageSize + displayItems.length;
-  const countText =
-    stateOverride === 'empty'
+  const countText = isErrorView
+    ? 'Roles could not be loaded'
+    : stateOverride === 'empty'
       ? '0 vetted roles match these filters'
       : stateOverride === 'long'
         ? `Showing ${displayItems.length} roles (stress view)`
@@ -256,7 +305,10 @@ export const JobList: React.FC<JobListProps> = ({
               className="input"
               placeholder="e.g. TypeScript, PostgreSQL, support"
               value={keywordInput}
-              onChange={(e) => setKeywordInput(e.target.value)}
+              onChange={(e) => {
+                keywordDirty.current = true;
+                setKeywordInput(e.target.value);
+              }}
             />
           </div>
 
@@ -325,7 +377,11 @@ export const JobList: React.FC<JobListProps> = ({
           onClear={handleClearFilters}
         />
 
-        <section className="jobs-results-col" aria-labelledby="jobs-results-heading">
+        <section
+          className="jobs-results-col"
+          aria-labelledby="jobs-results-heading"
+          aria-busy={isLoadingView ? 'true' : 'false'}
+        >
           <h2 id="jobs-results-heading" className="sr-only">
             Search results
           </h2>
@@ -365,9 +421,9 @@ export const JobList: React.FC<JobListProps> = ({
             <div
               style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s3)' }}
               role="status"
-              aria-busy="true"
               aria-label="Loading vetted roles"
               data-state="loading"
+              data-testid="jobs-skeleton"
             >
               {[1, 2, 3, 4].map((idx) => (
                 <div key={idx} className="jobs-skeleton-card">
@@ -441,7 +497,7 @@ export const JobList: React.FC<JobListProps> = ({
                   <li key={job.id}>
                     <JobCard
                       job={job}
-                      selected={activeDetail?.id === job.id}
+                      selected={showSelection && activeDetail?.id === job.id}
                       onSelectPreview={(picked) => setSelectedJob(picked)}
                     />
                   </li>

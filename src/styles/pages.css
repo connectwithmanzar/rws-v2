@@ -28,6 +28,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
+  white-space: nowrap;
 }
 
 .breadcrumbs__link {
@@ -137,6 +138,12 @@
   gap: var(--s2);
   font-size: var(--fs-sm);
   color: var(--text-secondary);
+}
+
+.role-header__company-line a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .role-facts-grid {

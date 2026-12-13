@@ -278,7 +278,8 @@
 
 .job-card.is-selected {
   border-color: var(--border-ink);
-  background-color: var(--bg-tint);
+  background-color: var(--bg-sunken);
+  box-shadow: inset 3px 0 0 var(--border-ink);
 }
 
 .company-mark {
@@ -320,6 +321,24 @@
   overflow: hidden;
 }
 
+.hit-target {
+  position: relative;
+}
+
+.job-card__title-link.hit-target,
+.job-card__company-link.hit-target {
+  min-height: 44px;
+}
+
+.job-card__company-link {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .job-card__title-link:hover {
   color: var(--accent-action);
   text-decoration: underline;
@@ -338,9 +357,6 @@
 .job-card__company {
   font-weight: 600;
   color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   max-width: 34ch;
 }
 
@@ -574,6 +590,12 @@
   .job-detail-panel,
   .desktop-preview-btn {
     display: none;
+  }
+
+  .job-card.is-selected {
+    border-color: var(--border-subtle);
+    background-color: var(--bg-surface);
+    box-shadow: none;
   }
 }
 

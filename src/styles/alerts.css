@@ -97,6 +97,16 @@
   color: var(--text-primary);
 }
 
+.check-hit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px;
+  flex-shrink: 0;
+}
+
 .alerts-chip-label input[type='checkbox'] {
   width: 16px;
   height: 16px;
@@ -115,9 +125,9 @@
 }
 
 .alerts-consent-box input[type='checkbox'] {
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
   flex-shrink: 0;
   accent-color: var(--accent-action);
 }

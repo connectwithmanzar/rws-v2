@@ -38,7 +38,7 @@ export const JobCard: React.FC<JobCardProps> = ({
 
       <div className="job-card__main">
         <h3 className="job-card__title">
-          <a href={`/jobs/${job.slug}`} className="job-card__title-link">
+          <a href={`/jobs/${job.slug}`} className="job-card__title-link hit-target">
             {job.title}
           </a>
         </h3>
@@ -47,6 +47,7 @@ export const JobCard: React.FC<JobCardProps> = ({
           <span className="job-card__company" title={job.companyName}>
             <a
               href={`/companies/${job.companySlug}`}
+              className="job-card__company-link hit-target"
               style={{ color: 'inherit', textDecoration: 'none' }}
             >
               {job.companyName}
