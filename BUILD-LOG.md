@@ -27,7 +27,7 @@
 
 | ID  | Item                                                                | Status  | Commit SHA | Notes |
 | --- | ------------------------------------------------------------------- | ------- | ---------- | ----- |
-| S1  | Tests & coverage (>= 85% `src/lib` & `src/pages/api`)               | PARTIAL | (this commit) | Admin + public API handlers, CSRF/Access/Turnstile, RLS worker/admin boundaries, jobs/match/SEO helpers. Unit suite 154 passed. Line coverage was 76.56% before the last helper file; 85% gate not claimed. Also isolates `PUBLIC_SITE_URL` in `tests/unit/seo.test.ts` so CI `verify` stops expecting `https://rws.example`. |
+| S1  | Tests & coverage (>= 85% `src/lib` & `src/pages/api`)               | PARTIAL | `e28e4a7` | Admin + public API handlers, CSRF/Access/Turnstile, RLS worker/admin boundaries, jobs/match/SEO helpers. Unit suite 154 passed. Line coverage was 76.56% before the last helper file; 85% gate not claimed. Also isolates `PUBLIC_SITE_URL` in `tests/unit/seo.test.ts` so CI `verify` stops expecting `https://rws.example`. |
 | S2  | Visual QA (1440 & 390 screenshots in `qa/`)                         | PENDING | -          | -     |
 | S3  | Accessibility audit & fixes                                         | PENDING | -          | -     |
 | S4  | Performance / Lighthouse mobile                                     | PENDING | -          | -     |
