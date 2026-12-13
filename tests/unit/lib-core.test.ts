@@ -342,7 +342,7 @@ describe('errors, http helpers, security, access JWT, and turnstile', () => {
     expect(svg).not.toContain('<linearGradient');
 
     expect(EXCLUDED_REFERRAL_SLUGS.has('onfrontiers')).toBe(true);
-    const shortSample = getPreviewSampleReferrals('short');
+    const shortSample = getPreviewSampleReferrals('success');
     const longSample = getPreviewSampleReferrals('long');
     expect(shortSample.length).toBeGreaterThan(0);
     expect(longSample.every(isReferralProgramPubliclyAllowed)).toBe(true);

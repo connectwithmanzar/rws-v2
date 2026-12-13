@@ -312,7 +312,12 @@ describe('Public API & redirect route handlers', () => {
         }),
       }),
     );
-    ctx.locals.adminAuth = { actor: 'admin@example.invalid', mode: 'preview-mock' };
+    ctx.locals.adminAuth = {
+      actor: 'admin@example.invalid',
+      mode: 'preview-mock',
+      showMockBanner: true,
+      turnstileKeysAreTest: true,
+    };
     await referralsUpdatePostForGoTest(ctx);
 
     const validRefRedirect = await goRefGet(

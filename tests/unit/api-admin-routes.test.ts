@@ -15,6 +15,8 @@ const ORIGIN = 'https://rws.workers.dev';
 const ADMIN_AUTH = {
   actor: 'admin-qa@example.invalid',
   mode: 'preview-mock' as const,
+  showMockBanner: true,
+  turnstileKeysAreTest: true,
 };
 
 function makeCtx(
@@ -24,7 +26,7 @@ function makeCtx(
     params?: Record<string, string>;
   } = {},
 ): APIContext {
-  const locals: App.Locals = options.authenticated
+  const locals = options.authenticated
     ? {
         adminAuth: ADMIN_AUTH,
         csrfToken: 'test-csrf-token',

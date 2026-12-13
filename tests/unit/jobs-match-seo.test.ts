@@ -240,13 +240,13 @@ describe('Jobs filters, service, referrals sort, match pay/profile/score, and SE
     expect(cvProfile.skills.length).toBeGreaterThan(0);
 
     const wizardProfile = buildProfileFromQuestions({
-      categorySlugs: ['software-engineering'],
+      categories: ['software-engineering'],
       workTypes: ['full_time', 'part_time'],
-      countryCode: 'US',
-      maxHoursPerWeek: 40,
-      minHourlyUsd: 40,
+      country: 'US',
+      hoursPerWeek: 40,
+      minPay: 40,
+      payPeriod: 'hour',
       skills: ['TypeScript', 'PostgreSQL'],
-      seniority: 'senior',
     });
 
     const jobs = getAllPreviewJobs();
