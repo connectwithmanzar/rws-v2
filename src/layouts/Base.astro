@@ -4,7 +4,8 @@ import '../styles/base.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getRuntimeEnv } from '../lib/runtime-env';
-import { buildOrganizationSchema, normalizeSiteUrl, serializeJsonLd } from '../lib/seo/schema';
+import { buildOrganizationSchema, serializeJsonLd } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
 
 export interface Props {
   title: string;
@@ -31,13 +32,8 @@ const {
 } = Astro.props;
 
 const rawEnv = getRuntimeEnv();
-const configuredSiteUrl =
-  typeof rawEnv.PUBLIC_SITE_URL === 'string' && rawEnv.PUBLIC_SITE_URL.trim().length > 0
-    ? rawEnv.PUBLIC_SITE_URL.trim()
-    : Astro.url.origin;
-const siteOrigin = normalizeSiteUrl(configuredSiteUrl);
-
-const canonicalUrl = canonical ?? Astro.url.href;
+const siteOrigin = resolveSiteOrigin(rawEnv, Astro.url);
+const canonicalUrl = canonical ?? `${siteOrigin}${Astro.url.pathname}${Astro.url.search}`;
 const effectiveRobots = robotsContent ?? (noindex ? 'noindex, nofollow' : null);
 const resolvedOgImage = ogImage
   ? ogImage.startsWith('http')

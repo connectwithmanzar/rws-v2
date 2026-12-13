@@ -8,6 +8,7 @@ import {
 } from '../../lib/jobs/filters';
 import { loadPublicCategories, loadPublicJobs } from '../../lib/jobs/service';
 import { getRuntimeEnv } from '../../lib/runtime-env';
+import { resolveSiteOrigin } from '../../lib/seo/sitemap';
 import '../../styles/jobs.css';
 
 const rawEnv = getRuntimeEnv();
@@ -50,7 +51,7 @@ if (!ssrError) {
 }
 
 const hasFilters = hasActiveJobFilters(filters) || Boolean(stateOverride);
-const siteOrigin = Astro.url.origin;
+const siteOrigin = resolveSiteOrigin(rawEnv, Astro.url);
 const cleanCanonical = `${siteOrigin}/jobs`;
 
 function pageUrl(pageNum: number): string {

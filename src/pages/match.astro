@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { MatchWizard } from '../components/match/MatchWizard';
 import { getRuntimeEnv } from '../lib/runtime-env';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
 import '../styles/jobs.css';
 import '../styles/match.css';
 
@@ -18,7 +19,7 @@ const stateOverride =
     ? rawState
     : undefined;
 
-const siteOrigin = Astro.url.origin;
+const siteOrigin = resolveSiteOrigin(rawEnv, Astro.url);
 
 if (stateOverride === 'error') {
   Astro.response.headers.set('Cache-Control', 'no-store');
