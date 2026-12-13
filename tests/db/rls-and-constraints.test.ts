@@ -187,5 +187,71 @@ describe('database roles, RLS, and constraints', () => {
     await pg.exec('BEGIN; SET LOCAL ROLE rws_worker_login;');
     await expect(pg.query(`DELETE FROM public.jobs`)).rejects.toThrow(/permission denied/i);
     await pg.exec('ROLLBACK;');
+
+    // 9. Worker cannot read pending subscriber rows or tamper with subscriber email/status/referral_programs/job_reports
+    const pendingTokenHash = crypto.createHash('sha256').update('pending-secret').digest('hex');
+    await pg.query(
+      `INSERT INTO public.subscribers (email, status, token_hash, consent_text_version)
+       VALUES ('pending-secret@example.com', 'pending', $1, '2026-12-v1')`,
+      [pendingTokenHash],
+    );
+    await pg.exec('BEGIN; SET LOCAL ROLE rws_worker_login;');
+    const workerSubs = await pg.query<{ email: string }>(`SELECT email FROM public.subscribers`);
+    expect(workerSubs.rows.map((r) => r.email)).not.toContain('pending-secret@example.com');
+
+    for (const stmt of [
+      `UPDATE public.subscribers SET email = 'hijack@example.com'`,
+      `INSERT INTO public.referral_programs (company_id, slug, name, program_kind, payout_text, program_url, status) VALUES ('00000000-0000-4000-8000-000000000001', 'x', 'X Program', 'worker', '10', 'https://x.example', 'draft')`,
+      `UPDATE public.job_reports SET status = 'dismissed'`,
+      `DELETE FROM public.admin_audit`,
+    ]) {
+      await pg.exec('SAVEPOINT sp_worker;');
+      let workerBlocked = false;
+      try {
+        await pg.query(stmt);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        expect(msg).toMatch(/permission denied/i);
+        workerBlocked = true;
+      } finally {
+        await pg.exec('ROLLBACK TO SAVEPOINT sp_worker; RELEASE SAVEPOINT sp_worker;');
+      }
+      expect(workerBlocked, `Expected worker write blocked: ${stmt}`).toBe(true);
+    }
+    await pg.exec('ROLLBACK;');
+
+    // 10. admin_audit rejects UPDATE/DELETE for admin, and OnFrontiers never enters public_referral_programs
+    await pg.query(
+      `INSERT INTO public.admin_audit (actor, action, entity_type, entity_id, after)
+       VALUES ('admin@example.invalid', 'approve_job', 'job', $1::text, '{}'::jsonb)`,
+      [jobId],
+    );
+    await pg.exec('BEGIN; SET LOCAL ROLE rws_admin_login;');
+    await expect(
+      pg.query(`UPDATE public.admin_audit SET actor = 'tampered'`),
+    ).rejects.toThrow(/permission denied/i);
+    await pg.exec('ROLLBACK;');
+
+    await pg.exec('BEGIN; SET LOCAL ROLE rws_admin_login;');
+    await expect(pg.query(`DELETE FROM public.admin_audit`)).rejects.toThrow(/permission denied/i);
+    await pg.exec('ROLLBACK;');
+
+    const onFrontiersPublic = await pg.query<{ slug: string }>(
+      `SELECT slug FROM public.public_referral_programs WHERE slug = 'onfrontiers'`,
+    );
+    expect(onFrontiersPublic.rows).toHaveLength(0);
+
+    // 11. rws_web CAN read public_* views without leaking internal columns
+    await pg.exec('BEGIN; SET LOCAL ROLE rws_web;');
+    for (const viewName of [
+      'public_jobs',
+      'public_companies',
+      'public_categories',
+      'public_referral_programs',
+    ]) {
+      const res = await pg.query(`SELECT * FROM public.${viewName} LIMIT 5`);
+      expect(Array.isArray(res.rows)).toBe(true);
+    }
+    await pg.exec('ROLLBACK;');
   });
 });

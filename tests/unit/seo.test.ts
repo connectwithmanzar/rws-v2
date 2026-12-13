@@ -218,7 +218,9 @@ describe('Chunk 9 SEO guards & structured data', () => {
 
   it('builds sitemap.xml, chunks, and robots.txt excluding non-indexable URLs', async () => {
     const prevEnv = process.env.WORKER_ENV;
+    const prevSiteUrl = process.env.PUBLIC_SITE_URL;
     process.env.WORKER_ENV = 'preview';
+    delete process.env.PUBLIC_SITE_URL;
     try {
       const indexRes = await sitemapIndexGet({
         url: new URL('https://rws.example/sitemap.xml'),
@@ -266,6 +268,11 @@ describe('Chunk 9 SEO guards & structured data', () => {
       expect(robotsTxt).toContain('Sitemap: https://rws.example/sitemap.xml');
     } finally {
       process.env.WORKER_ENV = prevEnv;
+      if (prevSiteUrl === undefined) {
+        delete process.env.PUBLIC_SITE_URL;
+      } else {
+        process.env.PUBLIC_SITE_URL = prevSiteUrl;
+      }
     }
   });
 
