@@ -25,13 +25,9 @@ const ALL_PAGES = [
 ] as const;
 
 test.describe('Chunk 14 — Site-wide accessibility sweep (WCAG 2.1 AA) & keyboard focus', () => {
-  test('every public and admin page passes axe WCAG 2.1 AA, zero console errors, and no overflow at 1440 & 390', async ({
-    page,
-  }) => {
-    test.setTimeout(120_000);
-
-    for (const entry of ALL_PAGES) {
-      const res = await page.goto(entry.url, { waitUntil: 'networkidle' });
+  for (const entry of ALL_PAGES) {
+    test(`${entry.name} passes axe WCAG 2.1 AA at 1440 and 390`, async ({ page }) => {
+      const res = await page.goto(entry.url, { waitUntil: 'load' });
       expect(res?.status(), `Route ${entry.url} returned non-200`).toBe(200);
 
       for (const vp of [
@@ -57,14 +53,14 @@ test.describe('Chunk 14 — Site-wide accessibility sweep (WCAG 2.1 AA) & keyboa
       }
 
       await shoot(page, entry.name, { skipAxe: true });
-    }
-  });
+    });
+  }
 
   test('keyboard-only focus navigation reaches skip link, nav, and primary page controls with visible focus', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/jobs', { waitUntil: 'networkidle' });
+    await page.goto('/jobs', { waitUntil: 'load' });
 
     await page.keyboard.press('Tab');
     const skipLink = page.locator('a.skip-link');
