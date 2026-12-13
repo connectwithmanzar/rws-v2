@@ -12,6 +12,8 @@ import {
   resolveWorkTypeSeo,
 } from '../../src/lib/seo/programmatic';
 import { getProgrammaticIntro, parseIntroMarkdown } from '../../src/lib/seo/intros';
+import { SITEMAP_JOB_PAGE_SIZE } from '../../src/lib/seo/sitemap';
+import { JobFiltersSchema } from '../../src/schemas/jobs';
 import {
   buildBreadcrumbSchema,
   buildItemListSchema,
@@ -239,6 +241,13 @@ describe('Chunk 9 SEO guards & structured data', () => {
           url: new URL('https://rws.example/sitemap-jobs.xml'),
         } as Parameters<typeof sitemapJobsGet>[0])
       ).text();
+      expect(JobFiltersSchema.safeParse({ sort: 'newest', page: 1, pageSize: 100 }).success).toBe(
+        false,
+      );
+      expect(
+        JobFiltersSchema.safeParse({ sort: 'newest', page: 1, pageSize: SITEMAP_JOB_PAGE_SIZE })
+          .success,
+      ).toBe(true);
       expect(jobsXml).toContain('/jobs/staff-distributed-systems-engineer-sample');
       expect(jobsXml).toContain('<lastmod>');
       expect(jobsXml).not.toContain('expired-frontend-platform-engineer-sample');

@@ -1,9 +1,13 @@
 import type { RawEnvMap } from '../../env';
+import { JobFiltersSchema } from '../../schemas/jobs';
 import { loadPublicCategories, loadPublicCompanies, loadPublicJobs } from '../jobs/service';
 import { loadPublishedReferralPrograms } from '../referrals/service';
 import { getProgrammaticIntro } from './intros';
 import { COUNTRY_SEO_LIST, WORK_TYPE_SEO_DEFS, isProgrammaticPageIndexable } from './programmatic';
 import { normalizeSiteUrl } from './schema';
+
+/** Public job filters reject pageSize above 50. A larger value 500s the jobs sitemap when a database is connected. */
+export const SITEMAP_JOB_PAGE_SIZE = 50;
 
 export interface SitemapUrlEntry {
   loc: string;
@@ -87,10 +91,15 @@ export async function collectJobSitemapUrls(
 ): Promise<SitemapUrlEntry[]> {
   const urls: SitemapUrlEntry[] = [];
   let page = 1;
-  const maxPages = 10;
+  const maxPages = 20;
 
   while (page <= maxPages) {
-    const { data } = await loadPublicJobs({ sort: 'newest', page, pageSize: 100 }, rawEnv);
+    const filters = JobFiltersSchema.parse({
+      sort: 'newest',
+      page,
+      pageSize: SITEMAP_JOB_PAGE_SIZE,
+    });
+    const { data } = await loadPublicJobs(filters, rawEnv);
     for (const job of data.items) {
       urls.push({
         loc: `${siteOrigin}/jobs/${job.slug}`,
