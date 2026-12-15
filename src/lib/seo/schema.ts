@@ -20,7 +20,7 @@ export function buildOrganizationSchema(siteUrl: string): Record<string, unknown
     '@type': 'Organization',
     name: 'Remote Work Syndicate',
     url: `${base}/`,
-    logo: `${base}/og-default.png`,
+    logo: `${base}/og-image.png`,
     description:
       'A free, global shortlist of hand-vetted remote roles. No user accounts and no pay-to-rank.',
   };

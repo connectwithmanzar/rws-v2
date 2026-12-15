@@ -5,6 +5,14 @@ const year = new Date().getUTCFullYear();
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
     <div class="site-footer__brand">
+      <a class="site-footer__logo" href="/" aria-label="Remote Work Syndicate">
+        <img
+          src="/brand/rws-lockup-horizontal-reversed-transparent.svg"
+          alt=""
+          width="255"
+          height="32"
+        />
+      </a>
       <p class="site-footer__headline">Remote roles vetted before they reach your week.</p>
       <p class="site-footer__sub">
         Free global shortlist. Always links to the original posting. Referral disclosures are
@@ -53,6 +61,19 @@ const year = new Date().getUTCFullYear();
     color: var(--text-on-inverse);
     padding-block: var(--s8) var(--s6);
     margin-top: var(--s8);
+  }
+
+  .site-footer__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: var(--s4);
+  }
+
+  .site-footer__logo img {
+    display: block;
+    height: 32px;
+    width: auto;
   }
 
   .site-footer__inner {

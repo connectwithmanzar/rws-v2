@@ -1,18 +1,24 @@
+/* RWS v2 tokens: Phase 2 "Origami Play" (prototype C), final 15 Dec 2026.
+   Drop-in replacement for src/styles/tokens.css on build/v2. Existing token names are kept
+   with the same meaning; new tokens are additions (marked NEW). AA contrast checked: see docs/DESIGN.md. */
 :root {
   /* Typography */
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-display: 'Sora', system-ui, sans-serif; /* was Bricolage Grotesque */
   --font-body: 'Figtree', system-ui, sans-serif;
+  --display-weight: 700; /* NEW */
+  --display-tracking: -0.035em; /* NEW */
 
-  /* Type scale (16px root) */
+  /* Type scale (16px root), unchanged steps */
   --fs-xs: 0.8125rem; /* 13px */
   --fs-sm: 0.9375rem; /* 15px */
   --fs-md: 1.0625rem; /* 17px */
   --fs-lg: 1.375rem; /* 22px */
   --fs-xl: 2rem; /* 32px */
-  --fs-2xl: 3.5rem; /* 56px */
-  --fs-hero: 5.5rem; /* 88px */
+  --fs-2xl: 3rem; /* 48px (was 56) */
+  --fs-hero: 4.75rem; /* 76px (was 88) */
+  --fs-clock: 5.25rem; /* NEW 84px story clock, tabular-nums */
 
-  /* Spacing grid (4/8px) */
+  /* Spacing grid (4/8px), unchanged */
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -23,66 +29,113 @@
   --s8: 72px;
   --s9: 104px;
 
-  /* Layout */
+  /* Layout, unchanged */
   --wrap-max: 1280px;
   --shell-max: 1360px;
   --header-h: 76px;
 
-  /* Radii, borders, shadows */
-  --r: 10px;
-  --r-lg: 20px;
+  /* Radii, borders, shadows: paper is crisp */
+  --r: 4px; /* was 10px */
+  --r-lg: 6px; /* was 20px */
+  --r-card: 2px; /* NEW, used with the dog-ear fold */
   --r-pill: 999px;
   --bw: 1.5px;
-  --shadow-pop: 0 8px 24px rgb(15 27 45 / 0.12), 0 1px 2px rgb(15 27 45 / 0.08);
+  --bw-strong: 2px; /* NEW */
+  --fold: 22px; /* NEW dog-ear size on marketing cards */
+  --shadow-pop: 0 1px 0 rgb(30 35 64 / 0.06), 0 14px 28px -16px rgb(30 35 64 / 0.35);
+  --shadow-press: 0 3px 0 var(--accent-action-hover); /* NEW 3D-press primary button */
   --shadow-none: none;
 
   /* Surfaces */
-  --bg-canvas: #f3f5f4;
-  --bg-surface: #fbfcfb;
-  --bg-sunken: #e7ebe9;
-  --bg-tint: #e1e7fa;
-  --bg-inverse: #0f1b2d;
+  --bg-canvas: #f7f3ea;
+  --bg-surface: #fffdf8;
+  --bg-sunken: #ece5d6;
+  --bg-tint: #ddf1eb; /* jade tint */
+  --bg-inverse: #1e2340;
+
+  /* NEW section tints (marketing zone; app zone may use them only for small tags) */
+  --tint-jade: #ddf1eb;
+  --tint-vermillion: #fce4dc;
+  --tint-mustard: #fdf0d2;
+  --tint-sakura: #fce9ed;
+  --tint-sakura-deep: #f8dde3; /* hero crease */
+
+  /* NEW supporting colours: illustration and decoration only, never body text
+     (except indigo, which carries white text at 9.66:1) */
+  --brand-vermillion: #e4572e;
+  --brand-mustard: #f5c04a;
+  --brand-mustard-shadow: #c99522;
+  --brand-sakura: #f4b6c2;
+  --brand-indigo: #2c3e8c;
 
   /* Borders */
-  --border-subtle: #d5dad8;
-  --border-control: #7a8582;
-  --border-strong: #9aa4a1;
-  --border-ink: #0f1b2d;
+  --border-subtle: #ddd4c2;
+  --border-control: #7d7768; /* 3:1+ on canvas */
+  --border-strong: #a79f8e;
+  --border-ink: #1e2340;
 
   /* Text */
-  --text-primary: #0f1b2d;
-  --text-secondary: #434e5f;
-  --text-muted: #5a6576;
+  --text-primary: #1e2340;
+  --text-secondary: #3d4263;
+  --text-muted: #585d7a;
   --text-on-accent: #ffffff;
-  --text-on-inverse: #f3f5f4;
+  --text-on-inverse: #f7f3ea;
+  --accent-text: #0a6655; /* NEW: accent-coloured text/links on tints (AA on all tints) */
 
   /* Action + status */
-  --accent-action: #2444cc;
-  --accent-action-hover: #1a34a6;
+  --accent-action: #0e7a66; /* jade, ~10% of the screen, interactive UI + the E2 line */
+  --accent-action-hover: #0a5e4e;
   --positive: #1f6b4a;
-  --positive-tint: #e3f1ea;
+  --positive-tint: #e1f2ea;
   --warning: #8a5300;
-  --warning-tint: #fbf1de;
+  --warning-tint: #fbefd6;
   --negative: #b42318;
-  --negative-tint: #fbeae8;
-  --focus: #0f1b2d;
+  --negative-tint: #fbe7e4;
+  --focus: #1e2340;
 
-  /* Motion */
+  /* NEW character palette (CharacterGuide SVG and Rive fallback) */
+  --char-body: #e4572e;
+  --char-facet-1: #e4572e;
+  --char-facet-2: #f07a55;
+  --char-facet-3: #c8441f;
+  --char-facet-4: #ee6a42;
+  --char-facet-5: #b83b1a;
+  --char-line: #1e2340;
+  --char-limb: #2c3e8c;
+  --char-hand: #f5c04a;
+  --char-cheek: #f4b6c2;
+  --char-badge: #0e7a66;
+  --char-mouth: #9c2f14;
+
+  /* Motion. --dur-1/2 are the app-zone ceiling (<=150ms for things clicked often). */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* NEW */
+  --ease-press: cubic-bezier(0.3, 0, 0.5, 1); /* NEW */
   --dur-1: 120ms;
-  --dur-2: 180ms;
-  --dur-3: 900ms;
+  --dur-2: 180ms; /* marketing only above 150ms */
+  --dur-3: 900ms; /* kept for existing uses */
+  --dur-reveal: 320ms; /* NEW marketing section reveal, once */
 }
 
 @media (max-width: 1200px) {
   :root {
-    --fs-hero: 4.25rem;
+    --fs-hero: 4rem;
   }
 }
 
 @media (max-width: 640px) {
   :root {
-    --fs-hero: 3.25rem;
-    --fs-2xl: 2.375rem;
+    --fs-hero: 2.75rem;
+    --fs-2xl: 2.125rem;
+    --fs-clock: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-reveal: 0ms;
   }
 }

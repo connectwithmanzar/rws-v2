@@ -1,9 +1,9 @@
 @font-face {
-  font-family: 'Bricolage Grotesque';
+  font-family: Sora;
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 800;
   font-display: swap;
-  src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  src: url('/fonts/sora-latin.woff2') format('woff2');
 }
 
 @font-face {
@@ -52,15 +52,21 @@ h4 {
   font-family: var(--font-display);
   color: var(--text-primary);
   margin: 0;
+  font-weight: var(--display-weight);
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
+h1 {
+  letter-spacing: var(--display-tracking);
+  line-height: 1.05;
+}
+
 h1.hero-display {
   font-size: var(--fs-hero);
-  line-height: 0.94;
-  font-weight: 800;
-  letter-spacing: -0.05em;
+  line-height: 1;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
 }
 
 p {

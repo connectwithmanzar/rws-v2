@@ -219,7 +219,7 @@ export function buildSafeErrorHtml(requestId: string): string {
       <h1 style="margin:0 0 12px;font-size:26px;line-height:1.2;">Something went wrong</h1>
       <p style="margin:0 0 16px;font-size:16px;line-height:1.55;color:#364152;">We hit a temporary problem loading this page. No data was lost — please try again in a moment.</p>
       <p style="margin:0 0 16px;font-size:13px;color:#5b6677;">Reference ID: ${safeId}</p>
-      <a href="/jobs" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#2444cc;color:#ffffff;text-decoration:none;font-weight:700;">Browse vetted roles</a>
+      <a href="/jobs" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#0e7a66;color:#ffffff;text-decoration:none;font-weight:700;">Browse vetted roles</a>
     </main>
   </body>
 </html>`;

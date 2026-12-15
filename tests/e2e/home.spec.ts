@@ -50,9 +50,9 @@ test.describe('Landing page (/) and /how-we-vet', () => {
       ),
     );
     expect(iconHrefs).toContain('/favicon.svg');
-    expect(iconHrefs).toContain('/favicon-32x32.png');
+    expect(iconHrefs).toContain('/favicon.ico');
     expect(iconHrefs).toContain('/apple-touch-icon.png');
-    for (const href of ['/favicon.svg', '/favicon-32x32.png', '/apple-touch-icon.png']) {
+    for (const href of ['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png']) {
       const iconRes = await page.request.get(href);
       expect(iconRes.status()).toBe(200);
     }

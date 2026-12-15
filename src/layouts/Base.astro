@@ -39,7 +39,7 @@ const resolvedOgImage = ogImage
   ? ogImage.startsWith('http')
     ? ogImage
     : `${siteOrigin}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
-  : `${siteOrigin}/og-default.png`;
+  : `${siteOrigin}/og-image.png`;
 
 const shouldIncludeStructuredData = zone !== 'admin' && effectiveRobots !== 'noindex, nofollow';
 const structuredPayloads: Array<Record<string, unknown>> = shouldIncludeStructuredData
@@ -55,18 +55,13 @@ const structuredPayloads: Array<Record<string, unknown>> = shouldIncludeStructur
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f7f3ea" />
     <link rel="canonical" href={canonicalUrl} />
     {effectiveRobots && <meta name="robots" content={effectiveRobots} />}
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/fonts/bricolage-grotesque-latin.woff2"
-      crossorigin
-    />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/figtree-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sora-latin.woff2" crossorigin />
     <meta property="og:site_name" content="Remote Work Syndicate" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />

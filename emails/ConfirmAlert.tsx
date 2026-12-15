@@ -23,7 +23,7 @@ export function ConfirmAlertEmail({
       unsubscribeUrl={unsubscribeUrl}
       siteUrl={siteUrl}
     >
-      <p style={{ margin: '0 0 14px 0', fontSize: '15px', color: '#0f1b2d' }}>
+      <p style={{ margin: '0 0 14px 0', fontSize: '15px', color: '#1e2340' }}>
         You asked to receive Remote Work Syndicate&apos;s weekly shortlist of hand-vetted remote
         roles. Click below to confirm your address — this link expires in 48 hours.
       </p>
@@ -39,7 +39,7 @@ export function ConfirmAlertEmail({
           href={confirmUrl}
           style={{
             display: 'inline-block',
-            backgroundColor: '#2444cc',
+            backgroundColor: '#0e7a66',
             color: '#ffffff',
             textDecoration: 'none',
             fontWeight: 700,
@@ -54,7 +54,7 @@ export function ConfirmAlertEmail({
 
       <p style={{ margin: '14px 0 0 0', fontSize: '13px', color: '#5a6576' }}>
         If the button does not work, open this link: <br />
-        <a href={confirmUrl} style={{ color: '#2444cc', wordBreak: 'break-all' }}>
+        <a href={confirmUrl} style={{ color: '#0e7a66', wordBreak: 'break-all' }}>
           {confirmUrl}
         </a>
       </p>

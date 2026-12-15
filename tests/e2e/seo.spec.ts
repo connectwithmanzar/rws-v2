@@ -94,7 +94,7 @@ test.describe('Chunk 9 Role pages, Company pages, Programmatic SEO, Sitemap, Leg
     expect(jobsMap).toContain('/jobs/staff-distributed-systems-engineer-sample');
     expect(jobsMap).not.toContain('expired-frontend-platform-engineer-sample');
 
-    const ogImgRes = await page.request.get('/og-default.png');
+    const ogImgRes = await page.request.get('/og-image.png');
     expect(ogImgRes.status()).toBe(200);
     expect(ogImgRes.headers()['content-type']).toContain('image/png');
 

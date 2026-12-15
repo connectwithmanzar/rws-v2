@@ -26,8 +26,8 @@ export function EmailLayout({
         style={{
           margin: 0,
           padding: '24px 12px',
-          backgroundColor: '#f3f5f4',
-          color: '#0f1b2d',
+          backgroundColor: '#f7f3ea',
+          color: '#1e2340',
           fontFamily: "'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
           lineHeight: 1.55,
         }}
@@ -44,7 +44,7 @@ export function EmailLayout({
             <tr>
               <td
                 style={{
-                  backgroundColor: '#0f1b2d',
+                  backgroundColor: '#1e2340',
                   color: '#ffffff',
                   padding: '18px 24px',
                   borderRadius: '14px 14px 0 0',
@@ -80,7 +80,7 @@ export function EmailLayout({
                     margin: '0 0 16px 0',
                     fontSize: '24px',
                     lineHeight: 1.2,
-                    color: '#0f1b2d',
+                    color: '#1e2340',
                   }}
                 >
                   {heading}
@@ -99,7 +99,7 @@ export function EmailLayout({
                 </p>
                 <p style={{ margin: 0, fontSize: '13px', color: '#434e5f' }}>
                   Don&apos;t want these alerts anymore?{' '}
-                  <a href={unsubscribeUrl} style={{ color: '#2444cc', fontWeight: 600 }}>
+                  <a href={unsubscribeUrl} style={{ color: '#0e7a66', fontWeight: 600 }}>
                     Unsubscribe in one click
                   </a>
                   .

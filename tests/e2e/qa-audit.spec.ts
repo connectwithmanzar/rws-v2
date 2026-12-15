@@ -65,7 +65,7 @@ test.describe('QA audit fixes', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/jobs', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.job-card.is-selected')).toHaveCount(1);
-    await expect.poll(() => selectedBackground(page)).toBe('rgb(231, 235, 233)');
+    await expect.poll(() => selectedBackground(page)).toBe('rgb(236, 229, 214)');
 
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.locator('.job-card.is-selected')).toHaveCount(0);

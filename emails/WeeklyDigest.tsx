@@ -30,7 +30,7 @@ export function WeeklyDigestEmail({
         WEEK OF {weekStart} · {roles.length} VETTED ROLES
       </p>
 
-      {intro && <p style={{ margin: '0 0 20px 0', fontSize: '15px', color: '#0f1b2d' }}>{intro}</p>}
+      {intro && <p style={{ margin: '0 0 20px 0', fontSize: '15px', color: '#1e2340' }}>{intro}</p>}
 
       {roles.map((role) => (
         <div
@@ -47,7 +47,7 @@ export function WeeklyDigestEmail({
             {role.companyName} · {role.workTypeLabel} · {role.locationLabel}
           </p>
           <h2 style={{ margin: '0 0 6px 0', fontSize: '17px', lineHeight: 1.3 }}>
-            <a href={role.roleUrl} style={{ color: '#0f1b2d', textDecoration: 'none' }}>
+            <a href={role.roleUrl} style={{ color: '#1e2340', textDecoration: 'none' }}>
               {role.title}
             </a>
           </h2>
@@ -56,7 +56,7 @@ export function WeeklyDigestEmail({
           </p>
           <p style={{ margin: '0 0 12px 0', fontSize: '14px', color: '#434e5f' }}>{role.summary}</p>
           <p style={{ margin: 0, fontSize: '13px' }}>
-            <a href={role.roleUrl} style={{ color: '#2444cc', fontWeight: 700 }}>
+            <a href={role.roleUrl} style={{ color: '#0e7a66', fontWeight: 700 }}>
               View role &amp; verification notes
             </a>
             {' · '}
@@ -72,7 +72,7 @@ export function WeeklyDigestEmail({
           href={`${siteUrl}/jobs`}
           style={{
             display: 'inline-block',
-            backgroundColor: '#2444cc',
+            backgroundColor: '#0e7a66',
             color: '#ffffff',
             textDecoration: 'none',
             fontWeight: 700,

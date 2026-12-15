@@ -1,4 +1,6 @@
 ---
+import RwsLogoAnimDrop from './marketing/RwsLogoAnimDrop.astro';
+
 export interface Props {
   currentPath?: string;
 }
@@ -20,9 +22,23 @@ function isCurrent(href: string, path: string): boolean {
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="/">
-      <span class="brand__mark" aria-hidden="true">R</span>
-      <span class="brand__name">Remote Work Syndicate</span>
+    <a class="brand" href="/" aria-label="Remote Work Syndicate">
+      {
+        currentPath === '/' ? (
+          <span class="brand__lockup">
+            <RwsLogoAnimDrop size={36} title="" />
+            <img class="brand__word" src="/brand/rws-wordmark.svg" alt="" width="220" height="20" />
+          </span>
+        ) : (
+          <img
+            class="brand__img"
+            src="/brand/rws-lockup-horizontal.svg"
+            alt=""
+            width="286"
+            height="36"
+          />
+        )
+      }
     </a>
 
     <nav class="site-nav" aria-label="Primary">
@@ -79,26 +95,22 @@ function isCurrent(href: string, path: string): boolean {
     color: var(--text-primary);
   }
 
-  .brand__mark {
+  .brand__lockup {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 36px;
+    gap: var(--s3);
     height: 36px;
-    border-radius: var(--r);
-    background-color: var(--bg-inverse);
-    color: var(--text-on-inverse);
-    font-family: var(--font-display);
-    font-size: var(--fs-md);
-    font-weight: 800;
   }
 
-  .brand__name {
-    font-family: var(--font-display);
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
+  .brand__word,
+  .brand__img {
+    display: block;
+    height: 36px;
+    width: auto;
+  }
+
+  .brand__word {
+    height: 18px;
   }
 
   .site-nav {
@@ -152,6 +164,15 @@ function isCurrent(href: string, path: string): boolean {
       flex-direction: column;
       align-items: stretch;
       gap: var(--s2);
+    }
+
+    .brand__lockup,
+    .brand__img {
+      height: 28px;
+    }
+
+    .brand__word {
+      height: 14px;
     }
 
     .site-nav {

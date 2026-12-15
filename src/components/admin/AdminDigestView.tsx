@@ -280,7 +280,7 @@ export function AdminDigestView({
 
         <div
           style={{
-            backgroundColor: '#f3f5f4',
+            backgroundColor: 'var(--bg-canvas)',
             padding: 'var(--s5)',
             borderRadius: 'var(--r)',
             border: '1px solid var(--border-subtle)',
@@ -294,7 +294,7 @@ export function AdminDigestView({
               border: '1px solid #d5dad8',
               borderRadius: '10px',
               padding: '24px',
-              color: '#0f1b2d',
+              color: 'var(--text-primary)',
             }}
           >
             <p
@@ -309,7 +309,7 @@ export function AdminDigestView({
             >
               Remote Work Syndicate · Week of {selected.weekStart}
             </p>
-            <h4 style={{ fontSize: '20px', margin: '0 0 12px 0', color: '#0f1b2d' }}>
+            <h4 style={{ fontSize: '20px', margin: '0 0 12px 0', color: 'var(--text-primary)' }}>
               {subject || selected.subject}
             </h4>
             {(intro || selected.intro) && (
@@ -318,7 +318,7 @@ export function AdminDigestView({
                   fontSize: '15px',
                   lineHeight: 1.5,
                   margin: '0 0 20px 0',
-                  color: '#0f1b2d',
+                  color: 'var(--text-primary)',
                 }}
               >
                 {intro || selected.intro}
@@ -333,7 +333,7 @@ export function AdminDigestView({
                     padding: '16px',
                     borderRadius: '10px',
                     border: '1px solid #d5dad8',
-                    backgroundColor: '#f3f5f4',
+                    backgroundColor: 'var(--bg-canvas)',
                   }}
                 >
                   <div style={{ fontSize: '12px', fontWeight: 700, color: '#5a6576' }}>
@@ -350,7 +350,7 @@ export function AdminDigestView({
                   </p>
                   <a
                     href={role.applyRedirectUrl}
-                    style={{ fontSize: '13px', fontWeight: 700, color: '#2444cc' }}
+                    style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent-action)' }}
                   >
                     Apply directly →
                   </a>

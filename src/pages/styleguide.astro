@@ -5,22 +5,22 @@ import StateBlock from '../components/StateBlock.astro';
 import Skeleton from '../components/Skeleton.astro';
 
 const swatches = [
-  { name: 'Canvas', token: '--bg-canvas', hex: '#F3F5F4', contrast: '15.8:1 primary text (AAA)' },
-  { name: 'Surface', token: '--bg-surface', hex: '#FBFCFB', contrast: '16.8:1 primary text (AAA)' },
-  { name: 'Sunken', token: '--bg-sunken', hex: '#E7EBE9', contrast: '14.4:1 primary text (AAA)' },
-  { name: 'Tint', token: '--bg-tint', hex: '#E1E7FA', contrast: '14.0:1 primary text (AAA)' },
-  { name: 'Inverse', token: '--bg-inverse', hex: '#0F1B2D', contrast: '15.8:1 inverse text (AAA)' },
+  { name: 'Canvas', token: '--bg-canvas', hex: '#F7F3EA', contrast: 'ink on canvas (AA)' },
+  { name: 'Surface', token: '--bg-surface', hex: '#FFFDF8', contrast: 'ink on surface (AA)' },
+  { name: 'Sunken', token: '--bg-sunken', hex: '#ECE5D6', contrast: 'ink on sunken (AA)' },
+  { name: 'Tint', token: '--bg-tint', hex: '#DDF1EB', contrast: 'ink on jade tint (AA)' },
+  { name: 'Inverse', token: '--bg-inverse', hex: '#1E2340', contrast: 'canvas text on ink (AA)' },
   {
     name: 'Border control',
     token: '--border-control',
-    hex: '#7A8582',
-    contrast: '3.5:1 non-text AA',
+    hex: '#7D7768',
+    contrast: '3:1 non-text on canvas',
   },
   {
     name: 'Accent action',
     token: '--accent-action',
-    hex: '#2444CC',
-    contrast: '7.6:1 white text (AAA)',
+    hex: '#0E7A66',
+    contrast: 'white text on jade (AA)',
   },
   { name: 'Positive', token: '--positive', hex: '#1F6B4A', contrast: '5.5:1 on tint (AA)' },
   { name: 'Warning', token: '--warning', hex: '#8A5300', contrast: '5.7:1 on tint (AA)' },

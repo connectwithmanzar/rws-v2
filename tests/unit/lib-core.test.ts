@@ -338,7 +338,7 @@ describe('errors, http helpers, security, access JWT, and turnstile', () => {
       title: 'Staff Remote Backend Engineer at Meridian Labs with Async Overlap',
     });
     expect(svg).toContain('<svg');
-    expect(svg).toContain('#0F1B2D');
+    expect(svg).toContain('#1E2340');
     expect(svg).not.toContain('<linearGradient');
 
     expect(EXCLUDED_REFERRAL_SLUGS.has('onfrontiers')).toBe(true);
