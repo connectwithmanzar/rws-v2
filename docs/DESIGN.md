@@ -1,5 +1,7 @@
 # RWS v2 · DESIGN.md (direction C, "Meridian")
 
+Phase 2 (Origami Play) is the source of truth for tokens, motion, marketing copy and page structure. See [DESIGN-v2.md](./DESIGN-v2.md). This file remains the Meridian contract for rules that DESIGN-v2 does not replace.
+
 Source: `/workspace/rws-design-directions/C/` (landing.html, search.html, styles.css), picked by Manzar in Dec 2026.
 This file is the contract. Components read **tokens only**; a raw hex, px font size or ad-hoc shadow in a component is a review failure.
 

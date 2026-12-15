@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 320" width="280" height="320">
+<ellipse id="shadow" cx="140" cy="300" rx="70" ry="10" fill="#1E2340" fill-opacity="0.15"/>
+<g id="body">
+<rect id="footL" x="98" y="270" width="30" height="18" rx="9" fill="#2C3E8C" stroke="#1E2340" stroke-width="2.5"/>
+<rect id="footR" x="152" y="270" width="30" height="18" rx="9" fill="#2C3E8C" stroke="#1E2340" stroke-width="2.5"/>
+<g id="antenna"><line x1="140" y1="86" x2="140" y2="54" stroke="#1E2340" stroke-width="2.5"/><circle cx="140" cy="48" r="10" fill="#F5C04A" stroke="#1E2340" stroke-width="2.5"/></g>
+<g id="facets">
+<polygon id="f1" points="140,84 210,128 140,170" fill="#E4572E" stroke="#1E2340" stroke-width="2" stroke-linejoin="round"/>
+<polygon id="f2" points="140,84 70,128 140,170" fill="#F07A55" stroke="#1E2340" stroke-width="2" stroke-linejoin="round"/>
+<polygon id="f3" points="70,128 140,170 70,250" fill="#C8441F" stroke="#1E2340" stroke-width="2" stroke-linejoin="round"/>
+<polygon id="f4" points="210,128 140,170 210,250" fill="#EE6A42" stroke="#1E2340" stroke-width="2" stroke-linejoin="round"/>
+<polygon id="f5" points="70,250 140,170 210,250 140,280" fill="#B83B1A" stroke="#1E2340" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g id="eyes"><circle id="eyeL" cx="118" cy="150" r="14" fill="#FFFFFF" stroke="#1E2340" stroke-width="2.5"/><circle id="eyeR" cx="162" cy="150" r="14" fill="#FFFFFF" stroke="#1E2340" stroke-width="2.5"/>
+<g id="pupils"><circle id="pupilL" cx="118" cy="150" r="6.5" fill="#1E2340"/><circle id="pupilR" cx="162" cy="150" r="6.5" fill="#1E2340"/></g></g>
+<path id="brows" d="M106 128 q12 -6 24 0 M150 128 q12 -6 24 0" fill="none" stroke="#1E2340" stroke-width="2.5" stroke-linecap="round"/>
+<circle id="cheekL" cx="100" cy="178" r="9" fill="#F4B6C2"/><circle id="cheekR" cx="180" cy="178" r="9" fill="#F4B6C2"/>
+<path id="mouth" d="M126 184 q14 12 28 0" fill="none" stroke="#9C2F14" stroke-width="3" stroke-linecap="round"/>
+<g id="badge"><circle cx="140" cy="232" r="18" fill="#0E7A66" stroke="#1E2340" stroke-width="2.5"/><path d="M131 232 l6 6 l12 -13" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="armL" transform="rotate(130 74 196)"><line x1="74" y1="196" x2="128" y2="196" stroke="#2C3E8C" stroke-width="9" stroke-linecap="round"/><circle cx="132" cy="196" r="11" fill="#F5C04A" stroke="#1E2340" stroke-width="2.5"/></g>
+<g id="armR" transform="rotate(50 206 196)"><line x1="206" y1="196" x2="260" y2="196" stroke="#2C3E8C" stroke-width="9" stroke-linecap="round"/><circle cx="264" cy="196" r="11" fill="#F5C04A" stroke="#1E2340" stroke-width="2.5"/></g>
+</g>
+</svg>
