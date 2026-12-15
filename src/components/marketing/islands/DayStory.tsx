@@ -12,22 +12,32 @@ export default function DayStory() {
     day.classList.add('scrub');
     const chapters = [...day.querySelectorAll<HTMLElement>('[data-chap]')];
 
-    const onScroll = () => {
+    const nodes = [...day.querySelectorAll<HTMLElement>('[data-node]')];
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
       const rect = track.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       const progress = total <= 0 ? 0 : Math.min(1, Math.max(0, -rect.top / total));
       day.dataset.progress = progress.toFixed(3);
       const index = storyChapterIndex(progress);
+      day.style.setProperty('--draw', String(progress));
+      nodes.forEach((node, i) => node.classList.toggle('on', i <= index));
       for (const chapter of chapters) {
         chapter.classList.toggle('is-active', Number(chapter.dataset.chap) === index);
       }
       if (clock) clock.textContent = formatStoryClock(hourAt(progress));
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    paint();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
+      cancelAnimationFrame(frame);
+      day.classList.remove('scrub');
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };

@@ -41,7 +41,9 @@ test.describe('Landing page (/) and /how-we-vet', () => {
     page,
   }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('Remote roles, checked');
+    await expect(page.locator('h1')).toContainText(
+      'Remote roles worth your time, checked by a person.',
+    );
 
     // Verify all favicon and OG links resolve cleanly
     const iconHrefs = await page.evaluate(() =>
@@ -68,12 +70,12 @@ test.describe('Landing page (/) and /how-we-vet', () => {
     expect(ldTypes).toContain('WebSite');
 
     await expect(page.locator('[data-day]')).toBeVisible();
-    await expect(
-      page.getByText('This day is a sample, not a promise.', { exact: true }),
-    ).toBeVisible();
+    await expect(page.locator('[data-chap="3"]')).toContainText(
+      'This day is a sample, not a promise.',
+    );
 
     await expect(page.locator('.latest-roles-grid .job-card')).toHaveCount(6);
-    await expect(page.getByRole('heading', { name: 'Five checks, then a person' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'How we vet every listing' })).toBeVisible();
     await expect(page.locator('#alerts-block-heading')).toBeVisible();
 
     await shoot(page, '13-home');
@@ -142,7 +144,7 @@ test.describe('Landing page (/) and /how-we-vet', () => {
     page,
   }) => {
     await page.goto('/how-we-vet');
-    await expect(page.locator('h1')).toContainText('How a role gets onto the shortlist');
+    await expect(page.locator('h1')).toContainText('How we vet every listing');
     await expect(page.getByText(/Two independent reports/i)).toBeVisible();
     await expect(page.locator('a[href="/report"]').first()).toBeVisible();
     await expect(

@@ -42,9 +42,11 @@ export function conceptChips(filters: ConceptFilters): string[] {
 
 export function conceptJobsHref(filters: ConceptFilters, query: string): string {
   const params = new URLSearchParams();
-  const q = query.trim();
+  const q =
+    filters.field ?? (filters.type || filters.hours || filters.payStated ? '' : query.trim());
   if (q) params.set('q', q);
   if (filters.type) params.set('type', JOBS_TYPE[filters.type]);
+  if (filters.payStated) params.set('pay_stated', '1');
   const search = params.toString();
   return search ? `/jobs?${search}` : '/jobs';
 }

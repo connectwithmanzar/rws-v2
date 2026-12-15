@@ -2,23 +2,29 @@ import { useEffect } from 'react';
 
 export default function DrawnLine() {
   useEffect(() => {
-    const path = document.querySelector<SVGPathElement>('.thread path');
-    if (!path) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
-    const length = path.getTotalLength();
-    path.setAttribute('stroke-dasharray', `${length}`);
-
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max <= 0 ? 1 : Math.min(1, Math.max(0, window.scrollY / max));
-      path.setAttribute('stroke-dashoffset', `${length * (1 - progress)}`);
+    const line = document.querySelector<SVGElement>('.thread, .pipeline-line');
+    if (!line || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const pipeline = line.closest('.vet-pipeline');
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const rect = pipeline?.getBoundingClientRect();
+      const progress = rect
+        ? (innerHeight * 0.75 - rect.top) / rect.height
+        : scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      line.style.setProperty('--draw', String(Math.max(0, Math.min(1, progress))));
     };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, []);
-
   return null;
 }

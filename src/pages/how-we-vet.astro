@@ -1,4 +1,6 @@
 ---
+import DrawnLine from '../components/marketing/islands/DrawnLine';
+import { checks } from '../components/marketing/vet-checks';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CloseBand from '../components/marketing/CloseBand.astro';
@@ -19,43 +21,20 @@ const breadcrumbs = [
 
 const steps = [
   {
-    title: 'Find the posting',
-    body: 'We start from a public job page. If we cannot open the original listing, it never enters the queue.',
+    title: 'Collect',
+    body: 'We gather posts from public job boards and company career pages we are allowed to use.',
   },
   {
-    title: 'Run the checks',
-    body: 'Domain, pay, apply link, and duplicates are checked before a person sees the draft.',
+    title: 'Check with AI',
+    body: 'AI flags duplicates, missing pay, unclear remote rules and known scam patterns. It only suggests.',
   },
   {
-    title: 'A person decides',
-    body: 'Someone reads the draft and approves it, edits it, or leaves it unpublished.',
+    title: 'Human review',
+    body: "A person reads the post and the company's site, then approves or rejects it.",
   },
   {
-    title: 'It stays reviewable',
-    body: 'A published role can be reported. Two independent reports take it down for another look.',
-  },
-];
-
-const checks = [
-  {
-    title: 'Real hiring domain',
-    reject: 'Rejected: the apply host does not match the employer’s domain.',
-  },
-  {
-    title: 'Pay stated',
-    reject: 'Rejected: the post says “competitive” and never names a number.',
-  },
-  {
-    title: 'Direct apply link',
-    reject: 'Rejected: the only next step is a form on this site.',
-  },
-  {
-    title: 'Not a duplicate',
-    reject: 'Rejected: the same role is already on the shortlist.',
-  },
-  {
-    title: 'A person signs off',
-    reject: 'Rejected: the checks passed and the reviewer still said no.',
+    title: 'Publish with source',
+    body: 'Approved roles link straight to the original post. We show a short summary, never the full copied text.',
   },
 ];
 
@@ -74,25 +53,37 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=300, stale-while-re
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'How we vet' }]} />
       <header class="day__intro">
         <p class="kicker">How we vet</p>
-        <h1>How a role gets onto the shortlist</h1>
+        <h1>How we vet every listing</h1>
         <p>
-          Every public listing is checked, then read by a person. If a check fails, it stays off the
-          site.
+          Every role on RWS is checked before it goes public. AI helps us sort through posts
+          quickly; a person makes the final call.
         </p>
       </header>
 
-      <ol class="checks">
-        {
-          steps.map((step, index) => (
-            <li class="paper paper--ear">
-              <h2>
-                {index + 1}. {step.title}
-              </h2>
-              <p>{step.body}</p>
-            </li>
-          ))
-        }
-      </ol>
+      <section class="vet-pipeline" aria-label="The pipeline">
+        <svg
+          class="pipeline-line"
+          viewBox="0 0 12 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path pathLength="1" vector-effect="non-scaling-stroke" d="M6 0 Q14 17 6 33 T6 67 T6 100"
+          ></path>
+        </svg>
+        <ol class="checks">
+          {
+            steps.map((step, index) => (
+              <li class="paper paper--ear">
+                <h2>
+                  {index + 1}. {step.title}
+                </h2>
+                <p>{step.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <DrawnLine client:idle />
+      </section>
 
       <h2>The five checks</h2>
       <ul class="checks">
@@ -100,6 +91,7 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=300, stale-while-re
           checks.map((check) => (
             <li class="paper paper--ear">
               <h3>{check.title}</h3>
+              <p>{check.body}</p>
               <p>{check.reject}</p>
             </li>
           ))
@@ -109,10 +101,12 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=300, stale-while-re
       <section class="about" aria-labelledby="not-our-job">
         <h2 id="not-our-job">What we do not do</h2>
         <p>
-          We do not take applications, CVs, or payment to rank a role. We do not invent salaries.
-          The apply link opens the original posting.
+          We do not take applications, sell your data, or charge job seekers. We do not publish
+          roles that ask you to pay to start.
         </p>
         <p>
+          Spotted something wrong? Report it and a person will look within two working days. Two
+          independent reports take a listing down for another look.
           <a href="/report">Report a listing</a>
         </p>
       </section>

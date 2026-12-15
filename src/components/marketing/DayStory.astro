@@ -1,69 +1,140 @@
 ---
 import DayStoryIsland from './islands/DayStory';
-
-const chapters = [
-  {
-    id: 0,
-    time: '07:30 · Morning search',
-    title: 'Ten minutes with coffee',
-    body: 'Filter by part-time, your time zone, and pay stated. The list is short on purpose.',
-    scene: 'A search for part-time roles with pay stated. Sample.',
-  },
-  {
-    id: 1,
-    time: '08:00 · Vetted shortlist',
-    title: 'The noise is already gone',
-    body: 'Duplicates, missing pay, and vague posts were filtered out. A person approved what is left.',
-    scene: 'Three sample roles, each marked Sample.',
-  },
-  {
-    id: 2,
-    time: '12:30 · Apply on the source',
-    title: 'Apply where the job lives',
-    body: 'The apply button opens the original listing. RWS never collects your application or your CV.',
-    scene: 'Sample apply button. It does not submit anything here.',
-  },
-  {
-    id: 3,
-    time: '15:00 · Work',
-    title: 'Work that fits the day',
-    body: 'Part-time and freelance roles can leave the rest of the day free. This day is a sample, not a promise.',
-    scene: 'This day is a sample, not a promise.',
-  },
-];
 ---
 
-<section class="day" data-day>
-  <div class="day__track">
+<section class="day" data-day id="day" aria-labelledby="day-h">
+  <div class="wrap day__intro">
+    <h2 id="day-h">How RWS fits into a working day</h2>
+    <p>
+      Follow one sample day. Scroll and the line draws the day from morning search to evening work.
+    </p>
+  </div>
+  <div class="day__track" data-daytrack>
     <div class="day__sticky">
-      <div class="wrap">
-        <div class="day__intro">
-          <p class="kicker">A day with the shortlist</p>
-          <h2>From search to a shift that fits</h2>
-          <p>Scroll to move through one sample day. Nothing here is a live listing.</p>
-          <p class="day__clock" data-clock>07:00</p>
+      <div class="wrap day__grid">
+        <div class="day__rail">
+          <p class="day__clock" aria-hidden="true"><span data-clock>07:00</span></p>
+          <div class="rail">
+            <svg class="rail__v" viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true"
+              ><path
+                class="rail__bg"
+                d="M20 0 C 36 70, 4 130, 20 200 S 36 330, 20 400"
+                vector-effect="non-scaling-stroke"></path><path
+                class="rail__fg"
+                pathLength="1"
+                d="M20 0 C 36 70, 4 130, 20 200 S 36 330, 20 400"
+                vector-effect="non-scaling-stroke"></path></svg
+            >
+            <svg class="rail__h" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"
+              ><path
+                class="rail__bg"
+                d="M0 20 C 70 36, 130 4, 200 20 S 330 36, 400 20"
+                vector-effect="non-scaling-stroke"></path><path
+                class="rail__fg"
+                pathLength="1"
+                d="M0 20 C 70 36, 130 4, 200 20 S 330 36, 400 20"
+                vector-effect="non-scaling-stroke"></path></svg
+            >
+            <ol class="rail__nodes">
+              <li data-node="0"><b>07:30</b> Search</li>
+              <li data-node="1"><b>08:00</b> Shortlist</li>
+              <li data-node="2"><b>12:30</b> Apply</li>
+              <li data-node="3"><b>15:00</b> Work</li>
+            </ol>
+          </div>
         </div>
-        <div class="day__grid">
-          {
-            chapters.map((chapter) => (
-              <article
-                class:list={['chap', { 'is-active': chapter.id === 0 }]}
-                data-chap={chapter.id}
+        <div class="day__chapters">
+          <article class="chap" data-chap="0">
+            <div class="chap__text">
+              <p class="chap__time">07:30 · Morning search</p><h3>Ten minutes with coffee</h3><p>
+                Filter by part-time, your time zone and pay stated. The list is short on purpose, so
+                you can read all of it.
+              </p>
+            </div>
+            <div class="scene scene--morning" aria-hidden="true">
+              <svg class="scene__art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice"
+                ><circle class="sun" cx="300" cy="80" r="38"></circle><path
+                  class="hill h1"
+                  d="M0 170 Q 100 120 200 160 T 400 150 V220 H0Z"></path><path
+                  class="hill h2"
+                  d="M0 190 Q 120 160 240 185 T 400 180 V220 H0Z"></path></svg
               >
-                <div class="chap__text">
-                  <p class="chap__time">{chapter.time}</p>
-                  <h3>{chapter.title}</h3>
-                  <p>{chapter.body}</p>
+              <div class="ui-search">
+                <span>part-time support</span><i>Part-time</i><i>Pay stated</i>
+              </div>
+            </div>
+          </article>
+          <article class="chap" data-chap="1">
+            <div class="chap__text">
+              <p class="chap__time">08:00 · Vetted shortlist</p><h3>The noise is already gone</h3><p
+              >
+                Duplicates, missing pay and vague posts were filtered out before you arrived. A
+                person approved what is left.
+              </p>
+            </div>
+            <div class="scene scene--list" aria-hidden="true">
+              <div class="jc">
+                <span class="jc__m">NL</span><span
+                  ><b>Support specialist, part-time</b><small>Northlight · $18–22/hr</small></span
+                ><em>Sample</em>
+              </div>
+              <div class="jc">
+                <span class="jc__m">KT</span><span
+                  ><b>Freelance copy editor</b><small>Kite &amp; Type · €30/hr</small></span
+                ><em>Sample</em>
+              </div>
+              <div class="jc">
+                <span class="jc__m">OD</span><span
+                  ><b>Data annotator, remote</b><small>Orbit Data · ₹35k/month</small></span
+                ><em>Sample</em>
+              </div>
+              <p class="stamp">✓ Checked by a person</p>
+            </div>
+          </article>
+          <article class="chap" data-chap="2">
+            <div class="chap__text">
+              <p class="chap__time">12:30 · Apply on the source</p><h3>
+                Apply where the job lives
+              </h3><p>
+                The apply button opens the original listing. RWS never collects your application or
+                your CV.
+              </p>
+            </div>
+            <div class="scene scene--apply" aria-hidden="true">
+              <div class="jc jc--big">
+                <span class="jc__m">NL</span><span
+                  ><b>Support specialist, part-time</b><small
+                    >Sample listing · source: example-board.com</small
+                  ></span>
+              </div>
+              <span class="fake-btn">Apply on example-board.com ↗</span>
+            </div>
+          </article>
+          <article class="chap" data-chap="3">
+            <div class="chap__text">
+              <p class="chap__time">15:00 · Work</p><h3>Work that fits the day</h3><p>
+                Part-time and freelance roles you can fit around the rest of your life. This day is
+                a sample, not a promise.
+              </p>
+            </div>
+            <div class="scene scene--work" aria-hidden="true">
+              <svg class="scene__art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice"
+                ><circle class="moon" cx="320" cy="64" r="22"></circle><path
+                  class="hill h1"
+                  d="M0 175 Q 120 130 230 168 T 400 160 V220 H0Z"></path><path
+                  class="hill h2"
+                  d="M0 196 Q 140 170 260 192 T 400 186 V220 H0Z"></path></svg
+              >
+              <div class="ruler">
+                <div class="ruler__band"><span>Shift</span></div><div class="ruler__ticks">
+                  <span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>
                 </div>
-                <div class="scene paper paper--ear">
-                  <p class="scene__label">{chapter.scene}</p>
-                </div>
-              </article>
-            ))
-          }
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </div>
   </div>
-  <DayStoryIsland client:visible />
+  <DayStoryIsland client:idle />
 </section>

@@ -9,14 +9,18 @@ test.describe('Origami Play motion', () => {
     await page.goto('/');
     const guide = page.locator('[data-char]');
     await expect(guide).toHaveAttribute('data-state', 'idle');
+    await expect(page.locator('astro-island[component-url*="CharacterGuide"]')).not.toHaveAttribute(
+      'ssr',
+      '',
+    );
     await page.locator('.search').hover();
     await expect(guide).toHaveAttribute('data-state', 'point');
     await expect(
       page.getByText('This is a scripted concept, no AI runs on this page.'),
     ).toBeVisible();
-    await expect(
-      page.getByText('This day is a sample, not a promise.', { exact: true }),
-    ).toBeVisible();
+    await expect(page.locator('[data-chap="3"]')).toContainText(
+      'This day is a sample, not a promise.',
+    );
     await expect(page.locator('a[href*="/referral-programs"]')).toHaveCount(0);
     expect(errors.filter((line) => !line.includes('character.riv'))).toEqual([]);
   });
@@ -44,4 +48,38 @@ test.describe('Origami Play motion', () => {
       }
     }
   });
+});
+
+test('hydrates idle islands and advances the illustrated story', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const track = page.locator('.day__track');
+  await track.evaluate((el) =>
+    window.scrollTo(
+      0,
+      el.getBoundingClientRect().top + scrollY + (el.clientHeight - innerHeight) * 0.9,
+    ),
+  );
+  for (const name of ['DrawnLine', 'DayStory', 'AiConcept']) {
+    const island = page.locator(`astro-island[component-url*="${name}"]`);
+    await expect(island).toHaveCount(1);
+    await expect(island).not.toHaveAttribute('ssr', '');
+  }
+  await expect(page.locator('[data-day]')).toHaveClass(/scrub/);
+  await track.evaluate((el) =>
+    window.scrollTo(
+      0,
+      el.getBoundingClientRect().top + scrollY + (el.clientHeight - innerHeight) * 0.9,
+    ),
+  );
+  await expect(page.locator('[data-chap="3"]')).toHaveClass(/is-active/);
+  await expect(page.locator('[data-clock]')).not.toHaveText('07:00');
+  await page.getByRole('button', { name: 'Part-time support, evenings, pay stated' }).click();
+  const log = page.locator('.chat [aria-live="polite"]');
+  await expect(log.locator('.sample-card')).toHaveCount(2);
+  await expect(log).toContainText('Hours: evenings');
+  await expect(log.getByRole('link')).toHaveAttribute('href', /pay_stated=1/);
+  await page.locator('#concept-q').fill('Freelance writing');
+  await page.getByRole('button', { name: 'Get my shortlist' }).click();
+  await expect(log.getByRole('link')).toHaveAttribute('href', /type=freelance/);
 });

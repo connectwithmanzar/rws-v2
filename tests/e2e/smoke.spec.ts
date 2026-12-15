@@ -4,7 +4,9 @@ import { shoot } from '../helpers/shoot';
 test.describe('Chunk 1 smoke & styleguide', () => {
   test('home placeholder loads cleanly at 1440 and 390', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('Remote roles, checked');
+    await expect(page.locator('h1')).toContainText(
+      'Remote roles worth your time, checked by a person.',
+    );
     await shoot(page, '01-home');
   });
 
