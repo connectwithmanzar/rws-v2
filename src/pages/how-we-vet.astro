@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CloseBand from '../components/marketing/CloseBand.astro';
 import '../styles/pages.css';
 import '../styles/marketing.css';
+import '../styles/origami.css';
 import { getRuntimeEnv } from '../lib/runtime-env';
 import { buildBreadcrumbSchema, normalizeSiteUrl } from '../lib/seo/schema';
 import { resolveSiteOrigin } from '../lib/seo/sitemap';
@@ -15,131 +17,111 @@ const breadcrumbs = [
   { name: 'How we vet', url: '/how-we-vet' },
 ];
 
+const steps = [
+  {
+    title: 'Find the posting',
+    body: 'We start from a public job page. If we cannot open the original listing, it never enters the queue.',
+  },
+  {
+    title: 'Run the checks',
+    body: 'Domain, pay, apply link, and duplicates are checked before a person sees the draft.',
+  },
+  {
+    title: 'A person decides',
+    body: 'Someone reads the draft and approves it, edits it, or leaves it unpublished.',
+  },
+  {
+    title: 'It stays reviewable',
+    body: 'A published role can be reported. Two independent reports take it down for another look.',
+  },
+];
+
+const checks = [
+  {
+    title: 'Real hiring domain',
+    reject: 'Rejected: the apply host does not match the employer’s domain.',
+  },
+  {
+    title: 'Pay stated',
+    reject: 'Rejected: the post says “competitive” and never names a number.',
+  },
+  {
+    title: 'Direct apply link',
+    reject: 'Rejected: the only next step is a form on this site.',
+  },
+  {
+    title: 'Not a duplicate',
+    reject: 'Rejected: the same role is already on the shortlist.',
+  },
+  {
+    title: 'A person signs off',
+    reject: 'Rejected: the checks passed and the reviewer still said no.',
+  },
+];
+
 Astro.response.headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600');
 ---
 
 <Base
   title="How we vet — Remote Work Syndicate"
-  description="Plain-English guide to every source check, pay rule, risk score, human calibration gate, and 2-report auto-takedown protecting the Remote Work Syndicate shortlist."
+  description="How a role gets onto the Remote Work Syndicate shortlist: source checks, pay rules, a person signing off, and what we refuse to do."
   canonical={canonicalUrl}
   zone="marketing"
   jsonLd={[buildBreadcrumbSchema(siteOrigin, breadcrumbs)]}
 >
-  <div class="shell page-shell">
-    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'How we vet' }]} />
-
-    <header class="page-hero">
-      <span class="page-eyebrow">Vetting methodology</span>
-      <h1 class="page-title">How we vet every role</h1>
-      <p class="page-lead">
-        Remote Work Syndicate publishes a calm, high-signal shortlist rather than scraping every job
-        board on the internet. Every listing passes deterministic checks, domain verification, pay
-        rules, and human review before it appears here.
-      </p>
-    </header>
-
-    <div class="legal-prose">
-      <section class="legal-section">
-        <h2>1. Where roles come from</h2>
+  <article class="vet">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'How we vet' }]} />
+      <header class="day__intro">
+        <p class="kicker">How we vet</p>
+        <h1>How a role gets onto the shortlist</h1>
         <p>
-          We pull from established public ATS feeds (Greenhouse, Lever, Ashby) and curated remote
-          job boards with explicit machine-readable attribution. Every published card tells you
-          where the listing originated and sends you directly to the employer's original apply page.
+          Every public listing is checked, then read by a person. If a check fails, it stays off the
+          site.
+        </p>
+      </header>
+
+      <ol class="checks">
+        {
+          steps.map((step, index) => (
+            <li class="paper paper--ear">
+              <h2>
+                {index + 1}. {step.title}
+              </h2>
+              <p>{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h2>The five checks</h2>
+      <ul class="checks">
+        {
+          checks.map((check) => (
+            <li class="paper paper--ear">
+              <h3>{check.title}</h3>
+              <p>{check.reject}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <section class="about" aria-labelledby="not-our-job">
+        <h2 id="not-our-job">What we do not do</h2>
+        <p>
+          We do not take applications, CVs, or payment to rank a role. We do not invent salaries.
+          The apply link opens the original posting.
+        </p>
+        <p>
+          <a href="/report">Report a listing</a>
         </p>
       </section>
 
-      <section class="legal-section">
-        <h2>2. Hard rejections before review</h2>
-        <p>
-          Any incoming listing is rejected automatically if it hits a clear safety or quality
-          blocker:
-        </p>
-        <ul>
-          <li>
-            <strong>No pay on flexible lanes:</strong> Part-time, freelance, and AI training roles that
-            omit a stated pay figure or range.
-          </li>
-          <li>
-            <strong>Predatory or vague terms:</strong> Unpaid trials, upfront fee requests, MLM or pyramid
-            pitches, and 100% commission-only sales.
-          </li>
-          <li>
-            <strong>Suspicious or broken links:</strong> URL shorteners, non-HTTPS apply links, or HTTP
-            404/410 dead destinations verified before publication.
-          </li>
-          <li>
-            <strong>Domain mismatches:</strong> Newly registered or lookalike domains checked via DNS
-            and RDAP against the claimed company website.
-          </li>
-        </ul>
+      <section class="about" aria-labelledby="about-rws">
+        <h2 id="about-rws">About</h2>
+        <p>RWS is a small, independent project run by Manzar Imam.</p>
       </section>
-
-      <section class="legal-section">
-        <h2>3. Risk score, company tiers &amp; bounded AI</h2>
-        <div class="vet-criteria-grid">
-          <div class="vet-criteria-card">
-            <h3>Deterministic risk band</h3>
-            <p>
-              Our rules engine assigns a transparent 0–100 risk score based on domain age, ATS
-              provenance, pay transparency, and language flags. First-time companies and elevated
-              risk bands stay flagged for human checks.
-            </p>
-          </div>
-          <div class="vet-criteria-card">
-            <h3>Strictly bounded AI helpers</h3>
-            <p>
-              Automated summarisation never invents pay, visa, or timezone facts missing from the
-              source text. Prompts run under a tight daily spend cap and must pass a 40-role
-              evaluation suite before changes ship.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="legal-section">
-        <h2>4. Human calibration gate</h2>
-        <p>
-          Automated queue assistance stays off until our human calibration log reaches at least 50
-          reviewed roles with at least 95% overall agreement and 100% agreement on every hard
-          rejection rule. Even after calibration passes, human moderators spot-check live roles each
-          week and can switch automation off immediately.
-        </p>
-      </section>
-
-      <section class="legal-section">
-        <h2>5. Live monitoring, 2-report auto-unpublish &amp; 24h takedown</h2>
-        <ul>
-          <li>
-            <strong>Broken link sweeps:</strong> Automated link checks mark expired roles as archived
-            (<code>410 Gone</code> on <code>/jobs/[slug]</code>) instead of sending applicants to
-            dead pages.
-          </li>
-          <li>
-            <strong>Community protection:</strong> Any listing receiving two credible user reports is
-            unpublished automatically until a human reviewer clears or removes it.
-          </li>
-          <li>
-            <strong>24-hour takedown guarantee:</strong> Employers or readers flagging inaccurate or withdrawn
-            postings via <a href="/report">our report form</a> receive action within 24 hours.
-          </li>
-        </ul>
-      </section>
-
-      <section class="legal-section">
-        <h2>6. Independence &amp; referral transparency</h2>
-        <p>
-          Employers cannot buy placement or suppress bad pay data. When we feature verified talent
-          referral programs, we check public-sharing rules against official terms, quote payout text
-          verbatim, and label any referral link clearly. Read more on{' '}
-          <a href="/how-we-make-money">How we make money</a> and{' '}
-          <a href="/affiliate-disclosure">Affiliate disclosure</a>.
-        </p>
-      </section>
-
-      <div class="page-action-row">
-        <a href="/jobs" class="section-action-link">Search vetted roles</a>
-        <a href="/report" class="section-action-link">Report a listing</a>
-      </div>
     </div>
-  </div>
+  </article>
+  <CloseBand />
 </Base>

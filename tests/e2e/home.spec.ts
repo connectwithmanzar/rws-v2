@@ -41,7 +41,7 @@ test.describe('Landing page (/) and /how-we-vet', () => {
     page,
   }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('Remote roles vetted');
+    await expect(page.locator('h1')).toContainText('Remote roles, checked');
 
     // Verify all favicon and OG links resolve cleanly
     const iconHrefs = await page.evaluate(() =>
@@ -67,15 +67,13 @@ test.describe('Landing page (/) and /how-we-vet', () => {
     expect(ldTypes).toContain('Organization');
     expect(ldTypes).toContain('WebSite');
 
-    // HoursRuler showcase has >= 3 role bars
-    await expect(page.locator('#hours-showcase-heading')).toBeVisible();
-    const barCount = await page.locator('.hours-showcase__bar').count();
-    expect(barCount).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('[data-day]')).toBeVisible();
+    await expect(
+      page.getByText('This day is a sample, not a promise.', { exact: true }),
+    ).toBeVisible();
 
-    // Latest roles + Vet steps + AI training lane + Alerts form visible
     await expect(page.locator('.latest-roles-grid .job-card')).toHaveCount(6);
-    await expect(page.locator('#vet-steps-heading')).toBeVisible();
-    await expect(page.locator('#ai-training-heading')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Five checks, then a person' })).toBeVisible();
     await expect(page.locator('#alerts-block-heading')).toBeVisible();
 
     await shoot(page, '13-home');
@@ -90,43 +88,26 @@ test.describe('Landing page (/) and /how-we-vet', () => {
     expect(mobileCobalt).toBeLessThanOrEqual(0.1);
   });
 
-  test('renders HoursRuler bars immediately at full scale under prefers-reduced-motion: reduce', async ({
-    page,
-  }) => {
+  test('keeps the day story static under prefers-reduced-motion: reduce', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-
-    const barInfo = await page
-      .locator('.hours-showcase__bar')
-      .first()
-      .evaluate((el) => {
-        const cs = getComputedStyle(el);
-        const rect = el.getBoundingClientRect();
-        return {
-          animationName: cs.animationName,
-          animationDuration: cs.animationDuration,
-          transform: cs.transform,
-          width: rect.width,
-        };
-      });
-
-    expect(barInfo.width).toBeGreaterThan(40);
-    expect(
-      barInfo.animationName === 'none' || Number.parseFloat(barInfo.animationDuration) <= 0.01,
-    ).toBe(true);
-    expect(barInfo.transform === 'none' || barInfo.transform === 'matrix(1, 0, 0, 1, 0, 0)').toBe(
-      true,
-    );
+    await expect(page.locator('[data-day]')).not.toHaveClass(/scrub/);
+    await expect(page.locator('[data-clock]')).toHaveText('07:00');
+    const logo = page.locator('.rwsA-dot');
+    if ((await logo.count()) > 0) {
+      const animation = await logo.first().evaluate((el) => getComputedStyle(el).animationName);
+      expect(animation === 'none' || animation === '').toBe(true);
+    }
   });
 
   test('hero SearchBar navigates to /jobs with query, work type, and country parameters', async ({
     page,
   }) => {
     await page.goto('/');
-    await page.fill('#hero-q', 'TypeScript');
+    await page.fill('#q', 'TypeScript');
     await page.selectOption('#hero-work-type', 'full_time');
     await page.selectOption('#hero-country', 'US');
-    await page.click('.hero-search__submit');
+    await page.locator('.search button[type="submit"]').click();
 
     await page.waitForURL(/\/jobs\?/);
     const currentUrl = new URL(page.url());
@@ -141,7 +122,7 @@ test.describe('Landing page (/) and /how-we-vet', () => {
   }) => {
     await page.goto('/?state=empty');
     await expect(page.getByText('First checked roles land soon')).toBeVisible();
-    await expect(page.locator('#hours-showcase-heading')).toHaveCount(0);
+    await expect(page.locator('[data-day]')).toBeVisible();
     await expect(page.locator('[aria-label="Current shortlist metrics"]')).toHaveCount(0);
     await shoot(page, '13-home-empty');
 
@@ -161,10 +142,12 @@ test.describe('Landing page (/) and /how-we-vet', () => {
     page,
   }) => {
     await page.goto('/how-we-vet');
-    await expect(page.locator('h1')).toContainText('How we vet every role');
-    await expect(page.getByText(/50 reviewed roles/i)).toBeVisible();
-    await expect(page.getByText(/two credible user reports/i)).toBeVisible();
-    await expect(page.locator('a[href="/how-we-make-money"]').first()).toBeVisible();
+    await expect(page.locator('h1')).toContainText('How a role gets onto the shortlist');
+    await expect(page.getByText(/Two independent reports/i)).toBeVisible();
+    await expect(page.locator('a[href="/report"]').first()).toBeVisible();
+    await expect(
+      page.getByText('RWS is a small, independent project run by Manzar Imam.'),
+    ).toBeVisible();
     await shoot(page, '13-how-we-vet');
   });
 });

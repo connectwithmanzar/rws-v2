@@ -1,15 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/marketing/Hero.astro';
-import HoursRulerShowcase from '../components/marketing/HoursRulerShowcase.astro';
+import HeroOrigami from '../components/marketing/HeroOrigami.astro';
+import DayStory from '../components/marketing/DayStory.astro';
+import AiConcept from '../components/marketing/AiConcept.astro';
+import VetChecklist from '../components/marketing/VetChecklist.astro';
 import LatestRoles from '../components/marketing/LatestRoles.astro';
-import VetSteps from '../components/marketing/VetSteps.astro';
-import AiTrainingLane from '../components/marketing/AiTrainingLane.astro';
 import AlertsBlock from '../components/marketing/AlertsBlock.astro';
+import CloseBand from '../components/marketing/CloseBand.astro';
+import DrawnThread from '../components/marketing/DrawnThread.astro';
+import Reveal from '../components/marketing/Reveal.astro';
 import '../styles/pages.css';
 import '../styles/jobs.css';
 import '../styles/alerts.css';
 import '../styles/marketing.css';
+import '../styles/origami.css';
 import { getConsentStatement, resolveConsentTextVersion } from '../lib/alerts/consent';
 import { getRuntimeEnv } from '../lib/runtime-env';
 import { loadLandingSnapshot } from '../lib/landing/snapshot';
@@ -90,31 +94,27 @@ const whatsappUrl =
   zone="marketing"
   jsonLd={[buildWebSiteSchema(siteOrigin)]}
 >
-  <Hero
-    totalLiveRoles={effectiveSnapshot.totalLiveRoles}
-    payStatedPct={effectiveSnapshot.payStatedPct}
-    lastUpdatedAt={effectiveSnapshot.lastUpdatedAt}
-  />
-
-  <HoursRulerShowcase roles={effectiveSnapshot.hoursRoles} />
-
-  <LatestRoles
-    roles={effectiveSnapshot.latestRoles}
-    isLoadingState={requestedState === 'loading'}
-    isErrorState={requestedState === 'error'}
-  />
-
-  <VetSteps />
-
-  <AiTrainingLane roles={effectiveSnapshot.aiTrainingRoles} />
-
-  <AlertsBlock
-    consentVersion={consentVersion}
-    consentStatement={consentStatement}
-    turnstileSiteKey={turnstileSiteKey}
-    turnstileIsTest={turnstileIsTest}
-    telegramUrl={telegramUrl}
-    whatsappUrl={whatsappUrl}
-    stateOverride={requestedState === 'success' ? 'success' : null}
-  />
+  <div class="origami-page">
+    <DrawnThread />
+    <HeroOrigami />
+    <DayStory />
+    <AiConcept />
+    <VetChecklist />
+    <LatestRoles
+      roles={effectiveSnapshot.latestRoles}
+      isLoadingState={requestedState === 'loading'}
+      isErrorState={requestedState === 'error'}
+    />
+    <AlertsBlock
+      consentVersion={consentVersion}
+      consentStatement={consentStatement}
+      turnstileSiteKey={turnstileSiteKey}
+      turnstileIsTest={turnstileIsTest}
+      telegramUrl={telegramUrl}
+      whatsappUrl={whatsappUrl}
+      stateOverride={requestedState === 'success' ? 'success' : null}
+    />
+    <CloseBand />
+    <Reveal />
+  </div>
 </Base>

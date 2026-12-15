@@ -221,6 +221,41 @@ a:hover {
   border-color: var(--border-ink);
 }
 
+.rwsA {
+  display: block;
+}
+
+.rwsA-dot {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: rws-a-drop 900ms
+    linear(0, 0.22 8%, 0.62 18%, 0.9 28%, 1.05 38%, 1.09 46%, 1.06 56%, 1.01 68%, 0.99 80%, 1) both;
+}
+
+@keyframes rws-a-drop {
+  0% {
+    transform: translateY(-6px) scale(0.9);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .rwsA {
+    width: 28px;
+    height: 28px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -229,5 +264,9 @@ a:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .rwsA-dot {
+    animation-name: none !important;
   }
 }

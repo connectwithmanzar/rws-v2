@@ -1,0 +1,45 @@
+---
+import AiConceptIsland from './islands/AiConcept';
+---
+
+<section class="ai reveal" id="how-search-could-feel">
+  <div class="wrap">
+    <p class="kicker">A concept, not a live model</p>
+    <h2>Tell it the shape of the work</h2>
+    <p class="lede">
+      Type a constraint in plain language. This demo only parses the words on the page.
+    </p>
+    <div class="chat" data-concept>
+      <div class="chat__chips">
+        <button
+          class="chat__chip"
+          type="button"
+          data-prompt="Part-time support, evenings, pay stated"
+        >
+          Part-time support, evenings, pay stated
+        </button>
+        <button class="chat__chip" type="button" data-prompt="Freelance writing, any hours">
+          Freelance writing, any hours
+        </button>
+      </div>
+      <label class="sr-only" for="concept-q">Describe the work</label>
+      <textarea
+        id="concept-q"
+        data-concept-input
+        placeholder="Part-time support, evenings, pay stated"></textarea>
+      <ul data-concept-chips>
+        <li>Any remote role</li>
+      </ul>
+      <a data-concept-link href="/jobs">See matching roles</a>
+      <article class="sample-card paper paper--ear">
+        <h3>Sample support role</h3>
+        <p>Sample. Pay stated on the original posting. This card is not a live listing.</p>
+      </article>
+    </div>
+    <p class="honest">
+      This is a scripted concept, no AI runs on this page. In the real version, AI only suggests; a
+      person approves every listing before it goes public.
+    </p>
+  </div>
+  <AiConceptIsland client:visible />
+</section>

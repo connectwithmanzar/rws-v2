@@ -1,0 +1,69 @@
+---
+import DayStoryIsland from './islands/DayStory';
+
+const chapters = [
+  {
+    id: 0,
+    time: '07:30 · Morning search',
+    title: 'Ten minutes with coffee',
+    body: 'Filter by part-time, your time zone, and pay stated. The list is short on purpose.',
+    scene: 'A search for part-time roles with pay stated. Sample.',
+  },
+  {
+    id: 1,
+    time: '08:00 · Vetted shortlist',
+    title: 'The noise is already gone',
+    body: 'Duplicates, missing pay, and vague posts were filtered out. A person approved what is left.',
+    scene: 'Three sample roles, each marked Sample.',
+  },
+  {
+    id: 2,
+    time: '12:30 · Apply on the source',
+    title: 'Apply where the job lives',
+    body: 'The apply button opens the original listing. RWS never collects your application or your CV.',
+    scene: 'Sample apply button. It does not submit anything here.',
+  },
+  {
+    id: 3,
+    time: '15:00 · Work',
+    title: 'Work that fits the day',
+    body: 'Part-time and freelance roles can leave the rest of the day free. This day is a sample, not a promise.',
+    scene: 'This day is a sample, not a promise.',
+  },
+];
+---
+
+<section class="day" data-day>
+  <div class="day__track">
+    <div class="day__sticky">
+      <div class="wrap">
+        <div class="day__intro">
+          <p class="kicker">A day with the shortlist</p>
+          <h2>From search to a shift that fits</h2>
+          <p>Scroll to move through one sample day. Nothing here is a live listing.</p>
+          <p class="day__clock" data-clock>07:00</p>
+        </div>
+        <div class="day__grid">
+          {
+            chapters.map((chapter) => (
+              <article
+                class:list={['chap', { 'is-active': chapter.id === 0 }]}
+                data-chap={chapter.id}
+              >
+                <div class="chap__text">
+                  <p class="chap__time">{chapter.time}</p>
+                  <h3>{chapter.title}</h3>
+                  <p>{chapter.body}</p>
+                </div>
+                <div class="scene paper paper--ear">
+                  <p class="scene__label">{chapter.scene}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <DayStoryIsland client:visible />
+</section>

@@ -4,7 +4,7 @@ import { shoot } from '../helpers/shoot';
 test.describe('Chunk 1 smoke & styleguide', () => {
   test('home placeholder loads cleanly at 1440 and 390', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('Remote roles vetted');
+    await expect(page.locator('h1')).toContainText('Remote roles, checked');
     await shoot(page, '01-home');
   });
 
@@ -21,7 +21,7 @@ test.describe('Chunk 1 smoke & styleguide', () => {
         .filter((f) => f.status === 'loaded')
         .map((f) => f.family);
     });
-    expect(loadedFonts).toContain('Bricolage Grotesque');
+    expect(loadedFonts).toContain('Sora');
     expect(loadedFonts).toContain('Figtree');
 
     // Verify computed canvas and ink token colors
@@ -32,8 +32,8 @@ test.describe('Chunk 1 smoke & styleguide', () => {
         color: body.color,
       };
     });
-    expect(styles.bg).toBe('rgb(243, 245, 244)');
-    expect(styles.color).toBe('rgb(15, 27, 45)');
+    expect(styles.bg).toBe('rgb(247, 243, 234)');
+    expect(styles.color).toBe('rgb(30, 35, 64)');
 
     await shoot(page, '01-styleguide-all');
 

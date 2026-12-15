@@ -1,0 +1,47 @@
+---
+const checks = [
+  {
+    title: 'Real hiring domain',
+    body: 'The posting has to live on a domain we can tie to the employer. A lookalike inbox is rejected.',
+  },
+  {
+    title: 'Pay rules',
+    body: 'Full-time and part-time roles need stated pay. A “competitive salary” with no number is rejected.',
+  },
+  {
+    title: 'Direct apply link',
+    body: 'The apply link has to open the original listing. A form that asks for a CV on RWS is rejected.',
+  },
+  {
+    title: 'Not a duplicate',
+    body: 'The same role posted three times is one listing. The extras are rejected.',
+  },
+  {
+    title: 'A person signs off',
+    body: 'A checklist can pass and a person can still say no. That listing stays off the public site.',
+  },
+];
+---
+
+<section class="vet reveal" id="how-we-vet">
+  <div class="wrap">
+    <p class="kicker">How we vet</p>
+    <h2>Five checks, then a person</h2>
+    <p class="lede">
+      Every public listing has to clear these. A miss on any one keeps it off the site.
+    </p>
+    <ol class="checks">
+      {
+        checks.map((check) => (
+          <li class="paper paper--ear">
+            <h3>{check.title}</h3>
+            <p>{check.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p>
+      <a href="/how-we-vet">Read the full vetting guide</a>
+    </p>
+  </div>
+</section>

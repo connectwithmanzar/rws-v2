@@ -149,15 +149,13 @@ test.describe('QA audit fixes', () => {
     expect(crumbLines.at(-1)?.currentRects).toBe(1);
 
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    const rulerRows = page.locator('a.hours-showcase__row');
-    await expect(rulerRows).toHaveCount(4);
-    const rulerCount = await rulerRows.count();
-    for (let i = 0; i < rulerCount; i++) {
-      expect(await boxHeight(rulerRows.nth(i))).toBeGreaterThanOrEqual(44);
-      expect(
-        await boxHeight(page.locator('.hours-showcase__role-link').nth(i)),
-      ).toBeGreaterThanOrEqual(44);
-    }
+    expect(await boxHeight(page.locator('.search button[type="submit"]'))).toBeGreaterThanOrEqual(
+      44,
+    );
+    const chips = page.locator('.chat__chip');
+    await expect(chips).toHaveCount(2);
+    expect(await boxHeight(chips.first())).toBeGreaterThanOrEqual(44);
+    expect(await boxHeight(chips.nth(1))).toBeGreaterThanOrEqual(44);
 
     await page.goto('/alerts', { waitUntil: 'domcontentloaded' });
     expect(await boxHeight(page.locator('.check-hit').first())).toBeGreaterThanOrEqual(44);
@@ -201,7 +199,7 @@ test.describe('QA audit fixes', () => {
       .getByTestId('calibration-gate-banner')
       .evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(bannerBg).not.toBe('rgb(225, 231, 250)');
-    expect(bannerBg).toBe('rgb(251, 252, 251)');
+    expect(bannerBg).toBe('rgb(255, 253, 248)');
 
     const https = await page.request.get('/jobs', {
       headers: { 'x-forwarded-proto': 'https' },
