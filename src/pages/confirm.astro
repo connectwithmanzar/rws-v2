@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import '../styles/pages.css';
+import '../styles/alerts.css';
+import { confirmAlertToken } from '../lib/alerts/service';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { getClientIp } from '../lib/security';
+import { normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+const token = Astro.url.searchParams.get('token')?.trim() ?? '';
+
+const rawState = Astro.url.searchParams.get('state')?.trim();
+const stateOverride =
+  isPreview &&
+  (rawState === 'loading' ||
+    rawState === 'empty' ||
+    rawState === 'error' ||
+    rawState === 'long' ||
+    rawState === 'success')
+    ? rawState
+    : null;
+
+let confirmed = false;
+let rateLimited = false;
+
+if (stateOverride === 'success' || stateOverride === 'long') {
+  confirmed = true;
+} else if (stateOverride === 'error' || stateOverride === 'empty') {
+  confirmed = false;
+} else if (token.length > 0 && stateOverride !== 'loading') {
+  const ip = getClientIp(Astro.request);
+  const outcome = await confirmAlertToken({
+    rawToken: token,
+    ip,
+    overrideEnv: rawEnv,
+  });
+  confirmed = outcome.ok;
+  rateLimited = Boolean(outcome.rateLimited);
+}
+
+if (rateLimited) {
+  Astro.response.status = 429;
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+
+const canonicalUrl = `${siteOrigin}/confirm`;
+---
+
+<Base
+  title="Confirm email alerts — Remote Work Syndicate"
+  description="Confirm your email subscription for weekly vetted remote job alerts."
+  canonical={canonicalUrl}
+  robotsContent="noindex, nofollow"
+  zone="app"
+>
+  <div class="shell alerts-shell">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', href: '/' },
+        { name: 'Weekly alerts', href: '/alerts' },
+        { name: 'Confirm' },
+      ]}
+    />
+
+    {
+      stateOverride === 'loading' ? (
+        <section class="alerts-token-card" aria-busy="true">
+          <div class="alerts-skeleton" style="width: 35%;" />
+          <div class="alerts-skeleton" style="width: 85%; height: 32px;" />
+          <div class="alerts-skeleton" style="width: 65%;" />
+        </section>
+      ) : confirmed ? (
+        <section class="alerts-token-card" role="status" data-testid="confirm-success">
+          <span class="alerts-token-badge alerts-token-badge--ok">Subscription confirmed</span>
+          <h1 class="page-title" style="font-size: var(--fs-xl);">
+            Your weekly remote alerts are active
+          </h1>
+          <p class="page-lead">
+            You will receive our next human-vetted weekly shortlist. Every email includes a
+            one-click unsubscribe link and never exposes your address to third parties.
+          </p>
+          <div class="alerts-token-actions">
+            <a class="btn-primary-full" style="width: auto; padding-inline: 24px;" href="/jobs">
+              Browse vetted roles now
+            </a>
+            <a class="btn-quiet-inline" href="/match">
+              Try on-device Match me
+            </a>
+          </div>
+        </section>
+      ) : rateLimited ? (
+        <section class="alerts-token-card" role="alert">
+          <span class="alerts-token-badge alerts-token-badge--error">Too many attempts</span>
+          <h1 class="page-title" style="font-size: var(--fs-xl);">
+            Please wait a few minutes and try again
+          </h1>
+          <p class="page-lead">
+            We temporarily limited confirmation attempts from your connection to protect subscriber
+            tokens.
+          </p>
+          <div class="alerts-token-actions">
+            <a class="btn-quiet-inline" href="/alerts">
+              Back to alert settings
+            </a>
+          </div>
+        </section>
+      ) : (
+        <section class="alerts-token-card" role="alert" data-testid="confirm-invalid">
+          <span class="alerts-token-badge alerts-token-badge--error">
+            Link expired or already used
+          </span>
+          <h1 class="page-title" style="font-size: var(--fs-xl);">
+            We could not confirm that link
+          </h1>
+          <p class="page-lead">
+            Confirmation links expire after 48 hours and can only be used once. If you already
+            confirmed earlier, your weekly alerts are already active. Otherwise, request a fresh
+            link below.
+          </p>
+          <div class="alerts-token-actions">
+            <a class="btn-primary-full" style="width: auto; padding-inline: 24px;" href="/alerts">
+              Request a fresh confirmation link
+            </a>
+            <a class="btn-quiet-inline" href="/jobs">
+              Browse vetted roles
+            </a>
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>

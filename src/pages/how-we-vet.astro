@@ -1,0 +1,121 @@
+---
+import DrawnLine from '../components/marketing/islands/DrawnLine';
+import { checks } from '../components/marketing/vet-checks';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CloseBand from '../components/marketing/CloseBand.astro';
+import '../styles/pages.css';
+import '../styles/marketing.css';
+import '../styles/origami.css';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { buildBreadcrumbSchema, normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const canonicalUrl = `${siteOrigin}/how-we-vet`;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'How we vet', url: '/how-we-vet' },
+];
+
+const steps = [
+  {
+    title: 'Collect',
+    body: 'We gather posts from public job boards and company career pages we are allowed to use.',
+  },
+  {
+    title: 'Check with AI',
+    body: 'AI flags duplicates, missing pay, unclear remote rules and known scam patterns. It only suggests.',
+  },
+  {
+    title: 'Human review',
+    body: "A person reads the post and the company's site, then approves or rejects it.",
+  },
+  {
+    title: 'Publish with source',
+    body: 'Approved roles link straight to the original post. We show a short summary, never the full copied text.',
+  },
+];
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600');
+---
+
+<Base
+  title="How we vet — Remote Work Syndicate"
+  description="How a role gets onto the Remote Work Syndicate shortlist: source checks, pay rules, a person signing off, and what we refuse to do."
+  canonical={canonicalUrl}
+  zone="marketing"
+  jsonLd={[buildBreadcrumbSchema(siteOrigin, breadcrumbs)]}
+>
+  <article class="vet">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'How we vet' }]} />
+      <header class="day__intro">
+        <p class="kicker">How we vet</p>
+        <h1>How we vet every listing</h1>
+        <p>
+          Every role on RWS is checked before it goes public. AI helps us sort through posts
+          quickly; a person makes the final call.
+        </p>
+      </header>
+
+      <section class="vet-pipeline" aria-label="The pipeline">
+        <svg
+          class="pipeline-line"
+          viewBox="0 0 12 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path pathLength="1" vector-effect="non-scaling-stroke" d="M6 0 Q14 17 6 33 T6 67 T6 100"
+          ></path>
+        </svg>
+        <ol class="checks">
+          {
+            steps.map((step, index) => (
+              <li class="paper paper--ear">
+                <h2>
+                  {index + 1}. {step.title}
+                </h2>
+                <p>{step.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <DrawnLine client:idle />
+      </section>
+
+      <h2>The five checks</h2>
+      <ul class="checks">
+        {
+          checks.map((check) => (
+            <li class="paper paper--ear">
+              <h3>{check.title}</h3>
+              <p>{check.body}</p>
+              <p>{check.reject}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <section class="about" aria-labelledby="not-our-job">
+        <h2 id="not-our-job">What we do not do</h2>
+        <p>
+          We do not take applications, sell your data, or charge job seekers. We do not publish
+          roles that ask you to pay to start.
+        </p>
+        <p>
+          Spotted something wrong? Report it and a person will look within two working days. Two
+          independent reports take a listing down for another look.
+          <a href="/report">Report a listing</a>
+        </p>
+      </section>
+
+      <section class="about" aria-labelledby="about-rws">
+        <h2 id="about-rws">About</h2>
+        <p>RWS is a small, independent project run by Manzar Imam.</p>
+      </section>
+    </div>
+  </article>
+  <CloseBand />
+</Base>

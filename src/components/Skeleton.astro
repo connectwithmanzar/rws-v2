@@ -1,0 +1,192 @@
+---
+export interface Props {
+  kind?: 'row' | 'card' | 'detail';
+  count?: number;
+}
+
+const { kind = 'row', count = 1 } = Astro.props;
+const items = Array.from({ length: count }, (_, i) => i);
+---
+
+<div
+  class="skeleton-stack"
+  role="status"
+  aria-busy="true"
+  aria-label="Loading content"
+  data-state="loading"
+>
+  {
+    items.map(() =>
+      kind === 'detail' ? (
+        <div class="skeleton-detail">
+          <div class="sk-line sk-line--lg sk-w-70" />
+          <div class="sk-line sk-line--sm sk-w-45" />
+          <div class="sk-box" />
+          <div class="sk-line sk-line--md sk-w-90" />
+          <div class="sk-line sk-line--md sk-w-80" />
+        </div>
+      ) : kind === 'card' ? (
+        <div class="skeleton-card">
+          <div class="sk-mark" />
+          <div class="sk-main">
+            <div class="sk-line sk-line--lg sk-w-80" />
+            <div class="sk-line sk-line--sm sk-w-50" />
+            <div class="sk-tags">
+              <div class="sk-pill" />
+              <div class="sk-pill" />
+              <div class="sk-pill" />
+            </div>
+          </div>
+          <div class="sk-pay">
+            <div class="sk-line sk-line--md sk-w-100" />
+            <div class="sk-line sk-line--xs sk-w-70" />
+          </div>
+        </div>
+      ) : (
+        <div class="skeleton-row">
+          <div class="sk-mark" />
+          <div class="sk-main">
+            <div class="sk-line sk-line--md sk-w-70" />
+            <div class="sk-line sk-line--xs sk-w-45" />
+          </div>
+          <div class="sk-pay">
+            <div class="sk-line sk-line--sm sk-w-100" />
+          </div>
+        </div>
+      ),
+    )
+  }
+</div>
+
+<style>
+  .skeleton-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s4);
+  }
+
+  .skeleton-row,
+  .skeleton-card,
+  .skeleton-detail {
+    border: var(--bw) solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    background-color: var(--bg-surface);
+    padding: var(--s5);
+  }
+
+  .skeleton-row,
+  .skeleton-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) minmax(96px, 140px);
+    gap: var(--s4);
+    align-items: start;
+  }
+
+  .skeleton-detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s4);
+  }
+
+  .sk-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r);
+    background-color: var(--bg-sunken);
+  }
+
+  .sk-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+
+  .sk-pay {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--s2);
+  }
+
+  .sk-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: var(--s1);
+  }
+
+  .sk-pill {
+    width: 72px;
+    height: 26px;
+    border-radius: var(--r-pill);
+    background-color: var(--bg-sunken);
+  }
+
+  .sk-box {
+    height: 96px;
+    border-radius: var(--r);
+    background-color: var(--bg-sunken);
+  }
+
+  .sk-line {
+    border-radius: var(--s1);
+    background-color: var(--bg-sunken);
+  }
+
+  .sk-line--xs {
+    height: 14px;
+  }
+
+  .sk-line--sm {
+    height: 18px;
+  }
+
+  .sk-line--md {
+    height: 22px;
+  }
+
+  .sk-line--lg {
+    height: 26px;
+  }
+
+  .sk-w-100 {
+    width: 100%;
+  }
+
+  .sk-w-90 {
+    width: 90%;
+  }
+
+  .sk-w-80 {
+    width: 80%;
+  }
+
+  .sk-w-70 {
+    width: 70%;
+  }
+
+  .sk-w-50 {
+    width: 50%;
+  }
+
+  .sk-w-45 {
+    width: 45%;
+  }
+
+  @media (max-width: 640px) {
+    .skeleton-row,
+    .skeleton-card,
+    .skeleton-detail {
+      padding: var(--s4);
+    }
+
+    .skeleton-card {
+      grid-template-columns: 44px minmax(0, 1fr);
+    }
+
+    .sk-pay {
+      grid-column: 1 / -1;
+      align-items: flex-start;
+    }
+  }
+</style>

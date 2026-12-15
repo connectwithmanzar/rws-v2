@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProgrammaticListView from '../../components/ProgrammaticListView.astro';
+import { loadPublicCategories, loadPublicJobs } from '../../lib/jobs/service';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+import { getProgrammaticIntro } from '../../lib/seo/intros';
+import {
+  computeMedianAnnualPayUsd,
+  extractTopCompanies,
+  getLastUpdatedIso,
+  isProgrammaticPageIndexable,
+} from '../../lib/seo/programmatic';
+import { buildBreadcrumbSchema, buildItemListSchema, normalizeSiteUrl } from '../../lib/seo/schema';
+import { resolveSiteOrigin } from '../../lib/seo/sitemap';
+
+const rawSlug = Astro.params.category?.trim().toLowerCase() ?? '';
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+
+const categories = await loadPublicCategories(rawEnv);
+const category = categories.find((c) => c.slug === rawSlug) ?? null;
+
+if (!category) {
+  Astro.response.status = 404;
+}
+
+const intro = category
+  ? getProgrammaticIntro('category', category.slug)
+  : { status: 'DRAFT' as const, approved: false, paragraph: '' };
+
+const jobsRes = category
+  ? await loadPublicJobs({ category: category.slug, sort: 'newest', page: 1, pageSize: 50 }, rawEnv)
+  : {
+      data: { items: [], total: 0, page: 1, pageSize: 50, totalPages: 0 },
+      isPreviewSampleFallback: false,
+    };
+
+const roles = jobsRes.data.items;
+const totalLive = jobsRes.data.total;
+const isIndexable =
+  category !== null &&
+  isProgrammaticPageIndexable({ liveCount: totalLive, introApproved: intro.approved });
+
+const canonicalPath = category
+  ? `/remote-jobs/${category.slug}`
+  : `/remote-jobs/${encodeURIComponent(rawSlug)}`;
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+
+const heading = category ? `Remote ${category.name} jobs` : 'Category not found';
+
+const breadcrumbs = category
+  ? [
+      { name: 'Home', url: '/' },
+      { name: 'Jobs', url: '/jobs' },
+      { name: heading, url: canonicalPath },
+    ]
+  : [
+      { name: 'Home', url: '/' },
+      { name: 'Jobs', url: '/jobs' },
+      { name: 'Not found', url: canonicalPath },
+    ];
+
+const jsonLd = category
+  ? [
+      buildBreadcrumbSchema(siteOrigin, breadcrumbs),
+      buildItemListSchema({
+        siteUrl: siteOrigin,
+        name: heading,
+        url: canonicalPath,
+        items: roles.slice(0, 20).map((r, i) => ({
+          position: i + 1,
+          name: r.title,
+          url: `/jobs/${r.slug}`,
+        })),
+      }),
+    ]
+  : [];
+---
+
+<Base
+  title={category
+    ? `${heading} (${totalLive} live) — Remote Work Syndicate`
+    : 'Category not found — Remote Work Syndicate'}
+  description={category
+    ? `Hand-vetted ${category.name} remote roles on Remote Work Syndicate. ${totalLive} active positions linking back to verified employers.`
+    : 'This remote job category could not be found.'}
+  canonical={canonicalUrl}
+  robotsContent={!category ? 'noindex, nofollow' : isIndexable ? undefined : 'noindex, follow'}
+  zone="app"
+  jsonLd={jsonLd}
+>
+  {
+    category ? (
+      <ProgrammaticListView
+        eyebrow="Discipline shortlist"
+        heading={heading}
+        intro={intro}
+        isIndexable={isIndexable}
+        totalLive={totalLive}
+        medianPayAnnualUsd={computeMedianAnnualPayUsd(roles)}
+        topCompanies={extractTopCompanies(roles)}
+        lastUpdatedIso={getLastUpdatedIso(roles)}
+        roles={roles}
+        breadcrumbs={breadcrumbs.map((b, i) =>
+          i === breadcrumbs.length - 1 ? { name: b.name } : { name: b.name, href: b.url },
+        )}
+        jobsSearchHref={`/jobs?category=${category.slug}`}
+        alertsHref={`/alerts?category=${category.slug}`}
+        isPreviewSampleFallback={jobsRes.isPreviewSampleFallback}
+      />
+    ) : (
+      <div class="shell page-shell">
+        <section class="surface-card" data-state="missing">
+          <span class="page-eyebrow">HTTP 404 · Not found</span>
+          <h1 class="page-title">Category not found</h1>
+          <p class="page-lead">
+            We do not recognise that remote category. Browse active vetted roles instead.
+          </p>
+          <div>
+            <a href="/jobs" class="btn-quiet-inline">
+              Browse all vetted roles
+            </a>
+          </div>
+        </section>
+      </div>
+    )
+  }
+</Base>

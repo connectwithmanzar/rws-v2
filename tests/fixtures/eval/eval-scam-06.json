@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-06",
+  "expected": "suspicious",
+  "category": "advance_fee_check",
+  "input": {
+    "title": "Work From Home Equipment Buyer",
+    "companyName": "Redwood Logistics",
+    "companyDomain": "redwoodlog.example",
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "locationText": "US Remote",
+    "salaryText": "$62,000/yr",
+    "applyHost": "redwoodlog.example",
+    "sourceKind": "manual",
+    "descriptionText": "Receive a digital check from our office manager, deposit it into your personal checking account, and wire funds to our approved laptop vendor for your workstation."
+  }
+}

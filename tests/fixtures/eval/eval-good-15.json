@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-15",
+  "expected": "legit",
+  "category": "legit_part_time",
+  "input": {
+    "title": "Part-Time SaaS Bookkeeper",
+    "companyName": "Northbeam Systems",
+    "companyDomain": "northbeamsys.example",
+    "workType": "part_time",
+    "categorySlug": "finance-legal",
+    "locationText": "Remote US / Canada",
+    "salaryText": "$40 - $52/hr (18 hrs/week)",
+    "applyHost": "northbeamsys.example",
+    "sourceKind": "remotive_api",
+    "descriptionText": "Manage monthly SaaS revenue reconciliations, Stripe payout matching, and AP approvals 18 hours weekly with standard contractor agreement."
+  }
+}

@@ -1,0 +1,75 @@
+name: Digest Send
+
+on:
+  schedule:
+    - cron: '0 11 * * 4'
+  workflow_dispatch:
+
+concurrency:
+  group: digest-send-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  digest-send:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/build/v2'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check secrets availability
+        id: check
+        env:
+          WORKER_PREVIEW: ${{ secrets.DATABASE_URL_WORKER_PREVIEW }}
+          WORKER_MAIN: ${{ secrets.DATABASE_URL_WORKER }}
+        run: |
+          if [ -z "$WORKER_PREVIEW" ]; then
+            echo "preview_enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "preview_enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -z "$WORKER_MAIN" ]; then
+            echo "main_enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "main_enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Send approved digest & Telegram posts (preview dry-run unless enabled)
+        if: github.ref == 'refs/heads/build/v2' && steps.check.outputs.preview_enabled == 'true'
+        env:
+          DATABASE_URL_WORKER_PREVIEW: ${{ secrets.DATABASE_URL_WORKER_PREVIEW }}
+          DISABLE_OUTBOUND_SENDS: ${{ vars.DISABLE_OUTBOUND_SENDS || 'true' }}
+          RESEND_API_KEY_BROADCAST: ${{ secrets.RESEND_API_KEY_BROADCAST }}
+          RESEND_AUDIENCE_ID: ${{ vars.RESEND_AUDIENCE_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://rws.workers.dev' }}
+        run: pnpm digest:send --target preview
+
+      - name: Send approved digest & Telegram posts (main)
+        if: github.ref == 'refs/heads/main' && steps.check.outputs.main_enabled == 'true'
+        env:
+          DATABASE_URL_WORKER: ${{ secrets.DATABASE_URL_WORKER }}
+          DISABLE_OUTBOUND_SENDS: ${{ vars.DISABLE_OUTBOUND_SENDS || 'true' }}
+          RESEND_API_KEY_BROADCAST: ${{ secrets.RESEND_API_KEY_BROADCAST }}
+          RESEND_AUDIENCE_ID: ${{ vars.RESEND_AUDIENCE_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://rws.workers.dev' }}
+        run: pnpm digest:send --target main

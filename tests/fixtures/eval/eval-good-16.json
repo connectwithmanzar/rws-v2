@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-16",
+  "expected": "legit",
+  "category": "legit_part_time",
+  "input": {
+    "title": "Part-Time Engineering Copy Editor",
+    "companyName": "Fieldnote Publishing",
+    "companyDomain": "fieldnote.example",
+    "workType": "part_time",
+    "categorySlug": "writing-content",
+    "locationText": "Remote",
+    "salaryText": "$1,200 - $1,450/week",
+    "applyHost": "fieldnote.example",
+    "sourceKind": "remoteok_api",
+    "descriptionText": "Edit long-form architecture case studies and developer benchmark newsletters for clarity and technical accuracy 15 hours per week."
+  }
+}

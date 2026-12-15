@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-05",
+  "expected": "legit",
+  "category": "legit_ats",
+  "input": {
+    "title": "Part-Time Technical Documentation Editor",
+    "companyName": "Netlify",
+    "companyDomain": "netlify.com",
+    "workType": "part_time",
+    "categorySlug": "writing-content",
+    "locationText": "Remote North America / Europe",
+    "salaryText": "$65 - $80/hr (20 hrs/week)",
+    "applyHost": "boards.greenhouse.io",
+    "sourceKind": "greenhouse_board",
+    "descriptionText": "Review developer documentation PRs, verify Astro and serverless function tutorials, and maintain consistent editorial standards 20 hours per week."
+  }
+}

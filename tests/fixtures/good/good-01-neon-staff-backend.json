@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Staff Backend Engineer, Distributed Databases",
+    "companyName": "Neon",
+    "companyDomain": "neon.tech",
+    "companyTier": "A",
+    "companyEvidenceCount": 5,
+    "domainResolvable": true,
+    "domainAgeDays": 1800,
+    "descriptionText": "Join the Neon storage engineering team working fully remotely across Europe and North America to scale serverless Postgres compute and multi-tenant storage nodes. You will design fault-tolerant replication pipelines in Rust and Go, review RFCs with database kernel engineers, optimize cold-start latency, and maintain clean operational runbooks for production clusters serving hundreds of thousands of developer branches worldwide.",
+    "workType": "full_time",
+    "categorySlug": "software-engineering",
+    "applyUrl": "https://jobs.lever.co/neon/staff-backend",
+    "sourceUrl": "https://jobs.lever.co/neon/staff-backend",
+    "sourceKind": "lever_board",
+    "sourceTrust": 5,
+    "payMin": 190000,
+    "payMax": 230000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$190,000 - $230,000",
+    "postedAt": "2026-12-09T10:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

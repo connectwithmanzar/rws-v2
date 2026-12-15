@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-05",
+  "expected": "suspicious",
+  "category": "advance_fee_crypto",
+  "input": {
+    "title": "Remote QA Liquidity Tester",
+    "companyName": "Veloce Tech",
+    "companyDomain": "velocetech.example",
+    "workType": "freelance",
+    "categorySlug": "software-engineering",
+    "locationText": "Worldwide",
+    "salaryText": "$45/hr",
+    "applyHost": "velocetech.example",
+    "sourceKind": "manual",
+    "descriptionText": "Test merchant banking apps from your phone. To unlock payout tiers, transfer 150 USDT via crypto wallet as a refundable test liquidity deposit."
+  }
+}

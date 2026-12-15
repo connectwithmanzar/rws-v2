@@ -1,0 +1,28 @@
+{
+  "expectedReason": "messaging_app_apply",
+  "expectedBand": "high",
+  "input": {
+    "title": "Freelance Product Reviewer",
+    "companyName": "Pacific Sourcing Ltd",
+    "companyDomain": "pacificsourcing.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 500,
+    "descriptionText": "Write concise product usability reviews for consumer electronics brands from home. Flexible part-time schedule with weekly direct payments and supportive editorial feedback.",
+    "workType": "freelance",
+    "categorySlug": "writing-content",
+    "applyUrl": "https://wa.me/15550199999",
+    "sourceUrl": "https://pacificsourcing.example/jobs/rev",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 30,
+    "payMax": 40,
+    "currency": "USD",
+    "payPeriod": "hour",
+    "salaryText": "$30-$40/hr",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

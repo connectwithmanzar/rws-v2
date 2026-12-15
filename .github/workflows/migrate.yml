@@ -1,0 +1,80 @@
+name: Migrate Database
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/v2, main]
+    paths:
+      - 'db/migrations/**'
+      - 'scripts/migrate.ts'
+      - 'tests/db/**'
+      - '.github/workflows/migrate.yml'
+
+concurrency:
+  group: migrate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  migrate-and-verify:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/build/v2' || github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check migration secrets availability
+        id: db-check
+        env:
+          MIGRATE_PREVIEW: ${{ secrets.DATABASE_URL_MIGRATE_PREVIEW }}
+          MIGRATE_MAIN: ${{ secrets.DATABASE_URL_MIGRATE }}
+        run: |
+          if [ -z "$MIGRATE_PREVIEW" ]; then
+            echo "preview_enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping preview migration: DATABASE_URL_MIGRATE_PREVIEW not set"
+          else
+            echo "preview_enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -z "$MIGRATE_MAIN" ]; then
+            echo "main_enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping main migration: DATABASE_URL_MIGRATE not set"
+          else
+            echo "main_enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Apply migrations to Neon preview branch
+        if: steps.db-check.outputs.preview_enabled == 'true'
+        env:
+          DATABASE_URL_MIGRATE_PREVIEW: ${{ secrets.DATABASE_URL_MIGRATE_PREVIEW }}
+        run: pnpm exec tsx scripts/migrate.ts --target preview
+
+      - name: Run DB role & RLS tests against Neon preview branch
+        if: steps.db-check.outputs.preview_enabled == 'true'
+        env:
+          RUN_NEON_DB_TESTS: 'true'
+          WORKER_ENV: preview
+          ACCESS_MODE: preview-mock
+          DATABASE_URL_PUBLIC_PREVIEW: ${{ secrets.DATABASE_URL_PUBLIC_PREVIEW }}
+          DATABASE_URL_ADMIN_PREVIEW: ${{ secrets.DATABASE_URL_ADMIN_PREVIEW }}
+          DATABASE_URL_WORKER_PREVIEW: ${{ secrets.DATABASE_URL_WORKER_PREVIEW }}
+          DATABASE_URL_MIGRATE_PREVIEW: ${{ secrets.DATABASE_URL_MIGRATE_PREVIEW }}
+        run: pnpm exec vitest run tests/db/neon-live.test.ts
+
+      - name: Apply additive migrations to Neon main branch
+        if: steps.db-check.outputs.main_enabled == 'true'
+        env:
+          DATABASE_URL_MIGRATE: ${{ secrets.DATABASE_URL_MIGRATE }}
+        run: pnpm exec tsx scripts/migrate.ts --target main

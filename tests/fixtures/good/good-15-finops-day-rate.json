@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Freelance Cloud FinOps Consultant",
+    "companyName": "LedgerCloud Advisory",
+    "companyDomain": "ledgercloud.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 1100,
+    "descriptionText": "Partner with SaaS infrastructure leads on a flexible 3-day-per-week retainer to audit AWS and GCP compute commitments, identify unused RDS snapshots, model Kubernetes rightsizing savings, and deliver executive monthly cloud spend reviews with clear actionable engineering recommendations.",
+    "workType": "freelance",
+    "categorySlug": "operations-admin",
+    "applyUrl": "https://ledgercloud.example/apply/finops",
+    "sourceUrl": "https://ledgercloud.example/jobs/finops",
+    "sourceKind": "manual",
+    "sourceTrust": 4,
+    "payMin": 550,
+    "payMax": 700,
+    "currency": "USD",
+    "payPeriod": "day",
+    "salaryText": "$550 - $700/day",
+    "postedAt": "2026-12-08T14:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

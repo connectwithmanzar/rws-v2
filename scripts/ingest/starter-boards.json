@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "greenhouse",
+    "company": "GitLab",
+    "domain": "gitlab.com",
+    "token": "gitlab",
+    "trust": 4,
+    "termsNotes": "Public Greenhouse boards API; direct employer ATS."
+  },
+  {
+    "kind": "greenhouse",
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "token": "canonical",
+    "trust": 4,
+    "termsNotes": "Public Greenhouse boards API; direct employer ATS."
+  },
+  {
+    "kind": "greenhouse",
+    "company": "Elastic",
+    "domain": "elastic.co",
+    "token": "elastic",
+    "trust": 4,
+    "termsNotes": "Public Greenhouse boards API; direct employer ATS."
+  },
+  {
+    "kind": "greenhouse",
+    "company": "Vercel",
+    "domain": "vercel.com",
+    "token": "vercel",
+    "trust": 4,
+    "termsNotes": "Public Greenhouse boards API; direct employer ATS."
+  },
+  {
+    "kind": "greenhouse",
+    "company": "Cockroach Labs",
+    "domain": "cockroachlabs.com",
+    "token": "cockroachlabs",
+    "trust": 4,
+    "termsNotes": "Public Greenhouse boards API; direct employer ATS."
+  },
+  {
+    "kind": "greenhouse",
+    "company": "Netlify",
+    "domain": "netlify.com",
+    "token": "netlify",
+    "trust": 4,
+    "termsNotes": "Public Greenhouse boards API; direct employer ATS."
+  },
+  {
+    "kind": "ashby",
+    "company": "Supabase",
+    "domain": "supabase.com",
+    "token": "supabase",
+    "trust": 4,
+    "termsNotes": "Public Ashby posting API; direct employer ATS."
+  },
+  {
+    "kind": "ashby",
+    "company": "Linear",
+    "domain": "linear.app",
+    "token": "linear",
+    "trust": 4,
+    "termsNotes": "Public Ashby posting API; direct employer ATS."
+  },
+  {
+    "kind": "ashby",
+    "company": "PostHog",
+    "domain": "posthog.com",
+    "token": "posthog",
+    "trust": 4,
+    "termsNotes": "Public Ashby posting API; direct employer ATS."
+  },
+  {
+    "kind": "lever",
+    "company": "Neon",
+    "domain": "neon.tech",
+    "token": "neon",
+    "trust": 4,
+    "termsNotes": "Public Lever postings API; direct employer ATS."
+  }
+]

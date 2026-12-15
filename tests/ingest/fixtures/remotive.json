@@ -1,0 +1,44 @@
+{
+  "job-count": 3,
+  "jobs": [
+    {
+      "id": 900101,
+      "url": "https://remotive.com/remote-jobs/software-dev/staff-typescript-engineer-900101",
+      "title": "Staff TypeScript Engineer",
+      "company_name": "Supabase",
+      "category": "Software Development",
+      "tags": ["TypeScript", "Postgres", "Node.js"],
+      "job_type": "full_time",
+      "publication_date": "2026-12-10T10:00:00",
+      "candidate_required_location": "Worldwide",
+      "salary": "$140,000 - $175,000",
+      "description": "<p>Build distributed Postgres tooling for developers everywhere. Full-time remote role.</p>"
+    },
+    {
+      "id": 900102,
+      "url": "https://remotive.com/remote-jobs/writing/ai-code-evaluator-900102",
+      "title": "AI Code Evaluator (Part-Time)",
+      "company_name": "Meridian Data Guild",
+      "category": "Writing",
+      "tags": ["Python", "AI Evaluation"],
+      "job_type": "freelance",
+      "publication_date": "2026-12-11T08:00:00",
+      "candidate_required_location": "India, UK, Canada",
+      "salary": "$45 - $60 / hour",
+      "description": "<p>15-25 hours/week asynchronous evaluation of code snippets. NEVER shown publicly verbatim.</p>"
+    },
+    {
+      "id": 900103,
+      "url": "https://remotive.com/remote-jobs/sales/onsite-account-lead-900103",
+      "title": "Account Lead (On-site Only)",
+      "company_name": "Local Brick Inc",
+      "category": "Sales",
+      "tags": ["Sales"],
+      "job_type": "full_time",
+      "publication_date": "2026-12-11T09:00:00",
+      "candidate_required_location": "New York (on-site required)",
+      "salary": "",
+      "description": "<p>Must work in-office 5 days a week.</p>"
+    }
+  ]
+}

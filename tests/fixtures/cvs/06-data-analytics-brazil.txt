@@ -1,0 +1,13 @@
+Rafael Costa
+Sao Paulo, Brazil
+Senior Analytics Engineer
+
+SUMMARY
+Full-time Analytics Engineer specializing in dbt data modeling, BigQuery, Snowflake, and self-serve Looker dashboards.
+
+SKILLS
+SQL, dbt, BigQuery, Snowflake, Looker, ETL / ELT, Data Modeling, Python, A/B Testing
+
+EXPERIENCE
+MetricsFlow — Analytics Engineer
+- Standardized dimensional warehouse tables in dbt and BigQuery and reduced Looker query latency.

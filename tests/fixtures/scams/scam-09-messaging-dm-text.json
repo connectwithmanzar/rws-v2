@@ -1,0 +1,28 @@
+{
+  "expectedReason": "messaging_app_apply",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote AI Search Rater",
+    "companyName": "Kestrel Insights",
+    "companyDomain": "kestrelinsights.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 365,
+    "descriptionText": "Evaluate search ranking quality and conversational relevance for multilingual datasets from home. To begin your application, please DM us exclusively via Telegram @kestrel_recruiter_desk with your availability and timezone.",
+    "workType": "ai_training",
+    "categorySlug": "ai-training-data",
+    "applyUrl": "https://kestrelinsights.example/careers/rater",
+    "sourceUrl": "https://kestrelinsights.example/careers/rater",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 28,
+    "payMax": 35,
+    "currency": "USD",
+    "payPeriod": "hour",
+    "salaryText": "$28-$35/hr",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

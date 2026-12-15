@@ -1,0 +1,28 @@
+{
+  "expectedReason": "id_or_bank_before_offer",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Compliance Analyst",
+    "companyName": "Aegis Verification",
+    "companyDomain": "aegisverify.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 400,
+    "descriptionText": "Audit vendor onboarding checklists and document policy workflows across EMEA and US teams. To proceed to initial screening, applicants must upload a copy of your passport and SSN along with a selfie before an interview is scheduled.",
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "applyUrl": "https://aegisverify.example/apply/compliance",
+    "sourceUrl": "https://aegisverify.example/jobs/compliance",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 75000,
+    "payMax": 90000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$75k-$90k",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

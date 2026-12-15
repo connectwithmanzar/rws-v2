@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Remote Customer Success Lead",
+    "companyName": "Bramble Cloud",
+    "companyDomain": "bramblecloud.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 3,
+    "domainResolvable": true,
+    "domainAgeDays": 1300,
+    "descriptionText": "Guide onboarding, quarterly business reviews, and renewal conversations for mid-market software teams adopting Bramble Cloud across EMEA and North America. You will partner with product engineering to surface recurring workflow friction, host customer office hours, and keep retention metrics transparent across leadership dashboards.",
+    "workType": "full_time",
+    "categorySlug": "other",
+    "applyUrl": "https://bramblecloud.example/careers/cs-lead",
+    "sourceUrl": "https://bramblecloud.example/careers/cs-lead",
+    "sourceKind": "manual",
+    "sourceTrust": 4,
+    "payMin": 95000,
+    "payMax": 115000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$95k - $115k",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

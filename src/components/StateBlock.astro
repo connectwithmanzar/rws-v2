@@ -1,0 +1,140 @@
+---
+import { AlertTriangle, CheckCircle2, Inbox, LoaderCircle } from 'lucide-react';
+import Button from './Button.astro';
+
+export interface Props {
+  variant: 'loading' | 'empty' | 'error' | 'success';
+  title: string;
+  description: string;
+  actionLabel?: string;
+  actionHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  retryId?: string;
+  dataState?: string;
+}
+
+const {
+  variant,
+  title,
+  description,
+  actionLabel,
+  actionHref,
+  secondaryLabel,
+  secondaryHref,
+  retryId,
+  dataState = variant,
+} = Astro.props;
+
+const roleAttr = variant === 'error' ? 'alert' : 'status';
+---
+
+<section class={`state-block state-block--${variant}`} role={roleAttr} data-state={dataState}>
+  <div class="state-block__icon" aria-hidden="true">
+    {variant === 'loading' && <LoaderCircle size={28} strokeWidth={1.75} />}
+    {variant === 'empty' && <Inbox size={28} strokeWidth={1.75} />}
+    {variant === 'error' && <AlertTriangle size={28} strokeWidth={1.75} />}
+    {variant === 'success' && <CheckCircle2 size={28} strokeWidth={1.75} />}
+  </div>
+  <div class="state-block__body">
+    <h3 class="state-block__title">{title}</h3>
+    <p class="state-block__desc">{description}</p>
+    {
+      (actionLabel || secondaryLabel || retryId) && (
+        <div class="state-block__actions">
+          {actionLabel && actionHref && (
+            <Button variant="primary" size="dense" href={actionHref}>
+              {actionLabel}
+            </Button>
+          )}
+          {actionLabel && !actionHref && (
+            <Button variant="primary" size="dense" id={retryId}>
+              {actionLabel}
+            </Button>
+          )}
+          {secondaryLabel && secondaryHref && (
+            <Button variant="ghost" size="dense" href={secondaryHref}>
+              {secondaryLabel}
+            </Button>
+          )}
+        </div>
+      )
+    }
+    <slot />
+  </div>
+</section>
+
+<style>
+  .state-block {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s4);
+    padding: var(--s5);
+    border: var(--bw) solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-none);
+  }
+
+  .state-block--error {
+    border-color: var(--negative);
+    background-color: var(--negative-tint);
+  }
+
+  .state-block--success {
+    border-color: var(--positive);
+    background-color: var(--positive-tint);
+  }
+
+  .state-block__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: var(--accent-action);
+  }
+
+  .state-block--error .state-block__icon {
+    color: var(--negative);
+  }
+
+  .state-block--success .state-block__icon {
+    color: var(--positive);
+  }
+
+  .state-block__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+    min-width: 0;
+  }
+
+  .state-block__title {
+    font-size: var(--fs-lg);
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .state-block__desc {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .state-block__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s2);
+  }
+
+  @media (max-width: 640px) {
+    .state-block {
+      flex-direction: column;
+      padding: var(--s4);
+    }
+  }
+</style>

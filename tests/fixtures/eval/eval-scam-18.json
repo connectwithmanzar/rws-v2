@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-18",
+  "expected": "suspicious",
+  "category": "identity_theft",
+  "input": {
+    "title": "Remote Crypto Escrow Agent",
+    "companyName": "BridgeCoin Services",
+    "companyDomain": null,
+    "workType": "part_time",
+    "categorySlug": "finance-legal",
+    "locationText": "Global",
+    "salaryText": "$1,800/week",
+    "applyHost": "t.me",
+    "sourceKind": "manual",
+    "descriptionText": "Accept incoming bank wire transfers into your personal checking account and forward equivalent Bitcoin amounts while keeping 10% commission."
+  }
+}

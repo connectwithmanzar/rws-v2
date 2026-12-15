@@ -1,0 +1,62 @@
+---
+import type { JobPublic } from '../../schemas/jobs';
+import { JobCard } from '../jobs/JobCard';
+import StateBlock from '../StateBlock.astro';
+
+export interface Props {
+  roles: ReadonlyArray<JobPublic>;
+  isErrorState?: boolean;
+  isLoadingState?: boolean;
+}
+
+const { roles, isErrorState = false, isLoadingState = false } = Astro.props;
+---
+
+<section class="marketing-section" aria-labelledby="latest-roles-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <span class="section-kicker">Latest checked roles</span>
+        <h2 id="latest-roles-heading" class="section-heading">Fresh off the vetting queue</h2>
+        <p class="section-sub">
+          Every listing links directly to the hiring team or ATS page—never a sign-up gate.
+        </p>
+      </div>
+      <a href="/jobs" class="section-action-link">Browse all roles</a>
+    </div>
+
+    {
+      isLoadingState ? (
+        <StateBlock
+          variant="loading"
+          title="Loading checked roles"
+          description="Fetching the latest verified remote postings."
+        />
+      ) : isErrorState ? (
+        <StateBlock
+          variant="error"
+          title="Could not load the latest roles right now"
+          description="Please refresh or browse the searchable jobs directory."
+          actionLabel="Open /jobs"
+          actionHref="/jobs"
+        />
+      ) : roles.length === 0 ? (
+        <StateBlock
+          variant="empty"
+          title="First checked roles land soon"
+          description="Every role passes domain checks, dead-link verification, and human review before going live. Subscribe for the weekly shortlist or read our vetting rules."
+          actionLabel="Get weekly alerts"
+          actionHref="/alerts"
+          secondaryLabel="How we vet"
+          secondaryHref="/how-we-vet"
+        />
+      ) : (
+        <div class="latest-roles-grid">
+          {roles.map((job) => (
+            <JobCard job={job} />
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Part-Time Bilingual Spanish AI Trainer",
+    "companyName": "LinguaBench AI",
+    "companyDomain": "linguabench.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 620,
+    "descriptionText": "Author natural Spanish and English evaluation prompts, rank conversational safety outputs according to detailed editorial guidelines, and verify idiomatic regional phrasing across Latin American and European dialects. Requires strong written fluency and consistent weekly turnaround of 12 to 20 hours with reliable biweekly contractor invoices.",
+    "workType": "ai_training",
+    "categorySlug": "ai-training-data",
+    "applyUrl": "https://linguabench.example/apply/spanish-trainer",
+    "sourceUrl": "https://linguabench.example/roles/spanish-trainer",
+    "sourceKind": "manual",
+    "sourceTrust": 4,
+    "payMin": 32,
+    "payMax": 42,
+    "currency": "USD",
+    "payPeriod": "hour",
+    "salaryText": "$32 - $42/hr",
+    "postedAt": "2026-12-09T11:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

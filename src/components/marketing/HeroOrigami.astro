@@ -1,0 +1,49 @@
+---
+import { COUNTRY_OPTIONS, WORK_TYPE_LABELS } from '../../lib/jobs/filters';
+import { characterMarkup } from './character/markup';
+import CharacterGuide from './islands/CharacterGuide';
+---
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="kicker">Remote · part-time · freelance</p>
+      <h1>Remote roles worth your time, checked by a person.</h1>
+      <p class="lede">
+        Search a short list of remote, part-time and freelance roles. We weed out duplicates,
+        missing pay and sketchy posts first. When you find one, you apply on the site that posted
+        it.
+      </p>
+      <form class="search" action="/jobs" method="get" role="search">
+        <label class="sr-only" for="q">Role, skill, or company</label>
+        <input
+          id="q"
+          name="q"
+          type="search"
+          maxlength="120"
+          placeholder="Role or skill, e.g. support"
+        />
+        <label class="sr-only" for="hero-work-type">Work type</label>
+        <select id="hero-work-type" name="type">
+          <option value="">Any type</option>
+          <option value="full_time">{WORK_TYPE_LABELS.full_time}</option>
+          <option value="part_time">{WORK_TYPE_LABELS.part_time}</option>
+          <option value="freelance">{WORK_TYPE_LABELS.freelance}</option>
+          <option value="ai_training">{WORK_TYPE_LABELS.ai_training}</option>
+        </select>
+        <label class="sr-only" for="hero-country">I can work from</label>
+        <select id="hero-country" name="country">
+          <option value="">Anywhere / any country</option>
+          {COUNTRY_OPTIONS.map((country) => <option value={country.code}>{country.name}</option>)}
+        </select>
+        <button class="btn btn--primary" type="submit">Search roles</button>
+      </form>
+      <p class="hero__note">You always apply on the original site, never through us.</p>
+    </div>
+    <div class="hero__char" data-character-root>
+      <p class="bubble" data-bubble aria-live="polite">Hi! Tell me what kind of work you want.</p>
+      <Fragment set:html={characterMarkup} />
+    </div>
+  </div>
+  <CharacterGuide client:idle />
+</section>

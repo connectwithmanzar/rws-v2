@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Remote Enterprise Account Executive",
+    "companyName": "ClearMetric SaaS",
+    "companyDomain": "clearmetric.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 3,
+    "domainResolvable": true,
+    "domainAgeDays": 1500,
+    "descriptionText": "Own full-cycle mid-market and enterprise outbound/inbound pipeline for our developer observability platform across European time zones. You will run structured technical discovery calls alongside solutions engineers, navigate security procurement reviews, and craft transparent annual contracts with a competitive fixed base salary plus uncapped commission structure.",
+    "workType": "full_time",
+    "categorySlug": "sales-bd",
+    "applyUrl": "https://clearmetric.example/careers/ae",
+    "sourceUrl": "https://clearmetric.example/careers/ae",
+    "sourceKind": "remotive_api",
+    "sourceTrust": 3,
+    "payMin": 85000,
+    "payMax": 110000,
+    "currency": "EUR",
+    "payPeriod": "year",
+    "salaryText": "€85,000 - €110,000 base",
+    "postedAt": "2026-12-07T10:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

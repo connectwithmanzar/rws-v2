@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-17",
+  "expected": "legit",
+  "category": "legit_ai_training",
+  "input": {
+    "title": "Applied Mathematics Rubric Contributor",
+    "companyName": "OpenScholar Research",
+    "companyDomain": "openscholar.example",
+    "workType": "ai_training",
+    "categorySlug": "ai-training-data",
+    "locationText": "Worldwide Remote",
+    "salaryText": "$120 - $180 per accepted task",
+    "applyHost": "openscholar.example",
+    "sourceKind": "manual",
+    "descriptionText": "Draft graduate-level calculus and linear algebra verification proofs for open reasoning benchmarks, peer-reviewed and paid per accepted problem."
+  }
+}

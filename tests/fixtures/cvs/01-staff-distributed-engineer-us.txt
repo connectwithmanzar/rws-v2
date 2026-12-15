@@ -1,0 +1,15 @@
+Jordan Avery
+San Francisco, United States
+Principal / Staff Software Engineer
+
+SUMMARY
+Full-time Staff Distributed Systems Engineer with 10 years building backend APIs and edge services.
+
+SKILLS
+TypeScript, Node.js, PostgreSQL, Cloudflare Workers, Distributed Systems, Docker, Kubernetes, CI/CD, GitHub Actions, Observability
+
+EXPERIENCE
+Northstar Cloud — Staff Engineer (Full-time)
+- Architected asynchronous PostgreSQL job pipelines and resilient Cloudflare Workers in TypeScript.
+- Led query optimization, indexing, and incident response across distributed regions.
+Target compensation: $170,000/year

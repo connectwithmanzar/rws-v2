@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-03",
+  "expected": "legit",
+  "category": "legit_ats",
+  "input": {
+    "title": "Developer Advocate",
+    "companyName": "Supabase",
+    "companyDomain": "supabase.com",
+    "workType": "full_time",
+    "categorySlug": "marketing",
+    "locationText": "Worldwide Remote",
+    "salaryText": "$140,000 - $170,000",
+    "applyHost": "jobs.ashbyhq.com",
+    "sourceKind": "ashby_board",
+    "descriptionText": "Author open source Postgres tutorials, build example repositories, host community livestreams, and gather technical feedback for core engineering teams."
+  }
+}

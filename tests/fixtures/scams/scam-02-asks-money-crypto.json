@@ -1,0 +1,28 @@
+{
+  "expectedReason": "asks_money",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote QA Specialist",
+    "companyName": "Veloce Tech Solutions",
+    "companyDomain": "velocetech.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 500,
+    "descriptionText": "We need remote QA testers to test mobile banking builds across Android and iOS devices. To unlock tasks on the merchant testing dashboard, candidates must transfer 150 USDT via crypto wallet as a refundable test liquidity deposit before their first payout clears.",
+    "workType": "freelance",
+    "categorySlug": "software-engineering",
+    "applyUrl": "https://velocetech.example/apply/qa",
+    "sourceUrl": "https://velocetech.example/jobs/qa",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 40,
+    "payMax": 50,
+    "currency": "USD",
+    "payPeriod": "hour",
+    "salaryText": "$40-$50/hr",
+    "postedAt": "2026-12-09T10:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

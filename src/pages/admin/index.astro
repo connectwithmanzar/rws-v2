@@ -1,0 +1,92 @@
+---
+import '../../styles/admin.css';
+import Base from '../../layouts/Base.astro';
+import AdminBannerStrip from '../../components/admin/AdminBannerStrip.astro';
+import { AdminWorkspace, type ViewStateOverride } from '../../components/admin/AdminWorkspace';
+import { loadAdminSnapshot } from '../../lib/admin/service';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+import { AdminTabSchema, type AdminTab } from '../../schemas/admin';
+
+const adminAuth = Astro.locals.adminAuth;
+if (!adminAuth) {
+  return new Response('403 Forbidden', { status: 403 });
+}
+
+const rawTab = Astro.url.searchParams.get('tab') ?? 'queue';
+const tabParse = AdminTabSchema.safeParse(rawTab);
+const initialTab: AdminTab = tabParse.success ? tabParse.data : 'queue';
+
+const rawEnv = getRuntimeEnv();
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+const rawState = isPreview ? Astro.url.searchParams.get('state') : null;
+const allowedStates = new Set(['loading', 'empty', 'error', 'long', 'success']);
+const stateOverride: ViewStateOverride =
+  rawState && allowedStates.has(rawState) ? (rawState as ViewStateOverride) : null;
+
+let snapshot;
+let loadError = false;
+try {
+  snapshot = await loadAdminSnapshot(rawEnv);
+} catch {
+  loadError = true;
+  snapshot = {
+    queue: [],
+    spotCheck: [],
+    rejected: [],
+    reports: [],
+    sources: [],
+    referrals: [],
+    audit: [],
+    categories: [],
+    calibration: { decisions: 0, agreement: null, humanApprovals: 0 },
+    autoApproveEnabled: false,
+    calibrationMet: false,
+    usingPreviewMockDb: false,
+    deadLetterCount: 0,
+  };
+}
+---
+
+<Base
+  title="Admin Vetting Workspace — RWS v2"
+  description="Internal vetting queue, manual add, spot-checks, reports, sources, and audit log."
+  noindex={true}
+  zone="admin"
+>
+  <div class="shell admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="admin-header__eyebrow">RWS Operations · Protected Workspace</p>
+        <h1 class="admin-header__title">Vetting &amp; Governance</h1>
+      </div>
+      <div class="admin-header__meta">
+        <a href="/admin/digest">Digest</a>
+        <span>·</span>
+        <a href="/admin/drafts">Drafts</a>
+        <span>·</span>
+        <a href="/admin/calibration">Calibration</a>
+        <span>·</span>
+        <span>Signed in as <strong>{adminAuth.actor}</strong></span>
+        <span>·</span>
+        <span>Mode: <strong>{adminAuth.mode}</strong></span>
+      </div>
+    </header>
+
+    <AdminBannerStrip
+      showMockBanner={adminAuth.showMockBanner}
+      turnstileKeysAreTest={adminAuth.turnstileKeysAreTest}
+      usingPreviewMockDb={snapshot.usingPreviewMockDb}
+      calibration={snapshot.calibration}
+      autoApproveEnabled={snapshot.autoApproveEnabled}
+      deadLetterCount={snapshot.deadLetterCount}
+    />
+
+    <AdminWorkspace
+      client:load
+      initialTab={initialTab}
+      initialSnapshot={snapshot}
+      csrfToken={Astro.locals.csrfToken ?? ''}
+      stateOverride={loadError ? 'error' : stateOverride}
+    />
+  </div>
+</Base>

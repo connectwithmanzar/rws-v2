@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import ProgrammaticListView from '../components/ProgrammaticListView.astro';
+import { loadPublicJobs } from '../lib/jobs/service';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { getProgrammaticIntro } from '../lib/seo/intros';
+import {
+  computeMedianAnnualPayUsd,
+  extractTopCompanies,
+  getLastUpdatedIso,
+  isProgrammaticPageIndexable,
+  resolveWorkTypeSeo,
+} from '../lib/seo/programmatic';
+import { buildBreadcrumbSchema, buildItemListSchema, normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawSlug = Astro.params.worktype?.trim().toLowerCase() ?? '';
+const def = resolveWorkTypeSeo(rawSlug);
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+
+if (!def) {
+  Astro.response.status = 404;
+}
+
+const intro = def
+  ? getProgrammaticIntro('work_type', def.urlSlug)
+  : { status: 'DRAFT' as const, approved: false, paragraph: '' };
+
+const jobsRes = def
+  ? await loadPublicJobs({ workType: def.workType, sort: 'newest', page: 1, pageSize: 50 }, rawEnv)
+  : {
+      data: { items: [], total: 0, page: 1, pageSize: 50, totalPages: 0 },
+      isPreviewSampleFallback: false,
+    };
+
+const roles = jobsRes.data.items;
+const totalLive = jobsRes.data.total;
+const isIndexable =
+  def !== null &&
+  isProgrammaticPageIndexable({ liveCount: totalLive, introApproved: intro.approved });
+
+const canonicalPath = def
+  ? `/remote-${def.urlSlug}-jobs`
+  : `/remote-${encodeURIComponent(rawSlug)}-jobs`;
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+
+const breadcrumbs = def
+  ? [
+      { name: 'Home', url: '/' },
+      { name: 'Jobs', url: '/jobs' },
+      { name: def.heading, url: canonicalPath },
+    ]
+  : [
+      { name: 'Home', url: '/' },
+      { name: 'Jobs', url: '/jobs' },
+      { name: 'Not found', url: canonicalPath },
+    ];
+
+const jsonLd = def
+  ? [
+      buildBreadcrumbSchema(siteOrigin, breadcrumbs),
+      buildItemListSchema({
+        siteUrl: siteOrigin,
+        name: def.heading,
+        url: canonicalPath,
+        items: roles.slice(0, 20).map((r, i) => ({
+          position: i + 1,
+          name: r.title,
+          url: `/jobs/${r.slug}`,
+        })),
+      }),
+    ]
+  : [];
+---
+
+<Base
+  title={def
+    ? `${def.heading} (${totalLive} live) — Remote Work Syndicate`
+    : 'Page not found — Remote Work Syndicate'}
+  description={def
+    ? `${def.heading} vetted by Remote Work Syndicate. ${totalLive} active roles with transparent pay rules and direct employer links.`
+    : 'This remote work category could not be found.'}
+  canonical={canonicalUrl}
+  robotsContent={!def ? 'noindex, nofollow' : isIndexable ? undefined : 'noindex, follow'}
+  zone="app"
+  jsonLd={jsonLd}
+>
+  {
+    def ? (
+      <ProgrammaticListView
+        eyebrow={`Work type · ${def.label}`}
+        heading={def.heading}
+        intro={intro}
+        isIndexable={isIndexable}
+        totalLive={totalLive}
+        medianPayAnnualUsd={computeMedianAnnualPayUsd(roles)}
+        topCompanies={extractTopCompanies(roles)}
+        lastUpdatedIso={getLastUpdatedIso(roles)}
+        roles={roles}
+        breadcrumbs={breadcrumbs.map((b, i) =>
+          i === breadcrumbs.length - 1 ? { name: b.name } : { name: b.name, href: b.url },
+        )}
+        jobsSearchHref={`/jobs?type=${def.workType}`}
+        alertsHref={`/alerts?type=${def.workType}`}
+        isPreviewSampleFallback={jobsRes.isPreviewSampleFallback}
+      />
+    ) : (
+      <div class="shell page-shell">
+        <section class="surface-card" data-state="missing">
+          <span class="page-eyebrow">HTTP 404 · Not found</span>
+          <h1 class="page-title">Work type not found</h1>
+          <p class="page-lead">
+            Choose full-time, part-time, freelance, or AI training remote roles.
+          </p>
+          <div>
+            <a href="/jobs" class="btn-quiet-inline">
+              Browse all vetted roles
+            </a>
+          </div>
+        </section>
+      </div>
+    )
+  }
+</Base>

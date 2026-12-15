@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-13",
+  "expected": "suspicious",
+  "category": "gift_card_scam",
+  "input": {
+    "title": "Remote Executive Concierge",
+    "companyName": "Sterling Advisory",
+    "companyDomain": "sterlingadv.example",
+    "workType": "part_time",
+    "categorySlug": "operations-admin",
+    "locationText": "US Remote",
+    "salaryText": "$40/hr",
+    "applyHost": "sterlingadv.example",
+    "sourceKind": "manual",
+    "descriptionText": "Assist our managing partner remotely by purchasing Apple gift cards for VIP client appreciation events and texting photos of the scratch-off redemption codes."
+  }
+}

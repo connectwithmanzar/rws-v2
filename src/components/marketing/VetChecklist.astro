@@ -1,0 +1,27 @@
+---
+import { checks } from './vet-checks';
+---
+
+<section class="vet reveal" id="how-we-vet">
+  <div class="wrap">
+    <p class="kicker">How we vet</p>
+    <h2>How we vet every listing</h2>
+    <p class="lede">
+      AI helps us sort the pile. A person makes the call. If a listing fails a check, it does not go
+      up.
+    </p>
+    <ol class="checks">
+      {
+        checks.map((check) => (
+          <li class="paper paper--ear">
+            <h3>{check.title}</h3>
+            <p>{check.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p>
+      <a href="/how-we-vet">Read the full vetting process</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+{
+  "expectedReason": "unverifiable_company",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Technical Support Specialist",
+    "companyName": "FreshDomain Labs",
+    "companyDomain": "freshdomainlabs.example",
+    "companyTier": "C",
+    "companyEvidenceCount": 1,
+    "domainResolvable": true,
+    "domainAgeDays": 42,
+    "descriptionText": "Provide customer email and chat support for our developer analytics SaaS platform. You will troubleshoot webhook deliveries, reproduce customer bug reports, document common edge cases, and escalate urgent incidents to our engineering team while maintaining high CSAT across time zones.",
+    "workType": "full_time",
+    "categorySlug": "customer-support",
+    "applyUrl": "https://freshdomainlabs.example/careers/support",
+    "sourceUrl": "https://freshdomainlabs.example/careers/support",
+    "sourceKind": "remotive_api",
+    "sourceTrust": 3,
+    "payMin": 65000,
+    "payMax": 75000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$65,000 - $75,000",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

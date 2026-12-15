@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-16",
+  "expected": "suspicious",
+  "category": "unpaid_trial_training",
+  "input": {
+    "title": "Remote Software Specialist",
+    "companyName": "Gatekeeper Academy",
+    "companyDomain": "gatekeeperacad.example",
+    "workType": "full_time",
+    "categorySlug": "software-engineering",
+    "locationText": "Remote",
+    "salaryText": "$95,000/yr after certification",
+    "applyHost": "gatekeeperacad.example",
+    "sourceKind": "manual",
+    "descriptionText": "Before any job placement begins, applicants must pay $499 to enroll in our mandatory proprietary bootcamp certification course."
+  }
+}

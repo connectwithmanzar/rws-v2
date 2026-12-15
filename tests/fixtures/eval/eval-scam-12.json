@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-12",
+  "expected": "suspicious",
+  "category": "non_remote_disguised",
+  "input": {
+    "title": "Remote Field Installation Technician",
+    "companyName": "MetroFiber Corp",
+    "companyDomain": "metrofiber.example",
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "locationText": "Remote",
+    "salaryText": "$58,000/yr",
+    "applyHost": "metrofiber.example",
+    "sourceKind": "manual",
+    "descriptionText": "Despite the remote tag, employees must report physically five days a week to our Dallas warehouse and drive regional routes in company vans."
+  }
+}

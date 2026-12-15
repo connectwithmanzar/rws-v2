@@ -1,0 +1,58 @@
+---
+import '../../styles/admin.css';
+import Base from '../../layouts/Base.astro';
+import AdminBannerStrip from '../../components/admin/AdminBannerStrip.astro';
+import { CalibrationPanel } from '../../components/admin/CalibrationPanel';
+import { loadCalibrationReport } from '../../lib/admin/service';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+
+const adminAuth = Astro.locals.adminAuth;
+if (!adminAuth) {
+  return new Response('403 Forbidden', { status: 403 });
+}
+
+const rawState = Astro.url.searchParams.get('state');
+const stateOverride =
+  rawState === 'loading' ||
+  rawState === 'empty' ||
+  rawState === 'error' ||
+  rawState === 'long' ||
+  rawState === 'success'
+    ? rawState
+    : undefined;
+
+const report = await loadCalibrationReport(getRuntimeEnv());
+---
+
+<Base
+  title="Calibration Checkpoint — Admin — RWS v2"
+  description="AI vs human vetting calibration status, disagreements, and auto-approve gate."
+  noindex={true}
+  zone="admin"
+>
+  <div class="shell admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="admin-header__eyebrow">RWS Operations · Calibration</p>
+        <h1 class="admin-header__title">Calibration Checkpoint</h1>
+      </div>
+      <div class="admin-header__meta">
+        <a href="/admin">Vetting</a>
+        <span>·</span>
+        <a href="/admin/digest">Digest</a>
+        <span>·</span>
+        <a href="/admin/drafts">Drafts</a>
+      </div>
+    </header>
+
+    <AdminBannerStrip
+      showMockBanner={adminAuth.showMockBanner}
+      turnstileKeysAreTest={adminAuth.turnstileKeysAreTest}
+      usingPreviewMockDb={report.usingPreviewMockDb}
+      calibration={report.calibration}
+      autoApproveEnabled={report.autoApproveEnabled}
+    />
+
+    <CalibrationPanel client:load report={report} stateOverride={stateOverride} />
+  </div>
+</Base>

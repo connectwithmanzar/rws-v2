@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-04",
+  "expected": "legit",
+  "category": "legit_ats",
+  "input": {
+    "title": "Solutions Architect, EMEA",
+    "companyName": "GitLab",
+    "companyDomain": "gitlab.com",
+    "workType": "full_time",
+    "categorySlug": "sales",
+    "locationText": "Remote EMEA",
+    "salaryText": "$130,000 - $165,000",
+    "applyHost": "boards.greenhouse.io",
+    "sourceKind": "greenhouse_board",
+    "descriptionText": "Partner with enterprise engineering organizations adopting GitLab CI/CD and Kubernetes runners across EMEA, leading architecture workshops and proof-of-value deployments."
+  }
+}

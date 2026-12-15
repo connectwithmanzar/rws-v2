@@ -1,0 +1,12 @@
+dist/
+.astro/
+.cloudflare/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+qa/
+pnpm-lock.yaml
+db/
+docs/
+BUILD-LOG.md

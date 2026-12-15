@@ -1,0 +1,31 @@
+{
+  "jobs": [
+    {
+      "id": 771001,
+      "title": "Senior Product Designer",
+      "absolute_url": "https://boards.greenhouse.io/vercel/jobs/771001",
+      "location": { "name": "Remote - Global" },
+      "updated_at": "2026-12-10T15:00:00Z",
+      "first_published": "2026-12-09T15:00:00Z",
+      "departments": [{ "name": "Design" }],
+      "pay_input_ranges": [
+        {
+          "min_cents": 15000000,
+          "max_cents": 19000000,
+          "currency_type": "USD",
+          "title": "Annual Base"
+        }
+      ],
+      "content": "<p>Design high-craft developer tools from anywhere in the world.</p>"
+    },
+    {
+      "id": 771002,
+      "title": "Facilities Coordinator",
+      "absolute_url": "https://boards.greenhouse.io/vercel/jobs/771002",
+      "location": { "name": "San Francisco, CA" },
+      "updated_at": "2026-12-10T15:00:00Z",
+      "departments": [{ "name": "Operations" }],
+      "content": "<p>Manage our San Francisco HQ office.</p>"
+    }
+  ]
+}

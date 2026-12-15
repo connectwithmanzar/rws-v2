@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Freelance Accessibility Audit Specialist",
+    "companyName": "CivicWeb Digital",
+    "companyDomain": "civicweb.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 3,
+    "domainResolvable": true,
+    "domainAgeDays": 1400,
+    "descriptionText": "Conduct thorough WCAG 2.2 AA accessibility audits for public-interest web applications and municipal portals. You will test keyboard navigation flows, screen reader announcements across NVDA and VoiceOver, color contrast tokens, and author reproducible remediation tickets directly for engineering squads on a predictable project retainer.",
+    "workType": "freelance",
+    "categorySlug": "design",
+    "applyUrl": "https://civicweb.example/careers/a11y-audit",
+    "sourceUrl": "https://civicweb.example/careers/a11y-audit",
+    "sourceKind": "remotive_api",
+    "sourceTrust": 3,
+    "payMin": 3500,
+    "payMax": 5000,
+    "currency": "USD",
+    "payPeriod": "project",
+    "salaryText": "$3,500 - $5,000 per audit project",
+    "postedAt": "2026-12-08T10:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

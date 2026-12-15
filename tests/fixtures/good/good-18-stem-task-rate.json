@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Domain Expert STEM Rubric Writer",
+    "companyName": "OpenScholar Research",
+    "companyDomain": "openscholar.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 730,
+    "descriptionText": "Author challenging graduate-level physics and applied mathematics reasoning problems with multi-step verification proofs for frontier model benchmark sets. Each accepted problem set undergoes double-blind peer review by senior subject specialists and pays transparently per completed task upon quality acceptance.",
+    "workType": "ai_training",
+    "categorySlug": "ai-training-data",
+    "applyUrl": "https://openscholar.example/apply/stem-rubric",
+    "sourceUrl": "https://openscholar.example/roles/stem-rubric",
+    "sourceKind": "manual",
+    "sourceTrust": 4,
+    "payMin": 120,
+    "payMax": 180,
+    "currency": "USD",
+    "payPeriod": "task",
+    "salaryText": "$120 - $180 per accepted task",
+    "postedAt": "2026-12-08T16:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

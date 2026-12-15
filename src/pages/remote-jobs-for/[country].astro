@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProgrammaticListView from '../../components/ProgrammaticListView.astro';
+import { loadPublicJobs } from '../../lib/jobs/service';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+import { getProgrammaticIntro } from '../../lib/seo/intros';
+import {
+  computeMedianAnnualPayUsd,
+  extractTopCompanies,
+  getLastUpdatedIso,
+  isProgrammaticPageIndexable,
+  resolveCountrySeo,
+} from '../../lib/seo/programmatic';
+import { buildBreadcrumbSchema, buildItemListSchema, normalizeSiteUrl } from '../../lib/seo/schema';
+import { resolveSiteOrigin } from '../../lib/seo/sitemap';
+
+const rawParam = Astro.params.country?.trim().toLowerCase() ?? '';
+const resolved = resolveCountrySeo(rawParam);
+
+if (resolved && !resolved.isCanonicalSlug) {
+  return Astro.redirect(`/remote-jobs-for/${resolved.def.slug}`, 301);
+}
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const countryDef = resolved?.def ?? null;
+
+if (!countryDef) {
+  Astro.response.status = 404;
+}
+
+const intro = countryDef
+  ? getProgrammaticIntro('country', countryDef.slug)
+  : { status: 'DRAFT' as const, approved: false, paragraph: '' };
+
+const jobsRes = countryDef
+  ? await loadPublicJobs(
+      { country: countryDef.code, sort: 'newest', page: 1, pageSize: 50 },
+      rawEnv,
+    )
+  : {
+      data: { items: [], total: 0, page: 1, pageSize: 50, totalPages: 0 },
+      isPreviewSampleFallback: false,
+    };
+
+const roles = jobsRes.data.items;
+const totalLive = jobsRes.data.total;
+const isIndexable =
+  countryDef !== null &&
+  isProgrammaticPageIndexable({ liveCount: totalLive, introApproved: intro.approved });
+
+const canonicalPath = countryDef
+  ? `/remote-jobs-for/${countryDef.slug}`
+  : `/remote-jobs-for/${encodeURIComponent(rawParam)}`;
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+
+const heading = countryDef ? `Remote jobs from ${countryDef.name}` : 'Country shortlist not found';
+
+const breadcrumbs = countryDef
+  ? [
+      { name: 'Home', url: '/' },
+      { name: 'Jobs', url: '/jobs' },
+      { name: heading, url: canonicalPath },
+    ]
+  : [
+      { name: 'Home', url: '/' },
+      { name: 'Jobs', url: '/jobs' },
+      { name: 'Not found', url: canonicalPath },
+    ];
+
+const jsonLd = countryDef
+  ? [
+      buildBreadcrumbSchema(siteOrigin, breadcrumbs),
+      buildItemListSchema({
+        siteUrl: siteOrigin,
+        name: heading,
+        url: canonicalPath,
+        items: roles.slice(0, 20).map((r, i) => ({
+          position: i + 1,
+          name: r.title,
+          url: `/jobs/${r.slug}`,
+        })),
+      }),
+    ]
+  : [];
+---
+
+<Base
+  title={countryDef
+    ? `Remote jobs for ${countryDef.name} (${totalLive} live) — Remote Work Syndicate`
+    : 'Country not found — Remote Work Syndicate'}
+  description={countryDef
+    ? `Vetted remote roles open to workers in ${countryDef.name} (${countryDef.code}). Global anywhere roles plus country-eligible listings.`
+    : 'This country remote job shortlist was not found.'}
+  canonical={canonicalUrl}
+  robotsContent={!countryDef ? 'noindex, nofollow' : isIndexable ? undefined : 'noindex, follow'}
+  zone="app"
+  jsonLd={jsonLd}
+>
+  {
+    countryDef ? (
+      <ProgrammaticListView
+        eyebrow={`Country eligibility · ${countryDef.code}`}
+        heading={heading}
+        intro={intro}
+        isIndexable={isIndexable}
+        totalLive={totalLive}
+        medianPayAnnualUsd={computeMedianAnnualPayUsd(roles)}
+        topCompanies={extractTopCompanies(roles)}
+        lastUpdatedIso={getLastUpdatedIso(roles)}
+        roles={roles}
+        breadcrumbs={breadcrumbs.map((b, i) =>
+          i === breadcrumbs.length - 1 ? { name: b.name } : { name: b.name, href: b.url },
+        )}
+        jobsSearchHref={`/jobs?country=${countryDef.code}`}
+        alertsHref={`/alerts?country=${countryDef.code}`}
+        isPreviewSampleFallback={jobsRes.isPreviewSampleFallback}
+      />
+    ) : (
+      <div class="shell page-shell">
+        <section class="surface-card" data-state="missing">
+          <span class="page-eyebrow">HTTP 404 · Not found</span>
+          <h1 class="page-title">Country shortlist not found</h1>
+          <p class="page-lead">
+            Try choosing your country directly in our verified remote search filter.
+          </p>
+          <div>
+            <a href="/jobs" class="btn-quiet-inline">
+              Search by country in /jobs
+            </a>
+          </div>
+        </section>
+      </div>
+    )
+  }
+</Base>

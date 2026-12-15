@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-04",
+  "expected": "suspicious",
+  "category": "advance_fee",
+  "input": {
+    "title": "Remote Administrative Assistant",
+    "companyName": "Apex Global Staffing",
+    "companyDomain": "apexglobalstaffing.example",
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "locationText": "Remote",
+    "salaryText": "$65,000/year",
+    "applyHost": "apexglobalstaffing.example",
+    "sourceKind": "manual",
+    "descriptionText": "Process client invoices from home with flexible hours. Selected candidates must pay a refundable $95 onboarding and background check fee prior to starting."
+  }
+}

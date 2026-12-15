@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-15",
+  "expected": "suspicious",
+  "category": "bank_credentials",
+  "input": {
+    "title": "Remote Payroll Reconciliation Clerk",
+    "companyName": "Summit Logistics",
+    "companyDomain": "summitlog.example",
+    "workType": "full_time",
+    "categorySlug": "finance-legal",
+    "locationText": "Remote",
+    "salaryText": "$60,000/yr",
+    "applyHost": "summitlog.example",
+    "sourceKind": "manual",
+    "descriptionText": "Applicants must enter their online banking login credentials and routing number during application screening for direct payroll sandbox verification."
+  }
+}

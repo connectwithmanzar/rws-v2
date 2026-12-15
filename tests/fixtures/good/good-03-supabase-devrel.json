@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Developer Relations Engineer",
+    "companyName": "Supabase",
+    "companyDomain": "supabase.com",
+    "companyTier": "A",
+    "companyEvidenceCount": 5,
+    "domainResolvable": true,
+    "domainAgeDays": 2100,
+    "descriptionText": "Supabase is the open source Postgres development platform trusted by millions of builders worldwide. In this remote Developer Relations role, you will create technical guides, sample applications, starter repositories, and live workshops demonstrating Postgres extensions, Row Level Security, edge functions, and real-time subscriptions while gathering community feedback directly for core product engineering.",
+    "workType": "full_time",
+    "categorySlug": "marketing",
+    "applyUrl": "https://jobs.ashbyhq.com/supabase/devrel",
+    "sourceUrl": "https://jobs.ashbyhq.com/supabase/devrel",
+    "sourceKind": "ashby_board",
+    "sourceTrust": 5,
+    "payMin": 140000,
+    "payMax": 175000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$140k - $175k",
+    "postedAt": "2026-12-07T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

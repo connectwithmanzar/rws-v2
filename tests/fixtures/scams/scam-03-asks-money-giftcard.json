@@ -1,0 +1,28 @@
+{
+  "expectedReason": "asks_money",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Shipping Coordinator",
+    "companyName": "Harbor Freight Dispatch",
+    "companyDomain": "harbordispatch.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 400,
+    "descriptionText": "Work from home managing parcel manifests and coordinating vendor schedules across North America. Selected hires are required to purchase a starter kit and proprietary scanner license using an Apple or Steam gift card prior to shipping hardware.",
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "applyUrl": "https://harbordispatch.example/apply",
+    "sourceUrl": "https://harbordispatch.example/jobs/1",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 60000,
+    "payMax": 70000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$60k-$70k",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

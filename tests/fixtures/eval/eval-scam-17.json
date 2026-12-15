@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-17",
+  "expected": "suspicious",
+  "category": "shortener_vague",
+  "input": {
+    "title": "Work From Home Immediate Start",
+    "companyName": "Unknown Recruiter",
+    "companyDomain": null,
+    "workType": "freelance",
+    "categorySlug": "other",
+    "locationText": "Anywhere",
+    "salaryText": "$500/day",
+    "applyHost": "tinyurl.com",
+    "sourceKind": "manual",
+    "descriptionText": "Start right now! Limited spots left today! Click our shortened referral link and connect on WhatsApp for confidential easy cash work."
+  }
+}

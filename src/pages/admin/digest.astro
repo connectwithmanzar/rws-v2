@@ -1,0 +1,85 @@
+---
+import '../../styles/admin.css';
+import Base from '../../layouts/Base.astro';
+import AdminBannerStrip from '../../components/admin/AdminBannerStrip.astro';
+import { AdminDigestView } from '../../components/admin/AdminDigestView';
+import type { ViewStateOverride } from '../../components/admin/AdminWorkspace';
+import { renderWeeklyDigestEmail } from '../../../emails/WeeklyDigest';
+import { loadAdminDigestIssues } from '../../lib/alerts/service';
+import { loadCalibrationReport } from '../../lib/admin/service';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+import { resolveSiteOrigin } from '../../lib/seo/sitemap';
+
+const adminAuth = Astro.locals.adminAuth;
+if (!adminAuth) {
+  return new Response('403 Forbidden', { status: 403 });
+}
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = resolveSiteOrigin(rawEnv, Astro.url);
+const isPreview = rawEnv.WORKER_ENV === 'preview';
+const rawState = isPreview ? Astro.url.searchParams.get('state') : null;
+const stateOverride: ViewStateOverride =
+  rawState === 'loading' ||
+  rawState === 'empty' ||
+  rawState === 'error' ||
+  rawState === 'long' ||
+  rawState === 'success'
+    ? rawState
+    : null;
+
+const [calibrationReport, digestData] = await Promise.all([
+  loadCalibrationReport(rawEnv),
+  loadAdminDigestIssues(siteOrigin, rawEnv),
+]);
+
+const initialPreviews: Record<string, string> = {};
+for (const issue of digestData.issues) {
+  initialPreviews[issue.id] = renderWeeklyDigestEmail({
+    subject: issue.subject,
+    weekStart: issue.weekStart,
+    intro: issue.intro ?? '',
+    roles: issue.roles,
+    siteUrl: siteOrigin,
+  }).html;
+}
+---
+
+<Base
+  title="Weekly Digest Preview — Admin — RWS v2"
+  description="Review, edit, and approve the Thursday weekly digest before broadcast."
+  noindex={true}
+  zone="admin"
+>
+  <div class="shell admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="admin-header__eyebrow">RWS Operations · Weekly Email Digest</p>
+        <h1 class="admin-header__title">Digest Review &amp; Approval</h1>
+      </div>
+      <div class="admin-header__meta">
+        <a href="/admin">Vetting</a>
+        <span>·</span>
+        <a href="/admin/calibration">Calibration</a>
+        <span>·</span>
+        <a href="/admin/drafts">Channel drafts</a>
+      </div>
+    </header>
+
+    <AdminBannerStrip
+      showMockBanner={adminAuth.showMockBanner}
+      turnstileKeysAreTest={adminAuth.turnstileKeysAreTest}
+      usingPreviewMockDb={calibrationReport.usingPreviewMockDb || digestData.usingPreviewMockDb}
+      calibration={calibrationReport.calibration}
+      autoApproveEnabled={calibrationReport.autoApproveEnabled}
+    />
+
+    <AdminDigestView
+      client:load
+      initialIssues={digestData.issues}
+      initialPreviews={initialPreviews}
+      csrfToken={Astro.locals.csrfToken ?? ''}
+      stateOverride={stateOverride}
+    />
+  </div>
+</Base>

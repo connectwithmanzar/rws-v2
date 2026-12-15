@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-20",
+  "expected": "legit",
+  "category": "legit_research",
+  "input": {
+    "title": "Paid Developer Usability Study Participant",
+    "companyName": "UX Panel Collective",
+    "companyDomain": "uxpanel.example",
+    "workType": "freelance",
+    "categorySlug": "research-participant",
+    "locationText": "Remote",
+    "salaryText": "$150 per 60-min session",
+    "applyHost": "uxpanel.example",
+    "sourceKind": "manual",
+    "descriptionText": "Participate in 60-minute moderated remote usability sessions testing Postgres developer CLI tools; paid via transparent digital invoice after session."
+  }
+}

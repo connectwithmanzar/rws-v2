@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Part-Time Editorial Copy Editor",
+    "companyName": "Fieldnote Publishing",
+    "companyDomain": "fieldnote.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 950,
+    "descriptionText": "Review long-form engineering case studies, developer newsletters, and benchmark reports for clarity, active voice, factual consistency, and Chicago style formatting. Approximately 15 hours per week on an asynchronous schedule collaborating directly with technical authors and managing editors across distributed regions.",
+    "workType": "part_time",
+    "categorySlug": "writing-content",
+    "applyUrl": "https://fieldnote.example/apply/copy-editor",
+    "sourceUrl": "https://fieldnote.example/careers/copy-editor",
+    "sourceKind": "remoteok_api",
+    "sourceTrust": 3,
+    "payMin": 1200,
+    "payMax": 1500,
+    "currency": "USD",
+    "payPeriod": "week",
+    "salaryText": "$1,200 - $1,500/week",
+    "postedAt": "2026-12-09T07:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}
