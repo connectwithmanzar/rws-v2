@@ -63,10 +63,6 @@
   /* NEW supporting colours: illustration and decoration only, never body text
      (except indigo, which carries white text at 9.66:1) */
   --brand-vermillion: #e4572e;
-  --char-facet-2: #f07a55;
-  --char-facet-3: #c8441f;
-  --char-facet-4: #ee6a42;
-  --char-facet-5: #b83b1a;
   --brand-mustard: #f5c04a;
   --brand-mustard-shadow: #c99522;
   --brand-sakura: #f4b6c2;

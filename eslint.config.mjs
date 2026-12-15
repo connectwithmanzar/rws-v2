@@ -16,6 +16,7 @@ export default defineConfig(
       'playwright-report/**',
       'test-results/**',
       'qa/**',
+      'docs/**',
       'db/tests/schema-smoke.test.mjs',
     ],
   },
