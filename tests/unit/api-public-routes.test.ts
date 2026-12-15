@@ -1,12 +1,10 @@
 import type { APIContext } from 'astro';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { POST as referralsUpdatePostForGoTest } from '../../src/pages/api/admin/referrals/update';
 import { GET as jobsGet } from '../../src/pages/api/jobs';
 import { GET as matchIndexGet } from '../../src/pages/api/match-index.json';
 import { POST as reportPost } from '../../src/pages/api/report';
 import { POST as subscribePost } from '../../src/pages/api/subscribe';
 import { GET as goJobGet } from '../../src/pages/go/[id]';
-import { GET as goRefGet } from '../../src/pages/go/ref/[id]';
 
 const ORIGIN = 'https://rws.workers.dev';
 
@@ -258,7 +256,7 @@ describe('Public API & redirect route handlers', () => {
     expect(okReport.status).toBe(200);
   });
 
-  it('handles /go/[id] and /go/ref/[id] valid redirects and 404 guards', async () => {
+  it('handles /go/[id] valid redirects and 404 guards', async () => {
     const badJobId = await goJobGet(
       makeCtx(new Request(`${ORIGIN}/go/not-uuid`), { id: 'not-uuid' }),
     );
@@ -285,45 +283,5 @@ describe('Public API & redirect route handlers', () => {
     expect(validJobRedirect.status).toBe(302);
     expect(validJobRedirect.headers.get('location')).toMatch(/^https:\/\//);
     expect(validJobRedirect.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
-
-    const badRefId = await goRefGet(makeCtx(new Request(`${ORIGIN}/go/ref/bad`), { id: 'bad' }));
-    expect(badRefId.status).toBe(404);
-
-    // OnFrontiers referral ID must NEVER redirect
-    const onFrontiersRef = await goRefGet(
-      makeCtx(new Request(`${ORIGIN}/go/ref/50000000-0000-4000-8000-000000000007`), {
-        id: '50000000-0000-4000-8000-000000000007',
-      }),
-    );
-    expect(onFrontiersRef.status).toBe(404);
-
-    // Published Turing referral redirects cleanly once published in preview store
-    const turingId = '50000000-0000-4000-8000-000000000001';
-    const ctx = makeCtx(
-      new Request(`${ORIGIN}/api/admin/referrals/update`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
-        body: JSON.stringify({
-          programId: turingId,
-          needsRecheck: false,
-          termsCheckedAt: '2026-12-11',
-          publicPostingAllowed: true,
-          status: 'published',
-        }),
-      }),
-    );
-    ctx.locals.adminAuth = {
-      actor: 'admin@example.invalid',
-      mode: 'preview-mock',
-      showMockBanner: true,
-      turnstileKeysAreTest: true,
-    };
-    await referralsUpdatePostForGoTest(ctx);
-
-    const validRefRedirect = await goRefGet(
-      makeCtx(new Request(`${ORIGIN}/go/ref/${turingId}?ch=web`), { id: turingId }),
-    );
-    expect(validRefRedirect.status).toBe(302);
-    expect(validRefRedirect.headers.get('location')).toMatch(/^https:\/\//);
   });
 });

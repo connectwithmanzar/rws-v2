@@ -15,7 +15,7 @@ test.describe('Chunk 8 /jobs search, filters, /api/jobs, and /go/[id]', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const navLinks = page.locator('.site-nav__link');
     const navCount = await navLinks.count();
-    expect(navCount).toBe(5);
+    expect(navCount).toBe(4);
     const firstBox = await navLinks.first().boundingBox();
     expect(firstBox).not.toBeNull();
     for (let i = 1; i < navCount; i++) {

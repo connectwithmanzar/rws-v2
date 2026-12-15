@@ -116,7 +116,6 @@ function createInitialPreviewAlertsState(): PreviewAlertsState {
       '',
       'Explore roles: https://rws.workers.dev/jobs',
       'Private CV & 5-question match (on-device): https://rws.workers.dev/match',
-      'Verified referral programs: https://rws.workers.dev/referral-programs',
     ].join('\n'),
     jobIds: digestRoles.slice(0, 5).map((r) => r.id),
     approvedBy: null,

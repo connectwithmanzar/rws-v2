@@ -8,19 +8,20 @@ async function getAdminCsrf(page: Page): Promise<string> {
   return csrf;
 }
 
-test.describe('Chunk 11 /referral-programs directory, detail page, and /go/ref/[id]', () => {
-  test('renders empty state at launch, publishes 3 programs via /admin, displays disclosures & logs /go/ref clicks', async ({
+test.describe('Chunk 11 referral programmes stay in admin and off the public site', () => {
+  test('publishes 3 programs via /admin and returns 404 for the public directory and click route', async ({
     page,
   }) => {
-    // 1. Launch state (0 published programs) renders honest empty state + alert form
-    await page.goto('/referral-programs');
-    await expect(page.locator('[data-state="empty"]')).toContainText(
-      "We're re-verifying every program's terms. Get alerts when this page goes live.",
-    );
-    await expect(page.locator('form[action="/alerts"] input[name="email"]')).toBeVisible();
-    await shoot(page, 'referrals-empty');
+    for (const route of [
+      '/referral-programs',
+      '/referral-programs/upwork-client',
+      '/go/ref/not-a-uuid',
+    ]) {
+      const hidden = await page.request.get(route, { maxRedirects: 0 });
+      expect(hidden.status(), route).toBe(404);
+    }
 
-    // 2. Navigate to /admin?tab=referrals, verify OnFrontiers cannot be published, and publish 3 test programs
+    // Navigate to /admin?tab=referrals, verify OnFrontiers cannot be published, and publish 3 test programs
     await page.goto('/admin?tab=referrals');
     await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
     const adminOrigin = new URL(page.url()).origin;
@@ -93,80 +94,33 @@ test.describe('Chunk 11 /referral-programs directory, detail page, and /go/ref/[
     }
 
     try {
-      // 3. Reload /referral-programs and verify all 3 programs appear grouped, dated, and disclosed
-      await page.goto('/referral-programs');
-      await expect(page.locator('[data-group-kind="worker"]')).toContainText('BairesDev');
-      await expect(page.locator('[data-group-kind="client"]')).toContainText('Upwork');
-      await expect(page.locator('[data-group-kind="recruiter"]')).toContainText('Paraform');
-      await expect(page.locator('body')).not.toContainText('OnFrontiers');
-
-      await expect(page.locator('[data-program-slug="bairesdev"]')).toContainText(
-        'Checked on 11 Dec 2026',
-      );
-      await expect(page.locator('[data-program-slug="bairesdev"]')).toContainText(
-        '$1,000 per successful referral',
-      );
-      await expect(page.locator('[data-program-slug="upwork-client"]')).toContainText(
-        'RWS may earn a fee if you join through this link, at no cost to you',
-      );
-
-      await shoot(page, 'referrals-published-3');
-
-      // 4. Filters update query params and narrow visible cards
-      await page.getByLabel('Program kind').selectOption('client');
-      await expect(page).toHaveURL(/kind=client/);
-      await expect(page.locator('[data-program-slug="upwork-client"]')).toBeVisible();
-      await expect(page.locator('[data-program-slug="bairesdev"]')).toHaveCount(0);
-      await page.getByRole('button', { name: 'Reset' }).click();
-      await expect(page.locator('[data-program-slug="bairesdev"]')).toBeVisible();
-
-      // 5. Detail page renders verbatim payout, FAQ, disclosure, and OnFrontiers 404s
-      await page.goto('/referral-programs/upwork-client');
-      await expect(page.locator('h1')).toContainText('Upwork');
-      await expect(page.locator('body')).toContainText('Checked on 11 Dec 2026');
-      await expect(page.locator('body')).toContainText(
-        'RWS may earn a fee if you join through this link, at no cost to you',
-      );
-      await expect(page.locator('body')).toContainText('Program FAQ');
-      await shoot(page, 'referrals-detail');
-
-      const onfrontiersDetailRes = await page.request.get('/referral-programs/onfrontiers');
-      expect(onfrontiersDetailRes.status()).toBe(404);
-
-      // 6. Verify /go/ref/[id] returns 302 and logs 1 click each
-      for (const target of [bairesdev!, upwork!, paraform!]) {
-        const goRes = await page.request.get(`/go/ref/${target.id}?ch=web`, {
-          maxRedirects: 0,
-        });
-        expect(goRes.status()).toBe(302);
-        const expectedLocation = target.affiliateUrl ?? target.programUrl;
-        expect(goRes.headers()['location']).toBe(expectedLocation);
-        expect(goRes.headers()['x-robots-tag']).toContain('noindex');
-      }
-
-      const afterClicksRes = await page.request.get('/api/admin/snapshot');
-      const { snapshot: afterSnapshot } = (await afterClicksRes.json()) as {
-        snapshot: {
-          referrals: Array<{ id: string; clickCount?: number }>;
-        };
+      const published = await page.request.get('/api/admin/snapshot');
+      const { snapshot: afterPublish } = (await published.json()) as {
+        snapshot: { referrals: Array<{ slug: string; status: string }> };
       };
-      for (const target of [bairesdev!, upwork!, paraform!]) {
-        const row = afterSnapshot.referrals.find((r) => r.id === target.id);
-        expect(row?.clickCount).toBe(1);
+      for (const slug of ['bairesdev', 'upwork-client', 'paraform-recruiter']) {
+        expect(afterPublish.referrals.find((row) => row.slug === slug)?.status).toBe('published');
+      }
+      expect(afterPublish.referrals.find((row) => row.slug === 'onfrontiers')?.status).not.toBe(
+        'published',
+      );
+
+      for (const route of [
+        '/referral-programs',
+        '/referral-programs/upwork-client',
+        '/referral-programs/onfrontiers',
+        `/go/ref/${bairesdev!.id}`,
+        `/go/ref/${onfrontiers!.id}`,
+      ]) {
+        const hidden = await page.request.get(route, { maxRedirects: 0 });
+        expect(hidden.status(), route).toBe(404);
       }
 
-      // Draft or invalid UUID /go/ref returns 404
-      const draftGoRes = await page.request.get(`/go/ref/${onfrontiers!.id}`, {
-        maxRedirects: 0,
-      });
-      expect(draftGoRes.status()).toBe(404);
-      const badUuidRes = await page.request.get('/go/ref/not-a-uuid', { maxRedirects: 0 });
-      expect(badUuidRes.status()).toBe(404);
-
-      // Landing page renders conditional ReferralTeaser once >= 1 referral program is published
       await page.goto('/');
-      await expect(page.locator('#referral-teaser-heading')).toBeVisible();
-      await expect(page.locator('.referral-teaser-card').first()).toContainText('Quoted payout:');
+      await expect(page.locator('header a[href="/referral-programs"]')).toHaveCount(0);
+      await expect(page.locator('footer a[href="/referral-programs"]')).toHaveCount(0);
+      await expect(page.locator('a[href^="/go/ref/"]')).toHaveCount(0);
+      await shoot(page, 'referrals-public-hidden');
     } finally {
       // Restore draft status in preview state so subsequent tests start cleanly at 0 published
       for (const target of [bairesdev!, upwork!, paraform!]) {
@@ -186,13 +140,19 @@ test.describe('Chunk 11 /referral-programs directory, detail page, and /go/ref/[
     }
   });
 
-  test('renders all 5 UI states cleanly at 1440 and 390 without axe or console errors', async ({
-    page,
-  }) => {
-    for (const state of ['loading', 'empty', 'error', 'long', 'success'] as const) {
-      await page.goto(`/referral-programs?state=${state}`);
-      await expect(page.locator(`[data-state="${state}"]`)).toBeVisible();
-      await shoot(page, `referrals-state-${state}`);
+  test('public referral URLs stay 404 at 1440 and 390', async ({ page }) => {
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      for (const route of [
+        '/referral-programs',
+        '/referral-programs/upwork-client?state=success',
+      ]) {
+        const hidden = await page.request.get(route, { maxRedirects: 0 });
+        expect(hidden.status(), `${route} @ ${viewport.width}`).toBe(404);
+      }
     }
   });
 });

@@ -10,7 +10,6 @@ test.describe('Chunk 14 — Security headers, CORS, error boundary, dead-letter 
       '/jobs',
       '/match',
       '/alerts',
-      '/referral-programs',
       '/how-we-vet',
       '/report',
       '/admin',
@@ -49,6 +48,15 @@ test.describe('Chunk 14 — Security headers, CORS, error boundary, dead-letter 
         expect(headers['x-robots-tag']).toBe('noindex, nofollow');
         expect(headers['cache-control']).toBe('private, no-store');
       }
+    }
+
+    for (const route of [
+      '/referral-programs',
+      '/referral-programs/upwork-client',
+      '/go/ref/not-a-uuid',
+    ]) {
+      const hidden = await request.get(route);
+      expect(hidden.status(), `Expected 404 on ${route}`).toBe(404);
     }
   });
 

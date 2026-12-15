@@ -86,6 +86,10 @@ test.describe('Chunk 9 Role pages, Company pages, Programmatic SEO, Sitemap, Leg
     expect(sitemapIndexXml).toContain('/sitemap-jobs.xml');
     expect(sitemapIndexXml).not.toContain('/sitemap-collections.xml');
 
+    const pagesMap = await (await page.request.get('/sitemap-pages.xml')).text();
+    expect(pagesMap).toContain('/how-we-vet');
+    expect(pagesMap).not.toContain('/referral-programs');
+
     const jobsMap = await (await page.request.get('/sitemap-jobs.xml')).text();
     expect(jobsMap).toContain('/jobs/staff-distributed-systems-engineer-sample');
     expect(jobsMap).not.toContain('expired-frontend-platform-engineer-sample');

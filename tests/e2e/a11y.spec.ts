@@ -9,8 +9,6 @@ const ALL_PAGES = [
   { name: 'a11y-company', url: '/companies/sample-co-1' },
   { name: 'a11y-programmatic-category', url: '/remote-jobs/software-engineering' },
   { name: 'a11y-match', url: '/match' },
-  { name: 'a11y-referrals', url: '/referral-programs' },
-  { name: 'a11y-referral-detail', url: '/referral-programs/upwork-client?state=success' },
   { name: 'a11y-alerts', url: '/alerts' },
   { name: 'a11y-how-we-vet', url: '/how-we-vet' },
   { name: 'a11y-how-we-make-money', url: '/how-we-make-money' },

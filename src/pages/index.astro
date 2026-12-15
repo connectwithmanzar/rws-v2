@@ -5,7 +5,6 @@ import HoursRulerShowcase from '../components/marketing/HoursRulerShowcase.astro
 import LatestRoles from '../components/marketing/LatestRoles.astro';
 import VetSteps from '../components/marketing/VetSteps.astro';
 import AiTrainingLane from '../components/marketing/AiTrainingLane.astro';
-import ReferralTeaser from '../components/marketing/ReferralTeaser.astro';
 import AlertsBlock from '../components/marketing/AlertsBlock.astro';
 import '../styles/pages.css';
 import '../styles/jobs.css';
@@ -86,7 +85,7 @@ const whatsappUrl =
 
 <Base
   title="Remote Work Syndicate — Hand-vetted global remote roles"
-  description="A free, global shortlist of hand-vetted remote roles, transparent AI training pay, and verified referral programs. Search here, apply straight on the original posting."
+  description="A free, global shortlist of hand-vetted remote roles and transparent AI training pay. Search here, apply straight on the original posting."
   canonical={canonicalUrl}
   zone="marketing"
   jsonLd={[buildWebSiteSchema(siteOrigin)]}
@@ -108,8 +107,6 @@ const whatsappUrl =
   <VetSteps />
 
   <AiTrainingLane roles={effectiveSnapshot.aiTrainingRoles} />
-
-  <ReferralTeaser programs={effectiveSnapshot.publishedReferrals} />
 
   <AlertsBlock
     consentVersion={consentVersion}

@@ -310,7 +310,9 @@ describe('Jobs filters, service, referrals sort, match pay/profile/score, and SE
     expect(
       renderSitemapIndex([{ loc: `${origin}/sitemap-jobs.xml`, lastmod: '2026-12-11T00:00:00Z' }]),
     ).toContain('sitemapindex');
-    expect(renderUrlSet(getCoreStaticUrls(origin))).toContain('urlset');
+    const pagesXml = renderUrlSet(getCoreStaticUrls(origin));
+    expect(pagesXml).toContain('urlset');
+    expect(pagesXml).not.toContain('/referral-programs');
     expect((await collectJobSitemapUrls(origin, { WORKER_ENV: 'preview' })).length).toBeGreaterThan(
       0,
     );
@@ -319,5 +321,6 @@ describe('Jobs filters, service, referrals sort, match pay/profile/score, and SE
     ).toBeGreaterThan(0);
     const collectionUrls = await collectCollectionSitemapUrls(origin, { WORKER_ENV: 'preview' });
     expect(Array.isArray(collectionUrls)).toBe(true);
+    expect(collectionUrls.some((entry) => entry.loc.includes('/referral-programs'))).toBe(false);
   });
 });

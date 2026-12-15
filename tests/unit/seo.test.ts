@@ -266,6 +266,7 @@ describe('Chunk 9 SEO guards & structured data', () => {
         } as Parameters<typeof sitemapCollectionsGet>[0])
       ).text();
       expect(collectionsXml).not.toContain('operations-admin');
+      expect(collectionsXml).not.toContain('/referral-programs');
 
       const robotsRes = await robotsTxtGet({
         url: new URL('https://rws.example/robots.txt'),

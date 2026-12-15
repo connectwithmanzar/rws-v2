@@ -42,8 +42,7 @@ export function buildMeridianOgSvg(opts: OgSvgOptions): string {
   const titleLines = wrapTitleLines(opts.title || 'Remote Work Syndicate');
   const subtitle = escapeXml(
     (
-      opts.subtitle ??
-      'Free global shortlist of vetted remote roles and verified referral programs. No accounts, no pay-to-rank.'
+      opts.subtitle ?? 'Free global shortlist of vetted remote roles. No accounts, no pay-to-rank.'
     ).slice(0, 120),
   );
 

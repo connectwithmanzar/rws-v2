@@ -1,7 +1,6 @@
 import type { RawEnvMap } from '../../env';
 import { JobFiltersSchema } from '../../schemas/jobs';
 import { loadPublicCategories, loadPublicCompanies, loadPublicJobs } from '../jobs/service';
-import { loadPublishedReferralPrograms } from '../referrals/service';
 import { getProgrammaticIntro } from './intros';
 import { COUNTRY_SEO_LIST, WORK_TYPE_SEO_DEFS, isProgrammaticPageIndexable } from './programmatic';
 import { normalizeSiteUrl } from './schema';
@@ -73,7 +72,6 @@ export function getCoreStaticUrls(siteOrigin: string): SitemapUrlEntry[] {
   const paths = [
     '/',
     '/jobs',
-    '/referral-programs',
     '/match',
     '/alerts',
     '/how-we-vet',
@@ -163,14 +161,6 @@ export async function collectCollectionSitemapUrls(
         urls.push({ loc: `${siteOrigin}/remote-jobs-for/${c.slug}` });
       }
     }
-  }
-
-  const referrals = await loadPublishedReferralPrograms(rawEnv);
-  for (const program of referrals.programs) {
-    urls.push({
-      loc: `${siteOrigin}/referral-programs/${program.slug}`,
-      lastmod: toIsoDate(program.termsCheckedAt ?? program.updatedAt),
-    });
   }
 
   return urls;

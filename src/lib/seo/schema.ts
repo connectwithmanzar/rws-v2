@@ -22,7 +22,7 @@ export function buildOrganizationSchema(siteUrl: string): Record<string, unknown
     url: `${base}/`,
     logo: `${base}/og-default.png`,
     description:
-      'A free, global shortlist of hand-vetted remote roles and verified referral programs. No user accounts and no pay-to-rank.',
+      'A free, global shortlist of hand-vetted remote roles. No user accounts and no pay-to-rank.',
   };
 }
 
