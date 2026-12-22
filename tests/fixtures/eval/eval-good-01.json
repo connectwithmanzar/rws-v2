@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-01",
+  "expected": "legit",
+  "category": "legit_ats",
+  "input": {
+    "title": "Senior Backend Engineer",
+    "companyName": "Neon",
+    "companyDomain": "neon.tech",
+    "workType": "full_time",
+    "categorySlug": "software-engineering",
+    "locationText": "Remote (EU / Americas)",
+    "salaryText": "$180,000 - $220,000",
+    "applyHost": "jobs.lever.co",
+    "sourceKind": "lever_board",
+    "descriptionText": "Build and scale serverless Postgres storage engines and Rust control-plane services in an all-remote engineering team across Europe and North America."
+  }
+}

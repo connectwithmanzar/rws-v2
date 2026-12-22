@@ -1,0 +1,28 @@
+{
+  "expectedReason": "asks_money",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Data Entry Clerk",
+    "companyName": "Apex Global Staffing",
+    "companyDomain": "apexglobalstaffing.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 420,
+    "descriptionText": "Join our fast-growing administrative team working flexibly from home processing client invoices and spreadsheets. You will set your own schedule with competitive weekly compensation. Before beginning onboarding, all selected applicants must pay a refundable $95 registration fee to cover background check and training portal setup costs.",
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "applyUrl": "https://apexglobalstaffing.example/apply/data-clerk",
+    "sourceUrl": "https://apexglobalstaffing.example/jobs/data-clerk",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 55000,
+    "payMax": 65000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$55,000 - $65,000",
+    "postedAt": "2026-12-08T12:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

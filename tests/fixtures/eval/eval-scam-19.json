@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-19",
+  "expected": "suspicious",
+  "category": "unverified_freemail",
+  "input": {
+    "title": "Remote Data Entry Lead",
+    "companyName": "Global Tech Enterprises",
+    "companyDomain": null,
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "locationText": "Worldwide",
+    "salaryText": "$85/hr",
+    "applyHost": "forms.gle",
+    "sourceKind": "manual",
+    "descriptionText": "No resume needed. Fill out the external Google form with your home address, date of birth, and personal banking information and wait for a text message."
+  }
+}

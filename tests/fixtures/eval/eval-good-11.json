@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-11",
+  "expected": "legit",
+  "category": "legit_ats",
+  "input": {
+    "title": "Senior Product Manager, Edge Runtime",
+    "companyName": "Vercel",
+    "companyDomain": "vercel.com",
+    "workType": "full_time",
+    "categorySlug": "product",
+    "locationText": "Remote Americas / Europe",
+    "salaryText": "$180,000 - $215,000",
+    "applyHost": "job-boards.greenhouse.io",
+    "sourceKind": "greenhouse_board",
+    "descriptionText": "Lead developer platform strategy for edge caching, middleware primitives, and build telemetry in partnership with distributed engineering squads."
+  }
+}

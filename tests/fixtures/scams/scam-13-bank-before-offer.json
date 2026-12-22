@@ -1,0 +1,28 @@
+{
+  "expectedReason": "id_or_bank_before_offer",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Accounts Payable Assistant",
+    "companyName": "Summit Logistics LLC",
+    "companyDomain": "summitlogistics.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 400,
+    "descriptionText": "Manage daily vendor disbursements and ledger updates from home. Prior to receiving a formal offer letter, applicants are required to submit their bank routing number and online banking verification credentials to set up direct payroll testing.",
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "applyUrl": "https://summitlogistics.example/apply/ap",
+    "sourceUrl": "https://summitlogistics.example/jobs/ap",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 55000,
+    "payMax": 65000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$55k-$65k",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

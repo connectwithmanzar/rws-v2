@@ -1,0 +1,13 @@
+Lukas Weber
+Berlin, Germany
+Technical Support Specialist
+
+SUMMARY
+Remote customer support engineer specializing in API debugging, Zendesk operations, and async documentation. Available part-time up to 24 hours/week.
+
+SKILLS
+Customer Support, Technical Support, API Debugging, SQL, Technical Writing, Zendesk, Intercom, Chrome DevTools
+
+EXPERIENCE
+CloudOps EU — Tier 2 Support Engineer (Part-time)
+- Reproduced REST API and webhook issues, wrote SQL diagnostic queries, and maintained knowledge base guides.

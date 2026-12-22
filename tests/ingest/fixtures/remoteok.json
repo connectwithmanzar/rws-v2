@@ -1,0 +1,32 @@
+[
+  {
+    "legal": "Remote OK API Terms: link back to Remote OK with visible mention; no logo.",
+    "last_updated": 1797000000
+  },
+  {
+    "id": "88001",
+    "slug": "remote-senior-support-engineer-acme",
+    "position": "Senior Support Engineer",
+    "company": "Acme Cloud",
+    "company_logo": "https://remoteok.com/assets/acme-logo.png",
+    "location": "EMEA, Americas",
+    "tags": ["Support", "SQL", "Linux"],
+    "url": "https://remoteok.com/remote-jobs/remote-senior-support-engineer-acme-88001",
+    "apply_url": "https://acmecloud.example/careers/support-88001",
+    "date": "2026-12-10T12:00:00+00:00",
+    "salary_min": 85000,
+    "salary_max": 105000,
+    "description": "<p>Async technical support role across EMEA and North America.</p>"
+  },
+  {
+    "id": "88002",
+    "slug": "hybrid-office-coordinator",
+    "position": "Office Coordinator",
+    "company": "Hybrid Corp",
+    "location": "Hybrid - London",
+    "tags": ["Operations"],
+    "url": "https://remoteok.com/remote-jobs/hybrid-office-coordinator-88002",
+    "date": "2026-12-11T10:00:00+00:00",
+    "description": "<p>Hybrid 3 days in London office.</p>"
+  }
+]

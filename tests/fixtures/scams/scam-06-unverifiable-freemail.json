@@ -1,0 +1,28 @@
+{
+  "expectedReason": "unverifiable_company",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Marketing Assistant",
+    "companyName": "BrightPeak Media",
+    "companyDomain": null,
+    "companyTier": "C",
+    "companyEvidenceCount": 1,
+    "domainResolvable": true,
+    "domainAgeDays": null,
+    "descriptionText": "Assist our creative director with scheduling social posts, reviewing campaign copy, organizing media spreadsheets, and tracking referral partner performance across international time zones. Send your CV directly to brightpeak.hr.recruiting@gmail.com to schedule an introductory chat.",
+    "workType": "full_time",
+    "categorySlug": "marketing",
+    "applyUrl": "https://remotive.com/remote-jobs/marketing/12345",
+    "sourceUrl": "https://remotive.com/remote-jobs/marketing/12345",
+    "sourceKind": "remotive_api",
+    "sourceTrust": 3,
+    "payMin": 50000,
+    "payMax": 60000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$50,000 - $60,000",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

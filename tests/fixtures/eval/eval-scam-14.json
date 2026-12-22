@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-14",
+  "expected": "suspicious",
+  "category": "unrealistic_pay",
+  "input": {
+    "title": "Beginner Email Typing Clerk",
+    "companyName": "NovaWealth Staffing",
+    "companyDomain": null,
+    "workType": "part_time",
+    "categorySlug": "customer-support",
+    "locationText": "Anywhere",
+    "salaryText": "up to $260,000/yr",
+    "applyHost": "bit.ly",
+    "sourceKind": "manual",
+    "descriptionText": "Urgent hiring today! Zero experience needed to copy short template emails from home earning up to $260,000 annually with only 1 hour per day."
+  }
+}

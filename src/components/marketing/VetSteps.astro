@@ -1,0 +1,46 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Deterministic screen first',
+    body: 'Every feed item passes a rules check for real hiring domains, RDAP/DNS ownership, live HTTP apply links, and scam/MLM red flags before any human reads it.',
+  },
+  {
+    num: '02',
+    title: 'Pay & scope stay honest',
+    body: 'Part-time, freelance, and AI training listings must state a real pay figure or range in the posting. Unpaid trials and commission-only pitches are dropped.',
+  },
+  {
+    num: '03',
+    title: 'Human sign-off & 2-report takedown',
+    body: 'Our review queue verifies source attribution and location rules. Two credible user reports unpublish any listing automatically until re-checked.',
+  },
+] as const;
+---
+
+<section class="marketing-section" aria-labelledby="vet-steps-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <span class="section-kicker">Editorial standard</span>
+        <h2 id="vet-steps-heading" class="section-heading">How we vet every listing</h2>
+        <p class="section-sub">
+          Zero pay-to-rank slots, zero scraping noise, and every check documented in plain English.
+        </p>
+      </div>
+      <a href="/how-we-vet" class="section-action-link">Read full vetting rules</a>
+    </div>
+
+    <div class="vet-steps-grid">
+      {
+        steps.map((step) => (
+          <article class="vet-step-card">
+            <span class="vet-step-card__num tabular">{step.num}</span>
+            <h3 class="vet-step-card__title">{step.title}</h3>
+            <p class="vet-step-card__body">{step.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

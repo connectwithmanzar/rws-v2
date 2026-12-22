@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-07",
+  "expected": "suspicious",
+  "category": "pii_harvesting",
+  "input": {
+    "title": "Remote HR Onboarding Coordinator",
+    "companyName": "Aegis Verification",
+    "companyDomain": "aegisverify.example",
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "locationText": "Remote",
+    "salaryText": "$78,000/yr",
+    "applyHost": "aegisverify.example",
+    "sourceKind": "manual",
+    "descriptionText": "Before any interview is scheduled, every applicant must upload front-and-back photos of their passport, SSN, mother's maiden name, and bank routing details."
+  }
+}

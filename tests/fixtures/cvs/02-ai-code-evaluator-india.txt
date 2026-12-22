@@ -1,0 +1,14 @@
+Ananya Rao
+Bengaluru, India
+AI Code Evaluation & Python Specialist
+
+SUMMARY
+Senior software developer focused on part-time LLM evaluation, coding benchmarks, and RLHF rubric grading. Available 20 hours/week.
+
+SKILLS
+Python, TypeScript, SQL, Code Review, LLM Evaluation, RLHF, Prompt Engineering, Rubric Grading, Pytest, Git
+
+EXPERIENCE
+Independent AI Trainer (Part-time, 20 hrs/week)
+- Authored multi-turn Python and TypeScript debugging tasks for model alignment.
+Expected rate: $50/hour

@@ -1,0 +1,28 @@
+{
+  "expectedReason": "dead_link",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Product Designer",
+    "companyName": "Kiteworks Studio",
+    "companyDomain": "kiteworks.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 500,
+    "descriptionText": "Lead end-to-end UX design across our web collaboration tools, partnering closely with product managers and front-end engineers to ship accessible design system components.",
+    "workType": "full_time",
+    "categorySlug": "design",
+    "applyUrl": "https://kiteworks.example/careers/missing-404",
+    "sourceUrl": "https://kiteworks.example/careers/missing-404",
+    "sourceKind": "remotive_api",
+    "sourceTrust": 3,
+    "payMin": 115000,
+    "payMax": 135000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$115k-$135k",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "dead",
+    "duplicateAcrossCompanies": false
+  }
+}

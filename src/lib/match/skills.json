@@ -1,0 +1,4226 @@
+[
+  {
+    "canonical": "TypeScript",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["ts"]
+  },
+  {
+    "canonical": "JavaScript",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["js", "ecmascript", "es6"]
+  },
+  {
+    "canonical": "Python",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["python3"]
+  },
+  {
+    "canonical": "Go",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["golang"]
+  },
+  {
+    "canonical": "Rust",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["rustlang"]
+  },
+  {
+    "canonical": "Java",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["jvm"]
+  },
+  {
+    "canonical": "C++",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["cpp"]
+  },
+  {
+    "canonical": "C#",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["csharp", "c sharp"]
+  },
+  {
+    "canonical": "Ruby",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "PHP",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Swift",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["swiftui"]
+  },
+  {
+    "canonical": "Kotlin",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Scala",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Elixir",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["phoenix framework"]
+  },
+  {
+    "canonical": "Clojure",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Dart",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "C Language",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["c programming", "ansi c"]
+  },
+  {
+    "canonical": "Shell Scripting",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["bash", "zsh", "shell"]
+  },
+  {
+    "canonical": "HTML",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["html5", "semantic html"]
+  },
+  {
+    "canonical": "CSS",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["css3", "stylesheets"]
+  },
+  {
+    "canonical": "React",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["reactjs", "react.js"]
+  },
+  {
+    "canonical": "Next.js",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["nextjs"]
+  },
+  {
+    "canonical": "Astro",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["astro.build"]
+  },
+  {
+    "canonical": "Vue.js",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["vue", "vuejs", "nuxt", "nuxt.js"]
+  },
+  {
+    "canonical": "Svelte",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["sveltekit"]
+  },
+  {
+    "canonical": "Angular",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["angularjs"]
+  },
+  {
+    "canonical": "SolidJS",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["solid.js"]
+  },
+  {
+    "canonical": "Remix",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["react router"]
+  },
+  {
+    "canonical": "Node.js",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["nodejs", "node"]
+  },
+  {
+    "canonical": "Deno",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Bun",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["bunjs"]
+  },
+  {
+    "canonical": "Express.js",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["express"]
+  },
+  {
+    "canonical": "Fastify",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "NestJS",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Django",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Flask",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "FastAPI",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Ruby on Rails",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["rails", "ror"]
+  },
+  {
+    "canonical": "Laravel",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Spring Boot",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["spring"]
+  },
+  {
+    "canonical": ".NET",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["dotnet", "asp.net"]
+  },
+  {
+    "canonical": "GraphQL",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["apollo graphql", "relay"]
+  },
+  {
+    "canonical": "REST API",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["restful api", "rest apis", "api design"]
+  },
+  {
+    "canonical": "gRPC",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["protobuf"]
+  },
+  {
+    "canonical": "tRPC",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "WebSockets",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["websocket", "realtime"]
+  },
+  {
+    "canonical": "PostgreSQL",
+    "category": "software-engineering",
+    "weight": 1.5,
+    "aliases": ["postgres", "psql"]
+  },
+  {
+    "canonical": "MySQL",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["mariadb"]
+  },
+  {
+    "canonical": "SQLite",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["libsql", "turso"]
+  },
+  {
+    "canonical": "MongoDB",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["mongoose"]
+  },
+  {
+    "canonical": "Redis",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["valkey"]
+  },
+  {
+    "canonical": "Elasticsearch",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["opensearch"]
+  },
+  {
+    "canonical": "DynamoDB",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Cassandra",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "ClickHouse",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Supabase",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Neon Postgres",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["neon"]
+  },
+  {
+    "canonical": "Drizzle ORM",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["drizzle"]
+  },
+  {
+    "canonical": "Prisma",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["prisma orm"]
+  },
+  {
+    "canonical": "Docker",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["containers", "dockerfile"]
+  },
+  {
+    "canonical": "Kubernetes",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["k8s", "helm"]
+  },
+  {
+    "canonical": "Terraform",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["opentofu", "iac"]
+  },
+  {
+    "canonical": "Pulumi",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Ansible",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "AWS",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["amazon web services", "ec2", "s3", "lambda"]
+  },
+  {
+    "canonical": "Google Cloud",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["gcp", "cloud run"]
+  },
+  {
+    "canonical": "Azure",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["microsoft azure"]
+  },
+  {
+    "canonical": "Cloudflare Workers",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["cloudflare", "wrangler", "workers"]
+  },
+  {
+    "canonical": "Vercel",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Linux",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["ubuntu", "debian", "unix"]
+  },
+  {
+    "canonical": "Nginx",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Git",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["github", "gitlab"]
+  },
+  {
+    "canonical": "GitHub Actions",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "CI/CD",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["cicd", "continuous integration", "continuous delivery"]
+  },
+  {
+    "canonical": "Playwright",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Cypress",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Vitest",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Jest",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Pytest",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Selenium",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "QA Automation",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["test automation", "qa engineer", "sdet"]
+  },
+  {
+    "canonical": "Manual QA",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["qa testing", "software testing"]
+  },
+  {
+    "canonical": "Accessibility",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["a11y", "wcag", "axe-core"]
+  },
+  {
+    "canonical": "Web Performance",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["core web vitals", "lighthouse"]
+  },
+  {
+    "canonical": "Distributed Systems",
+    "category": "software-engineering",
+    "weight": 1.5,
+    "aliases": ["distributed architecture"]
+  },
+  {
+    "canonical": "Microservices",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Event-Driven Architecture",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["event driven"]
+  },
+  {
+    "canonical": "Apache Kafka",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["kafka"]
+  },
+  {
+    "canonical": "RabbitMQ",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "OAuth",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["oauth2", "oidc", "sso"]
+  },
+  {
+    "canonical": "WebAssembly",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["wasm"]
+  },
+  {
+    "canonical": "Electron",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["tauri"]
+  },
+  {
+    "canonical": "React Native",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["expo"]
+  },
+  {
+    "canonical": "Flutter",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "iOS Development",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["ios engineer", "uikit", "xcode"]
+  },
+  {
+    "canonical": "Android Development",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["android engineer", "jetpack compose"]
+  },
+  {
+    "canonical": "Embedded Systems",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["firmware", "rtos"]
+  },
+  {
+    "canonical": "Solidity",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["smart contracts"]
+  },
+  {
+    "canonical": "Cryptography",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Application Security",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["appsec", "security engineer"]
+  },
+  {
+    "canonical": "Penetration Testing",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["pentesting", "ethical hacking"]
+  },
+  {
+    "canonical": "Site Reliability Engineering",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["sre", "site reliability"]
+  },
+  {
+    "canonical": "Observability",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["opentelemetry", "otel"]
+  },
+  {
+    "canonical": "Prometheus",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["grafana"]
+  },
+  {
+    "canonical": "Datadog",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Sentry",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Backend Engineering",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["backend engineer", "back-end"]
+  },
+  {
+    "canonical": "Frontend Engineering",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["frontend engineer", "front-end"]
+  },
+  {
+    "canonical": "Full-Stack Engineering",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["full-stack", "fullstack", "full stack"]
+  },
+  {
+    "canonical": "Platform Engineering",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["platform engineer"]
+  },
+  {
+    "canonical": "DevOps",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["devops engineer"]
+  },
+  {
+    "canonical": "Systems Programming",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["systems engineer"]
+  },
+  {
+    "canonical": "API Integration",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["webhooks", "sdk"]
+  },
+  {
+    "canonical": "Code Review",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Async Writing",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["async communication", "remote collaboration"]
+  },
+  {
+    "canonical": "Tailwind CSS",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["tailwindcss"]
+  },
+  {
+    "canonical": "Vite",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Webpack",
+    "category": "software-engineering",
+    "weight": 1,
+    "aliases": ["esbuild", "rollup"]
+  },
+  {
+    "canonical": "Zod",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Redux",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["zustand"]
+  },
+  {
+    "canonical": "WebRTC",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "WebGL",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["three.js", "threejs"]
+  },
+  {
+    "canonical": "Canvas API",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["html5 canvas"]
+  },
+  {
+    "canonical": "Browser Extensions",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["chrome extension"]
+  },
+  {
+    "canonical": "Stripe API",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["payment integration"]
+  },
+  {
+    "canonical": "Shopify Development",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["liquid", "shopify"]
+  },
+  {
+    "canonical": "WordPress Engineering",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["wordpress"]
+  },
+  {
+    "canonical": "Database Optimization",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["query optimization", "indexing"]
+  },
+  {
+    "canonical": "Load Testing",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["k6", "locust", "jmeter"]
+  },
+  {
+    "canonical": "Serverless",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["serverless architecture"]
+  },
+  {
+    "canonical": "Edge Computing",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["cdn", "edge workers"]
+  },
+  {
+    "canonical": "Compiler Engineering",
+    "category": "software-engineering",
+    "weight": 1.4,
+    "aliases": ["llvm", "ast"]
+  },
+  {
+    "canonical": "Search Engineering",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["full-text search", "vector search"]
+  },
+  {
+    "canonical": "Developer Experience",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["devex"]
+  },
+  {
+    "canonical": "Solutions Architecture",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["solutions architect"]
+  },
+  {
+    "canonical": "Technical Leadership",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["tech lead", "staff engineer", "principal engineer"]
+  },
+  {
+    "canonical": "Cloud Networking",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["dns", "tls", "tcp/ip", "vpn"]
+  },
+  {
+    "canonical": "Identity & Access Management",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["iam", "rbac"]
+  },
+  {
+    "canonical": "Zero Trust Security",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["zero trust"]
+  },
+  {
+    "canonical": "Vulnerability Management",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["cve", "sast", "dast"]
+  },
+  {
+    "canonical": "Incident Response",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["on-call", "postmortem"]
+  },
+  {
+    "canonical": "Data Structures & Algorithms",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["algorithms"]
+  },
+  {
+    "canonical": "Concurrency",
+    "category": "software-engineering",
+    "weight": 1.3,
+    "aliases": ["multithreading", "async io"]
+  },
+  {
+    "canonical": "Web Scraping",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["playwright scraping", "puppeteer"]
+  },
+  {
+    "canonical": "PDF Generation",
+    "category": "software-engineering",
+    "weight": 1,
+    "aliases": []
+  },
+  {
+    "canonical": "Email Infrastructure",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["smtp", "dkim", "spf"]
+  },
+  {
+    "canonical": "Static Analysis",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["eslint", "typescript compiler"]
+  },
+  {
+    "canonical": "Monorepo Tooling",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["turborepo", "nx", "pnpm"]
+  },
+  {
+    "canonical": "Feature Flags",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["launchdarkly"]
+  },
+  {
+    "canonical": "Localization Engineering",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["i18n", "l10n"]
+  },
+  {
+    "canonical": "Progressive Web Apps",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": ["pwa", "service workers"]
+  },
+  {
+    "canonical": "Caching",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["memcached", "varnish", "http caching"]
+  },
+  {
+    "canonical": "Message Queues",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["sqs", "bullmq", "celery"]
+  },
+  {
+    "canonical": "Infrastructure Monitoring",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["new relic", "pagerduty"]
+  },
+  {
+    "canonical": "Helm",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "ArgoCD",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["gitops"]
+  },
+  {
+    "canonical": "Nix",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["nixos"]
+  },
+  {
+    "canonical": "Lua",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Perl",
+    "category": "software-engineering",
+    "weight": 1,
+    "aliases": []
+  },
+  {
+    "canonical": "Haskell",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Erlang",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Zig",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Objective-C",
+    "category": "software-engineering",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Game Engine Engineering",
+    "category": "software-engineering",
+    "weight": 1.2,
+    "aliases": ["unity", "unreal engine", "godot"]
+  },
+  {
+    "canonical": "RLHF",
+    "category": "ai-training-data",
+    "weight": 1.5,
+    "aliases": ["reinforcement learning from human feedback", "preference ranking"]
+  },
+  {
+    "canonical": "Prompt Engineering",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["prompt design", "prompting"]
+  },
+  {
+    "canonical": "LLM Evaluation",
+    "category": "ai-training-data",
+    "weight": 1.5,
+    "aliases": ["model evaluation", "ai evaluation", "llm eval"]
+  },
+  {
+    "canonical": "Red Teaming",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["adversarial testing", "ai safety testing"]
+  },
+  {
+    "canonical": "Data Annotation",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["data labeling", "annotation"]
+  },
+  {
+    "canonical": "Audio Transcription",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["speech transcription", "asr"]
+  },
+  {
+    "canonical": "Video Annotation",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["video labeling"]
+  },
+  {
+    "canonical": "Image Labeling",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["bounding boxes", "segmentation"]
+  },
+  {
+    "canonical": "Rubric Grading",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["rubric evaluation", "response grading"]
+  },
+  {
+    "canonical": "SFT Data Curation",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["supervised fine-tuning", "instruction tuning"]
+  },
+  {
+    "canonical": "Fact Checking",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["fact verification", "hallucination detection"]
+  },
+  {
+    "canonical": "Bilingual Evaluation",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["multilingual evaluation", "translation evaluation"]
+  },
+  {
+    "canonical": "Coding Benchmark Authoring",
+    "category": "ai-training-data",
+    "weight": 1.5,
+    "aliases": ["code evaluation", "ai coding trainer"]
+  },
+  {
+    "canonical": "Math Reasoning Verification",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["stem evaluation", "math trainer"]
+  },
+  {
+    "canonical": "STEM Problem Authoring",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["physics evaluation", "chemistry evaluation"]
+  },
+  {
+    "canonical": "Medical AI Annotation",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["clinical annotation", "biomedical ai"]
+  },
+  {
+    "canonical": "Legal AI Annotation",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["legal evaluation"]
+  },
+  {
+    "canonical": "Finance AI Evaluation",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["financial reasoning"]
+  },
+  {
+    "canonical": "Synthetic Data Generation",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["synthetic datasets"]
+  },
+  {
+    "canonical": "AI Safety Alignment",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["model alignment", "safety policy"]
+  },
+  {
+    "canonical": "Search Quality Rating",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["search relevance", "ads quality"]
+  },
+  {
+    "canonical": "Voice Dataset Recording",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["speech data collection"]
+  },
+  {
+    "canonical": "OCR Verification",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["document parsing qa"]
+  },
+  {
+    "canonical": "Multi-Turn Dialogue Evaluation",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["multi-turn evaluation", "conversational ai"]
+  },
+  {
+    "canonical": "Chain-of-Thought Review",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["reasoning trace review"]
+  },
+  {
+    "canonical": "Instruction Following Audit",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["instruction following"]
+  },
+  {
+    "canonical": "Agent Trajectory Review",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["tool use evaluation", "agentic evals"]
+  },
+  {
+    "canonical": "Data Quality Assurance",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["annotation qa", "inter-annotator agreement"]
+  },
+  {
+    "canonical": "Taxonomy Design",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["ontology", "labeling guidelines"]
+  },
+  {
+    "canonical": "Linguistic Annotation",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["linguistics", "morphology", "syntax"]
+  },
+  {
+    "canonical": "Sentiment Labeling",
+    "category": "ai-training-data",
+    "weight": 1.1,
+    "aliases": ["intent classification"]
+  },
+  {
+    "canonical": "Entity Extraction",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["named entity recognition"]
+  },
+  {
+    "canonical": "RAG Evaluation",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["retrieval evaluation", "citation grading"]
+  },
+  {
+    "canonical": "Multimodal Evaluation",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["vision-language evaluation", "vlm"]
+  },
+  {
+    "canonical": "Benchmark Curation",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["golden dataset"]
+  },
+  {
+    "canonical": "Dataset Cleaning",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["data deduplication"]
+  },
+  {
+    "canonical": "JSON Schema Validation",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["structured output"]
+  },
+  {
+    "canonical": "Human-in-the-Loop QA",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["hitl"]
+  },
+  {
+    "canonical": "Content Policy Evaluation",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["trust and safety labeling"]
+  },
+  {
+    "canonical": "Hindi Language Specialist",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["hindi"]
+  },
+  {
+    "canonical": "Spanish Language Specialist",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["spanish"]
+  },
+  {
+    "canonical": "French Language Specialist",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["french"]
+  },
+  {
+    "canonical": "German Language Specialist",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["german"]
+  },
+  {
+    "canonical": "Japanese Language Specialist",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["japanese"]
+  },
+  {
+    "canonical": "Portuguese Language Specialist",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["portuguese"]
+  },
+  {
+    "canonical": "Arabic Language Specialist",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["arabic"]
+  },
+  {
+    "canonical": "Mandarin Language Specialist",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["mandarin", "chinese"]
+  },
+  {
+    "canonical": "Korean Language Specialist",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["korean"]
+  },
+  {
+    "canonical": "Code Debugging Benchmark",
+    "category": "ai-training-data",
+    "weight": 1.4,
+    "aliases": ["swe-bench", "bug fixing eval"]
+  },
+  {
+    "canonical": "SQL Generation Evaluation",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["text-to-sql"]
+  },
+  {
+    "canonical": "UI Trajectory Labeling",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["computer use evaluation"]
+  },
+  {
+    "canonical": "Bias & Fairness Auditing",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["ai fairness"]
+  },
+  {
+    "canonical": "Domain Expert Annotation",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["subject matter expert"]
+  },
+  {
+    "canonical": "Corpus Curation",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["pretraining data"]
+  },
+  {
+    "canonical": "Phonetic Transcription",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["ipa transcription"]
+  },
+  {
+    "canonical": "Spreadsheet Reasoning Eval",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": ["excel benchmark"]
+  },
+  {
+    "canonical": "Cybersecurity Eval Authoring",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["ctf benchmark"]
+  },
+  {
+    "canonical": "Biomedical Prompt Writing",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Economics Reasoning Eval",
+    "category": "ai-training-data",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Reward Model Evaluation",
+    "category": "ai-training-data",
+    "weight": 1.3,
+    "aliases": ["reward modeling"]
+  },
+  {
+    "canonical": "SQL",
+    "category": "data-analytics",
+    "weight": 1.5,
+    "aliases": ["t-sql", "pl/sql", "structured query language"]
+  },
+  {
+    "canonical": "dbt",
+    "category": "data-analytics",
+    "weight": 1.4,
+    "aliases": ["data build tool"]
+  },
+  {
+    "canonical": "Snowflake",
+    "category": "data-analytics",
+    "weight": 1.4,
+    "aliases": []
+  },
+  {
+    "canonical": "BigQuery",
+    "category": "data-analytics",
+    "weight": 1.4,
+    "aliases": ["google bigquery"]
+  },
+  {
+    "canonical": "Redshift",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["amazon redshift"]
+  },
+  {
+    "canonical": "Databricks",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["delta lake"]
+  },
+  {
+    "canonical": "Apache Spark",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["pyspark", "spark"]
+  },
+  {
+    "canonical": "Apache Airflow",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["airflow"]
+  },
+  {
+    "canonical": "Dagster",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Prefect",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Fivetran",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["airbyte"]
+  },
+  {
+    "canonical": "Looker",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["lookml", "looker studio"]
+  },
+  {
+    "canonical": "Tableau",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Power BI",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["powerbi", "dax"]
+  },
+  {
+    "canonical": "Metabase",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["apache superset"]
+  },
+  {
+    "canonical": "Mode Analytics",
+    "category": "data-analytics",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Excel",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["microsoft excel", "pivot tables", "vlookup"]
+  },
+  {
+    "canonical": "Google Sheets",
+    "category": "data-analytics",
+    "weight": 1.1,
+    "aliases": ["spreadsheets"]
+  },
+  {
+    "canonical": "Pandas",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["polars"]
+  },
+  {
+    "canonical": "NumPy",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["scipy"]
+  },
+  {
+    "canonical": "Scikit-learn",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["sklearn"]
+  },
+  {
+    "canonical": "PyTorch",
+    "category": "data-analytics",
+    "weight": 1.4,
+    "aliases": []
+  },
+  {
+    "canonical": "TensorFlow",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["keras"]
+  },
+  {
+    "canonical": "Hugging Face",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["transformers"]
+  },
+  {
+    "canonical": "XGBoost",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["lightgbm"]
+  },
+  {
+    "canonical": "R Statistics",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["rstudio", "tidyverse", "ggplot2"]
+  },
+  {
+    "canonical": "Statistics",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["statistical analysis", "hypothesis testing"]
+  },
+  {
+    "canonical": "A/B Testing",
+    "category": "data-analytics",
+    "weight": 1.4,
+    "aliases": ["experimentation", "ab testing"]
+  },
+  {
+    "canonical": "Causal Inference",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["econometrics"]
+  },
+  {
+    "canonical": "Product Analytics",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["cohort analysis", "funnel analysis"]
+  },
+  {
+    "canonical": "Amplitude",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["mixpanel", "posthog"]
+  },
+  {
+    "canonical": "Google Analytics",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["ga4"]
+  },
+  {
+    "canonical": "Segment",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["rudderstack", "snowplow"]
+  },
+  {
+    "canonical": "ETL / ELT",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["etl", "elt", "data pipelines"]
+  },
+  {
+    "canonical": "Data Modeling",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["dimensional modeling", "star schema"]
+  },
+  {
+    "canonical": "Data Governance",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["data catalog", "data lineage"]
+  },
+  {
+    "canonical": "Data Quality",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["great expectations", "soda"]
+  },
+  {
+    "canonical": "Feature Engineering",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Time Series Forecasting",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["forecasting"]
+  },
+  {
+    "canonical": "NLP",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["natural language processing"]
+  },
+  {
+    "canonical": "Computer Vision",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["opencv"]
+  },
+  {
+    "canonical": "MLOps",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["mlflow", "weights & biases"]
+  },
+  {
+    "canonical": "Analytics Engineering",
+    "category": "data-analytics",
+    "weight": 1.4,
+    "aliases": ["analytics engineer"]
+  },
+  {
+    "canonical": "Data Engineering",
+    "category": "data-analytics",
+    "weight": 1.4,
+    "aliases": ["data engineer"]
+  },
+  {
+    "canonical": "Data Science",
+    "category": "data-analytics",
+    "weight": 1.4,
+    "aliases": ["data scientist"]
+  },
+  {
+    "canonical": "Machine Learning",
+    "category": "data-analytics",
+    "weight": 1.4,
+    "aliases": ["ml engineer", "deep learning"]
+  },
+  {
+    "canonical": "Business Intelligence",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["bi analyst", "bi developer"]
+  },
+  {
+    "canonical": "Quantitative Analysis",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["quant"]
+  },
+  {
+    "canonical": "DuckDB",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Apache Iceberg",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["parquet"]
+  },
+  {
+    "canonical": "Data Visualization",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["d3.js", "matplotlib", "plotly"]
+  },
+  {
+    "canonical": "Revenue Analytics",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["ltv", "cac"]
+  },
+  {
+    "canonical": "Marketing Attribution",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["mmm"]
+  },
+  {
+    "canonical": "Vector Databases",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["pgvector", "pinecone", "qdrant"]
+  },
+  {
+    "canonical": "LangChain / LlamaIndex",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["langchain", "llamaindex", "rag"]
+  },
+  {
+    "canonical": "Fine-Tuning LLMs",
+    "category": "data-analytics",
+    "weight": 1.3,
+    "aliases": ["lora", "qlora"]
+  },
+  {
+    "canonical": "Jupyter",
+    "category": "data-analytics",
+    "weight": 1.1,
+    "aliases": ["jupyterlab"]
+  },
+  {
+    "canonical": "Apache Kafka Streams",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["flink"]
+  },
+  {
+    "canonical": "Anomaly Detection",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Pricing Analytics",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Survey Statistics",
+    "category": "data-analytics",
+    "weight": 1.1,
+    "aliases": ["weighting"]
+  },
+  {
+    "canonical": "Operations Research",
+    "category": "data-analytics",
+    "weight": 1.2,
+    "aliases": ["linear programming"]
+  },
+  {
+    "canonical": "GeoAnalytics",
+    "category": "data-analytics",
+    "weight": 1.1,
+    "aliases": ["postgis", "gis"]
+  },
+  {
+    "canonical": "SAS / SPSS",
+    "category": "data-analytics",
+    "weight": 1.1,
+    "aliases": ["sas", "spss", "stata"]
+  },
+  {
+    "canonical": "Data Storytelling",
+    "category": "data-analytics",
+    "weight": 1.1,
+    "aliases": ["executive dashboards"]
+  },
+  {
+    "canonical": "Figma",
+    "category": "design",
+    "weight": 1.5,
+    "aliases": ["figjam", "auto layout"]
+  },
+  {
+    "canonical": "Design Systems",
+    "category": "design",
+    "weight": 1.5,
+    "aliases": ["component library", "ui kit"]
+  },
+  {
+    "canonical": "UI Design",
+    "category": "design",
+    "weight": 1.4,
+    "aliases": ["user interface design", "interface design"]
+  },
+  {
+    "canonical": "UX Design",
+    "category": "design",
+    "weight": 1.4,
+    "aliases": ["user experience design", "product designer"]
+  },
+  {
+    "canonical": "User Research",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["ux research", "uxr"]
+  },
+  {
+    "canonical": "Usability Testing",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["moderated testing", "unmoderated testing"]
+  },
+  {
+    "canonical": "Wireframing",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["low-fidelity wireframes"]
+  },
+  {
+    "canonical": "Prototyping",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["interactive prototypes"]
+  },
+  {
+    "canonical": "Interaction Design",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["ixd", "microinteractions"]
+  },
+  {
+    "canonical": "Information Architecture",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["site mapping"]
+  },
+  {
+    "canonical": "Visual Design",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Typography",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["type hierarchy"]
+  },
+  {
+    "canonical": "Brand Identity",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["brand design", "visual identity"]
+  },
+  {
+    "canonical": "Motion Design",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["lottie", "rive", "ui animation"]
+  },
+  {
+    "canonical": "Design Tokens",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["style dictionary"]
+  },
+  {
+    "canonical": "Inclusive Design",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["accessible design", "color contrast"]
+  },
+  {
+    "canonical": "Screen Reader Testing",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["voiceover", "nvda", "jaws"]
+  },
+  {
+    "canonical": "Sketch",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Adobe Illustrator",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["illustrator"]
+  },
+  {
+    "canonical": "Adobe Photoshop",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["photoshop"]
+  },
+  {
+    "canonical": "After Effects",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["motion graphics"]
+  },
+  {
+    "canonical": "Framer",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Webflow",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "SVG Illustration",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["vector illustration"]
+  },
+  {
+    "canonical": "Iconography",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["icon design"]
+  },
+  {
+    "canonical": "Mobile App Design",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["ios design", "android design"]
+  },
+  {
+    "canonical": "SaaS Dashboard Design",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["b2b design", "enterprise ux"]
+  },
+  {
+    "canonical": "Service Design",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["service blueprints"]
+  },
+  {
+    "canonical": "Design Ops",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["designops"]
+  },
+  {
+    "canonical": "User Journey Mapping",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["journey mapping"]
+  },
+  {
+    "canonical": "Heuristic Evaluation",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["ux audit"]
+  },
+  {
+    "canonical": "Card Sorting",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["tree testing"]
+  },
+  {
+    "canonical": "Workshop Facilitation",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["design sprints"]
+  },
+  {
+    "canonical": "Art Direction",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["creative direction"]
+  },
+  {
+    "canonical": "Editorial Design",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["publication layout"]
+  },
+  {
+    "canonical": "Conversion UX",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["checkout optimization", "onboarding ux"]
+  },
+  {
+    "canonical": "Responsive Web Design",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["mobile-first design"]
+  },
+  {
+    "canonical": "3D Modeling",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["blender", "spline"]
+  },
+  {
+    "canonical": "Data Visualization Design",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["chart design", "infographics"]
+  },
+  {
+    "canonical": "Design Critique",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Figma Plugins",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Storyboarding",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Packaging Design",
+    "category": "design",
+    "weight": 1,
+    "aliases": []
+  },
+  {
+    "canonical": "Email Template Design",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Presentation Design",
+    "category": "design",
+    "weight": 1,
+    "aliases": ["pitch decks"]
+  },
+  {
+    "canonical": "Dark Mode Design",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Multilingual Typography",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["rtl design"]
+  },
+  {
+    "canonical": "Voice UI Design",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["conversational design"]
+  },
+  {
+    "canonical": "Developer Tools UX",
+    "category": "design",
+    "weight": 1.3,
+    "aliases": ["cli ux", "devtools ux"]
+  },
+  {
+    "canonical": "Design Documentation",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["zeroheight"]
+  },
+  {
+    "canonical": "Maze / UserTesting",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["maze", "usertesting"]
+  },
+  {
+    "canonical": "Dovetail",
+    "category": "design",
+    "weight": 1.2,
+    "aliases": ["research repository"]
+  },
+  {
+    "canonical": "Style Guides",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Print Design",
+    "category": "design",
+    "weight": 1,
+    "aliases": ["indesign"]
+  },
+  {
+    "canonical": "Video Editing",
+    "category": "design",
+    "weight": 1.1,
+    "aliases": ["premiere pro", "davinci resolve"]
+  },
+  {
+    "canonical": "Product Management",
+    "category": "product",
+    "weight": 1.5,
+    "aliases": ["product manager", "product mgr"]
+  },
+  {
+    "canonical": "Product Strategy",
+    "category": "product",
+    "weight": 1.4,
+    "aliases": ["product vision"]
+  },
+  {
+    "canonical": "Product Discovery",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["continuous discovery"]
+  },
+  {
+    "canonical": "Roadmapping",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["product roadmap"]
+  },
+  {
+    "canonical": "PRD Authoring",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["product requirements", "prds", "specs"]
+  },
+  {
+    "canonical": "Backlog Prioritization",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["rice scoring", "user stories"]
+  },
+  {
+    "canonical": "OKRs",
+    "category": "product",
+    "weight": 1.1,
+    "aliases": ["kpi tracking"]
+  },
+  {
+    "canonical": "Product-Led Growth",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["plg", "self-serve growth"]
+  },
+  {
+    "canonical": "Pricing & Packaging",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["monetization"]
+  },
+  {
+    "canonical": "Competitive Analysis",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["market analysis"]
+  },
+  {
+    "canonical": "Customer Interviews",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["jobs to be done", "jtbd"]
+  },
+  {
+    "canonical": "Stakeholder Management",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["cross-functional alignment"]
+  },
+  {
+    "canonical": "Agile / Scrum",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["agile", "scrum", "kanban"]
+  },
+  {
+    "canonical": "Linear",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Jira",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Notion",
+    "category": "product",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Technical Product Management",
+    "category": "product",
+    "weight": 1.4,
+    "aliases": ["technical pm"]
+  },
+  {
+    "canonical": "AI Product Management",
+    "category": "product",
+    "weight": 1.4,
+    "aliases": ["ai pm", "llm product"]
+  },
+  {
+    "canonical": "Platform Product Management",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["platform pm"]
+  },
+  {
+    "canonical": "Growth Product Management",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["growth pm"]
+  },
+  {
+    "canonical": "B2B SaaS Product",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["enterprise product"]
+  },
+  {
+    "canonical": "Developer Tools Product",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["api product"]
+  },
+  {
+    "canonical": "Marketplace Product",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["two-sided marketplace"]
+  },
+  {
+    "canonical": "FinTech Product",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["payments product"]
+  },
+  {
+    "canonical": "Release Management",
+    "category": "product",
+    "weight": 1.1,
+    "aliases": ["go-to-market", "product launch"]
+  },
+  {
+    "canonical": "Beta Programs",
+    "category": "product",
+    "weight": 1.1,
+    "aliases": ["early access"]
+  },
+  {
+    "canonical": "Experimentation Strategy",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["product experiments"]
+  },
+  {
+    "canonical": "Activation & Retention",
+    "category": "product",
+    "weight": 1.3,
+    "aliases": ["onboarding flow"]
+  },
+  {
+    "canonical": "Product Operations",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["product ops"]
+  },
+  {
+    "canonical": "Wireframe Specification",
+    "category": "product",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "SQL for PMs",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Voice of Customer",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["customer feedback loop"]
+  },
+  {
+    "canonical": "Localization Product",
+    "category": "product",
+    "weight": 1.1,
+    "aliases": ["international expansion"]
+  },
+  {
+    "canonical": "Mobile Product Management",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["mobile pm"]
+  },
+  {
+    "canonical": "Data Product Management",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["data platform pm"]
+  },
+  {
+    "canonical": "Trust & Safety Product",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["fraud prevention product"]
+  },
+  {
+    "canonical": "HealthTech Product",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "EdTech Product",
+    "category": "product",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "E-commerce Product",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["checkout product"]
+  },
+  {
+    "canonical": "Hardware-Software Product",
+    "category": "product",
+    "weight": 1.1,
+    "aliases": ["iot product"]
+  },
+  {
+    "canonical": "Product Analytics Tools",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["pendo", "heap"]
+  },
+  {
+    "canonical": "Miro / FigJam Facilitation",
+    "category": "product",
+    "weight": 1.1,
+    "aliases": ["miro"]
+  },
+  {
+    "canonical": "Customer Advisory Boards",
+    "category": "product",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Outcome-Based Roadmaps",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Integrations Ecosystem",
+    "category": "product",
+    "weight": 1.2,
+    "aliases": ["partner integrations"]
+  },
+  {
+    "canonical": "SEO",
+    "category": "marketing",
+    "weight": 1.5,
+    "aliases": ["search engine optimization", "organic search"]
+  },
+  {
+    "canonical": "Technical SEO",
+    "category": "marketing",
+    "weight": 1.4,
+    "aliases": ["schema markup", "crawl budget", "core web vitals seo"]
+  },
+  {
+    "canonical": "Content Marketing",
+    "category": "marketing",
+    "weight": 1.4,
+    "aliases": ["editorial strategy"]
+  },
+  {
+    "canonical": "Lifecycle Marketing",
+    "category": "marketing",
+    "weight": 1.4,
+    "aliases": ["crm marketing", "retention marketing"]
+  },
+  {
+    "canonical": "Email Marketing",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["email campaigns", "newsletter growth"]
+  },
+  {
+    "canonical": "Growth Marketing",
+    "category": "marketing",
+    "weight": 1.4,
+    "aliases": ["growth hacker", "user acquisition"]
+  },
+  {
+    "canonical": "Demand Generation",
+    "category": "marketing",
+    "weight": 1.4,
+    "aliases": ["demand gen", "lead generation"]
+  },
+  {
+    "canonical": "Product Marketing",
+    "category": "marketing",
+    "weight": 1.4,
+    "aliases": ["pmm", "positioning", "messaging"]
+  },
+  {
+    "canonical": "Paid Search",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["google ads", "sem", "ppc"]
+  },
+  {
+    "canonical": "Paid Social",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["meta ads", "facebook ads", "linkedin ads"]
+  },
+  {
+    "canonical": "Performance Marketing",
+    "category": "marketing",
+    "weight": 1.4,
+    "aliases": ["paid acquisition", "roas"]
+  },
+  {
+    "canonical": "Conversion Rate Optimization",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["cro", "landing page optimization"]
+  },
+  {
+    "canonical": "Conversion Copywriting",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["ad copy", "direct response"]
+  },
+  {
+    "canonical": "Brand Marketing",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["brand strategy"]
+  },
+  {
+    "canonical": "Community Management",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["community building"]
+  },
+  {
+    "canonical": "Developer Marketing",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["devrel", "developer advocacy"]
+  },
+  {
+    "canonical": "Social Media Marketing",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["organic social"]
+  },
+  {
+    "canonical": "Public Relations",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["media relations"]
+  },
+  {
+    "canonical": "Influencer Partnerships",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["creator partnerships"]
+  },
+  {
+    "canonical": "Affiliate Marketing",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["partner marketing"]
+  },
+  {
+    "canonical": "HubSpot Marketing",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["marketo", "pardot"]
+  },
+  {
+    "canonical": "Customer.io",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["braze", "iterable"]
+  },
+  {
+    "canonical": "Klaviyo",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["mailchimp", "convertkit", "resend"]
+  },
+  {
+    "canonical": "Ahrefs",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["semrush", "moz"]
+  },
+  {
+    "canonical": "Google Search Console",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["gsc"]
+  },
+  {
+    "canonical": "Marketing Analytics",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["utm tracking", "attribution"]
+  },
+  {
+    "canonical": "Marketing Operations",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["mops", "martech"]
+  },
+  {
+    "canonical": "Webinar Production",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": ["virtual events"]
+  },
+  {
+    "canonical": "Event Marketing",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": ["field marketing"]
+  },
+  {
+    "canonical": "Case Study Production",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["customer stories"]
+  },
+  {
+    "canonical": "Video Marketing",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["youtube growth", "short-form video"]
+  },
+  {
+    "canonical": "Podcast Marketing",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": ["audio marketing"]
+  },
+  {
+    "canonical": "Account-Based Marketing",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["abm"]
+  },
+  {
+    "canonical": "App Store Optimization",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["aso"]
+  },
+  {
+    "canonical": "Programmatic SEO",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["pseo"]
+  },
+  {
+    "canonical": "Referral Growth Loops",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["viral loops"]
+  },
+  {
+    "canonical": "B2B SaaS Marketing",
+    "category": "marketing",
+    "weight": 1.3,
+    "aliases": ["b2b marketing"]
+  },
+  {
+    "canonical": "B2C Consumer Marketing",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["d2c"]
+  },
+  {
+    "canonical": "Competitive Battlecards",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["sales enablement collateral"]
+  },
+  {
+    "canonical": "Launch Campaigns",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["product hunt", "gtm launch"]
+  },
+  {
+    "canonical": "PR Crisis Comms",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Media Buying",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["programmatic ads"]
+  },
+  {
+    "canonical": "TikTok Ads",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": ["youtube ads"]
+  },
+  {
+    "canonical": "Reddit / Community Growth",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Lead Scoring",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["mql", "sql funnel"]
+  },
+  {
+    "canonical": "Deliverability Ops",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": ["email deliverability"]
+  },
+  {
+    "canonical": "Newsletter Sponsorships",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Localization Marketing",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": ["international marketing"]
+  },
+  {
+    "canonical": "Freemium Conversion",
+    "category": "marketing",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Customer Advocacy",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": ["review generation"]
+  },
+  {
+    "canonical": "Survey & Market Research",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Copy Testing",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Podcast Editing",
+    "category": "marketing",
+    "weight": 1,
+    "aliases": []
+  },
+  {
+    "canonical": "Whitepaper Strategy",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Editorial Calendar",
+    "category": "marketing",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Account Executive",
+    "category": "sales",
+    "weight": 1.4,
+    "aliases": ["full-cycle sales", "account executive"]
+  },
+  {
+    "canonical": "Sales Development",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["sdr", "bdr", "business development"]
+  },
+  {
+    "canonical": "Enterprise Sales",
+    "category": "sales",
+    "weight": 1.4,
+    "aliases": ["strategic sales"]
+  },
+  {
+    "canonical": "Mid-Market Sales",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["smb sales"]
+  },
+  {
+    "canonical": "Outbound Prospecting",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["cold outreach", "cold email"]
+  },
+  {
+    "canonical": "Discovery Calls",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["qualification"]
+  },
+  {
+    "canonical": "MEDDIC / MEDDPICC",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["meddic", "meddpicc", "spin selling"]
+  },
+  {
+    "canonical": "Sales Enablement",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Revenue Operations",
+    "category": "sales",
+    "weight": 1.4,
+    "aliases": ["revops", "sales operations", "sales ops"]
+  },
+  {
+    "canonical": "Salesforce CRM",
+    "category": "sales",
+    "weight": 1.4,
+    "aliases": ["sfdc"]
+  },
+  {
+    "canonical": "HubSpot CRM",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Pipedrive",
+    "category": "sales",
+    "weight": 1.1,
+    "aliases": ["close crm"]
+  },
+  {
+    "canonical": "Apollo.io",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["zoominfo", "clay"]
+  },
+  {
+    "canonical": "Gong / Chorus",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["gong"]
+  },
+  {
+    "canonical": "Outreach / Salesloft",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["outreach", "salesloft"]
+  },
+  {
+    "canonical": "Account Management",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["account manager"]
+  },
+  {
+    "canonical": "Customer Success",
+    "category": "sales",
+    "weight": 1.4,
+    "aliases": ["csm", "customer success manager"]
+  },
+  {
+    "canonical": "Renewals & Expansion",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["upselling", "cross-selling", "net dollar retention"]
+  },
+  {
+    "canonical": "Channel & Partner Sales",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["alliances", "partnerships"]
+  },
+  {
+    "canonical": "Contract Negotiation",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["redlining", "pricing negotiation"]
+  },
+  {
+    "canonical": "RFP Responses",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["security questionnaires"]
+  },
+  {
+    "canonical": "Solutions Engineering",
+    "category": "sales",
+    "weight": 1.4,
+    "aliases": ["sales engineer", "pre-sales", "presales"]
+  },
+  {
+    "canonical": "Product Demos",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["technical demos"]
+  },
+  {
+    "canonical": "Pipeline Forecasting",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["quota attainment"]
+  },
+  {
+    "canonical": "Territory Planning",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["account mapping"]
+  },
+  {
+    "canonical": "Churn Mitigation",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["at-risk accounts"]
+  },
+  {
+    "canonical": "Executive Briefing",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["c-suite selling"]
+  },
+  {
+    "canonical": "Inbound Qualification",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["speed to lead"]
+  },
+  {
+    "canonical": "PLG Sales Assist",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["product-qualified leads", "pql"]
+  },
+  {
+    "canonical": "SaaS Sales",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": ["b2b sales"]
+  },
+  {
+    "canonical": "Implementation Management",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["technical onboarding"]
+  },
+  {
+    "canonical": "Quarterly Business Reviews",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["qbr"]
+  },
+  {
+    "canonical": "Cold Calling",
+    "category": "sales",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "LinkedIn Social Selling",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["sales navigator"]
+  },
+  {
+    "canonical": "Deal Desk",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": ["cpq"]
+  },
+  {
+    "canonical": "Commission Structuring",
+    "category": "sales",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Client Retention",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Agency Partnerships",
+    "category": "sales",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "International Expansion Sales",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Healthcare SaaS Sales",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "FinTech Sales",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Developer Tools Sales",
+    "category": "sales",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "Consultative Selling",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Customer Health Scoring",
+    "category": "sales",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Proposal Drafting",
+    "category": "sales",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Technical Support",
+    "category": "customer-support",
+    "weight": 1.5,
+    "aliases": ["tech support", "support engineer"]
+  },
+  {
+    "canonical": "Customer Support",
+    "category": "customer-support",
+    "weight": 1.4,
+    "aliases": ["customer service", "cx"]
+  },
+  {
+    "canonical": "Tier 2 / Tier 3 Support",
+    "category": "customer-support",
+    "weight": 1.4,
+    "aliases": ["tier 2", "tier 3", "escalation support"]
+  },
+  {
+    "canonical": "API Debugging",
+    "category": "customer-support",
+    "weight": 1.4,
+    "aliases": ["api support", "postman", "curl"]
+  },
+  {
+    "canonical": "Bug Triage",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": ["bug reproduction", "issue triage"]
+  },
+  {
+    "canonical": "Zendesk",
+    "category": "customer-support",
+    "weight": 1.4,
+    "aliases": ["zendesk guide"]
+  },
+  {
+    "canonical": "Intercom",
+    "category": "customer-support",
+    "weight": 1.4,
+    "aliases": []
+  },
+  {
+    "canonical": "Freshdesk",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["helpscout", "help scout", "front"]
+  },
+  {
+    "canonical": "Jira Service Management",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["linear triage"]
+  },
+  {
+    "canonical": "Live Chat Support",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["chat support"]
+  },
+  {
+    "canonical": "Email Ticket Resolution",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["ticket queue"]
+  },
+  {
+    "canonical": "Knowledge Base Authoring",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": ["help center", "self-serve docs"]
+  },
+  {
+    "canonical": "Async Support",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": ["remote support"]
+  },
+  {
+    "canonical": "Customer Onboarding",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": ["user onboarding"]
+  },
+  {
+    "canonical": "Billing & Subscription Support",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["refunds", "stripe dashboard"]
+  },
+  {
+    "canonical": "Trust & Safety",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": ["content moderation", "abuse triage"]
+  },
+  {
+    "canonical": "Fraud Review",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": ["chargeback", "dispute resolution"]
+  },
+  {
+    "canonical": "Community Support",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["discord support", "forum moderation"]
+  },
+  {
+    "canonical": "SLA Management",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["first response time"]
+  },
+  {
+    "canonical": "CSAT & NPS Improvement",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["csat", "nps"]
+  },
+  {
+    "canonical": "Root Cause Analysis",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": ["log analysis", "splunk", "kibana"]
+  },
+  {
+    "canonical": "Chrome DevTools",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["har files", "network debugging"]
+  },
+  {
+    "canonical": "Multilingual Support",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["bilingual support"]
+  },
+  {
+    "canonical": "De-escalation",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["conflict resolution"]
+  },
+  {
+    "canonical": "Incident Communication",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["statuspage"]
+  },
+  {
+    "canonical": "Webhook Troubleshooting",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "SSO / SAML Support",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": ["saml troubleshooting"]
+  },
+  {
+    "canonical": "Mobile App Support",
+    "category": "customer-support",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "E-commerce Support",
+    "category": "customer-support",
+    "weight": 1.1,
+    "aliases": ["shopify support", "gorgias"]
+  },
+  {
+    "canonical": "Support Operations",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": ["support ops", "macro optimization"]
+  },
+  {
+    "canonical": "Voice / Phone Support",
+    "category": "customer-support",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "VIP Account Support",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["white-glove support"]
+  },
+  {
+    "canonical": "Hardware Troubleshooting",
+    "category": "customer-support",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "FinTech Support",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["kyc support"]
+  },
+  {
+    "canonical": "Crypto / Web3 Support",
+    "category": "customer-support",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Quality Assurance (Support)",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["ticket qa"]
+  },
+  {
+    "canonical": "Customer Feedback Tagging",
+    "category": "customer-support",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Workforce Scheduling (Support)",
+    "category": "customer-support",
+    "weight": 1.1,
+    "aliases": ["shift planning"]
+  },
+  {
+    "canonical": "SaaS Technical Troubleshooting",
+    "category": "customer-support",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "SQL Log Lookup",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "DNS & Email Auth Support",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["mx records", "ssl support"]
+  },
+  {
+    "canonical": "Privacy Request Handling",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["dsar", "gdpr requests"]
+  },
+  {
+    "canonical": "Accessibility Support",
+    "category": "customer-support",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Training & Webinars (CX)",
+    "category": "customer-support",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "AI Chatbot Tuning",
+    "category": "customer-support",
+    "weight": 1.2,
+    "aliases": ["support automation"]
+  },
+  {
+    "canonical": "Technical Writing",
+    "category": "writing-content",
+    "weight": 1.5,
+    "aliases": ["technical writer", "documentation"]
+  },
+  {
+    "canonical": "API Documentation",
+    "category": "writing-content",
+    "weight": 1.5,
+    "aliases": ["openapi", "swagger", "developer docs"]
+  },
+  {
+    "canonical": "Docs-as-Code",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["markdown", "mdx", "docusaurus", "mintlify"]
+  },
+  {
+    "canonical": "Editorial Writing",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["long-form writing", "journalism"]
+  },
+  {
+    "canonical": "B2B Blog Writing",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["thought leadership"]
+  },
+  {
+    "canonical": "Ghostwriting",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["executive ghostwriting"]
+  },
+  {
+    "canonical": "UX Writing",
+    "category": "writing-content",
+    "weight": 1.4,
+    "aliases": ["microcopy", "content design"]
+  },
+  {
+    "canonical": "Content Strategy",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["content architecture"]
+  },
+  {
+    "canonical": "Proofreading & Copy Editing",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["copyediting", "proofreading", "line editing"]
+  },
+  {
+    "canonical": "Instructional Design",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["curriculum design", "e-learning"]
+  },
+  {
+    "canonical": "Grant Writing",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["nonprofit proposals"]
+  },
+  {
+    "canonical": "White Papers & Research Reports",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["white papers", "ebooks"]
+  },
+  {
+    "canonical": "Scriptwriting",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["video scripts", "youtube scripts"]
+  },
+  {
+    "canonical": "Newsletter Writing",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["substack", "editorial newsletter"]
+  },
+  {
+    "canonical": "Translation & Localization",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["translation", "transcreation"]
+  },
+  {
+    "canonical": "Subtitling & Captioning",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["srt", "closed captions"]
+  },
+  {
+    "canonical": "Medical Writing",
+    "category": "writing-content",
+    "weight": 1.4,
+    "aliases": ["clinical writing", "regulatory writing"]
+  },
+  {
+    "canonical": "Financial Writing",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["fintech content"]
+  },
+  {
+    "canonical": "Legal Writing",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["policy drafting"]
+  },
+  {
+    "canonical": "Academic Editing",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["apa style", "chicago manual"]
+  },
+  {
+    "canonical": "SEO Writing",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["search content"]
+  },
+  {
+    "canonical": "Content Auditing",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Plain Language Editing",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["readability"]
+  },
+  {
+    "canonical": "Release Notes & Changelogs",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["changelogs", "release notes"]
+  },
+  {
+    "canonical": "Case Study Writing",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Press Releases",
+    "category": "writing-content",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Proposal Writing",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["bid writing"]
+  },
+  {
+    "canonical": "Tutorial & Guide Authoring",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["how-to guides", "sdk tutorials"]
+  },
+  {
+    "canonical": "Style Guide Governance",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["brand voice"]
+  },
+  {
+    "canonical": "CMS Publishing",
+    "category": "writing-content",
+    "weight": 1.1,
+    "aliases": ["contentful", "sanity", "ghost cms"]
+  },
+  {
+    "canonical": "Research Synthesis",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["literature synthesis"]
+  },
+  {
+    "canonical": "Internal Comms",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["handbook writing", "all-hands memos"]
+  },
+  {
+    "canonical": "Product Naming",
+    "category": "writing-content",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Developer Blog Writing",
+    "category": "writing-content",
+    "weight": 1.3,
+    "aliases": ["engineering blog"]
+  },
+  {
+    "canonical": "Speechwriting",
+    "category": "writing-content",
+    "weight": 1.1,
+    "aliases": ["keynote writing"]
+  },
+  {
+    "canonical": "Podcast Show Notes",
+    "category": "writing-content",
+    "weight": 1,
+    "aliases": []
+  },
+  {
+    "canonical": "E-commerce Product Copy",
+    "category": "writing-content",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Knowledge Base Governance",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Fact-Checking Journalism",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Interviewing SMEs",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["subject matter interviews"]
+  },
+  {
+    "canonical": "Book Editing",
+    "category": "writing-content",
+    "weight": 1.1,
+    "aliases": ["developmental editing"]
+  },
+  {
+    "canonical": "Accessibility Alt-Text Writing",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["image descriptions"]
+  },
+  {
+    "canonical": "Compliance Policy Writing",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": ["sop writing"]
+  },
+  {
+    "canonical": "Grant Reporting",
+    "category": "writing-content",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Creative Copywriting",
+    "category": "writing-content",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Executive Assistant",
+    "category": "operations-admin",
+    "weight": 1.5,
+    "aliases": ["executive support", "exec assistant"]
+  },
+  {
+    "canonical": "Chief of Staff",
+    "category": "operations-admin",
+    "weight": 1.4,
+    "aliases": ["bizops", "business operations"]
+  },
+  {
+    "canonical": "Operations Management",
+    "category": "operations-admin",
+    "weight": 1.4,
+    "aliases": ["operations manager", "ops lead"]
+  },
+  {
+    "canonical": "People Operations",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["hr ops", "human resources"]
+  },
+  {
+    "canonical": "Technical Recruiting",
+    "category": "operations-admin",
+    "weight": 1.4,
+    "aliases": ["tech recruiter", "talent acquisition"]
+  },
+  {
+    "canonical": "Candidate Sourcing",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["sourcer", "linkedin recruiter"]
+  },
+  {
+    "canonical": "ATS Administration",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["greenhouse ats", "lever ats", "ashby ats"]
+  },
+  {
+    "canonical": "Global Payroll & EOR",
+    "category": "operations-admin",
+    "weight": 1.4,
+    "aliases": ["deel", "remote.com", "oyster", "rippling"]
+  },
+  {
+    "canonical": "Project Management",
+    "category": "operations-admin",
+    "weight": 1.4,
+    "aliases": ["project manager", "pmo"]
+  },
+  {
+    "canonical": "Program Management",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["tpm", "program manager"]
+  },
+  {
+    "canonical": "Asana / ClickUp / Monday",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["asana", "clickup", "monday.com"]
+  },
+  {
+    "canonical": "Airtable",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["airtable automations"]
+  },
+  {
+    "canonical": "Workflow Automation",
+    "category": "operations-admin",
+    "weight": 1.4,
+    "aliases": ["zapier", "make.com", "n8n"]
+  },
+  {
+    "canonical": "Calendar & Inbox Management",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["scheduling", "calendar management"]
+  },
+  {
+    "canonical": "Travel & Offsite Logistics",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["event planning", "retreats"]
+  },
+  {
+    "canonical": "Vendor Procurement",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["vendor management"]
+  },
+  {
+    "canonical": "SOP Documentation",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["standard operating procedures", "process docs"]
+  },
+  {
+    "canonical": "Process Improvement",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["lean", "six sigma"]
+  },
+  {
+    "canonical": "Supply Chain Coordination",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["logistics", "inventory ops"]
+  },
+  {
+    "canonical": "Data Entry & QA",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["data hygiene", "crm hygiene"]
+  },
+  {
+    "canonical": "Virtual Assistant",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["administrative assistant", "virtual assistant"]
+  },
+  {
+    "canonical": "Recruiting Coordination",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["interview scheduling"]
+  },
+  {
+    "canonical": "Employee Onboarding",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["offboarding"]
+  },
+  {
+    "canonical": "Compliance Operations",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["trust operations"]
+  },
+  {
+    "canonical": "Board Deck Prep",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["meeting minutes"]
+  },
+  {
+    "canonical": "Notion Workspace Admin",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["confluence admin"]
+  },
+  {
+    "canonical": "Slack Workspace Governance",
+    "category": "operations-admin",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Customer Operations",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["implementation ops"]
+  },
+  {
+    "canonical": "Workplace Async Policies",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["remote ops"]
+  },
+  {
+    "canonical": "Compensation & Benefits",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["comp benchmarking"]
+  },
+  {
+    "canonical": "Performance Review Cycles",
+    "category": "operations-admin",
+    "weight": 1.1,
+    "aliases": ["lattice", "culture amp"]
+  },
+  {
+    "canonical": "Grant & Program Admin",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Medical Office Virtual Admin",
+    "category": "operations-admin",
+    "weight": 1.1,
+    "aliases": ["prior authorization"]
+  },
+  {
+    "canonical": "Real Estate Virtual Admin",
+    "category": "operations-admin",
+    "weight": 1.1,
+    "aliases": ["transaction coordinator"]
+  },
+  {
+    "canonical": "E-commerce Operations",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["order fulfillment"]
+  },
+  {
+    "canonical": "Marketplace Operations",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["supply onboarding"]
+  },
+  {
+    "canonical": "Quality Auditing (Ops)",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Training Coordination",
+    "category": "operations-admin",
+    "weight": 1.1,
+    "aliases": ["lms administration"]
+  },
+  {
+    "canonical": "Gusto / BambooHR",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["gusto", "bamboohr", "workday"]
+  },
+  {
+    "canonical": "Legal Ops Coordination",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["legal ops"]
+  },
+  {
+    "canonical": "Security Questionnaire Ops",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["vanta", "drata"]
+  },
+  {
+    "canonical": "IT Helpdesk & MDM",
+    "category": "operations-admin",
+    "weight": 1.3,
+    "aliases": ["kandji", "jamf", "okta"]
+  },
+  {
+    "canonical": "Asset & Hardware Provisioning",
+    "category": "operations-admin",
+    "weight": 1.1,
+    "aliases": ["laptop shipping"]
+  },
+  {
+    "canonical": "Knowledge Base Curation",
+    "category": "operations-admin",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Executive Travel Booking",
+    "category": "operations-admin",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Budget Tracking (Ops)",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["expense reconciliation"]
+  },
+  {
+    "canonical": "Multilingual Coordination",
+    "category": "operations-admin",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Contract Renewal Tracking",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "CRM Data Enrichment",
+    "category": "operations-admin",
+    "weight": 1.2,
+    "aliases": ["lead enrichment"]
+  },
+  {
+    "canonical": "Nonprofit Operations",
+    "category": "operations-admin",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Bookkeeping",
+    "category": "finance-legal",
+    "weight": 1.5,
+    "aliases": ["full-charge bookkeeper"]
+  },
+  {
+    "canonical": "Financial Accounting",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["accountant", "gl accounting"]
+  },
+  {
+    "canonical": "Fractional CFO",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["vp finance", "finance director"]
+  },
+  {
+    "canonical": "Controller",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["financial controller"]
+  },
+  {
+    "canonical": "CPA",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["chartered accountant", "acca"]
+  },
+  {
+    "canonical": "Financial Modeling",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["3-statement model", "dcf"]
+  },
+  {
+    "canonical": "FP&A",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["financial planning", "budgeting & forecasting"]
+  },
+  {
+    "canonical": "QuickBooks Online",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["quickbooks", "qbo"]
+  },
+  {
+    "canonical": "Xero",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": []
+  },
+  {
+    "canonical": "NetSuite",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": ["oracle netsuite"]
+  },
+  {
+    "canonical": "Stripe Billing & Revenue",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["revenue recognition", "asc 606"]
+  },
+  {
+    "canonical": "Accounts Payable",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["bill.com", "ramp"]
+  },
+  {
+    "canonical": "Accounts Receivable",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["invoicing", "collections"]
+  },
+  {
+    "canonical": "Payroll Accounting",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["payroll reconciliation"]
+  },
+  {
+    "canonical": "Tax Compliance",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": ["corporate tax", "vat", "gst"]
+  },
+  {
+    "canonical": "SaaS Finance Metrics",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": ["arr", "mrr", "burn rate"]
+  },
+  {
+    "canonical": "Audit Readiness",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": ["external audit", "sox"]
+  },
+  {
+    "canonical": "GAAP / IFRS",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": ["us gaap", "ifrs"]
+  },
+  {
+    "canonical": "Contract Review",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["msa", "nda", "commercial contracts"]
+  },
+  {
+    "canonical": "Paralegal",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["legal assistant"]
+  },
+  {
+    "canonical": "Legal Research",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": ["westlaw", "lexisnexis"]
+  },
+  {
+    "canonical": "Data Privacy Law",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["gdpr", "ccpa", "dpa"]
+  },
+  {
+    "canonical": "HIPAA Compliance",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": ["healthcare compliance"]
+  },
+  {
+    "canonical": "SOC 2 / ISO 27001",
+    "category": "finance-legal",
+    "weight": 1.4,
+    "aliases": ["soc2", "iso27001", "compliance audit"]
+  },
+  {
+    "canonical": "Intellectual Property",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": ["trademark", "patent prosecution"]
+  },
+  {
+    "canonical": "Corporate Governance",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["board resolutions", "corporate secretary"]
+  },
+  {
+    "canonical": "Cap Table Management",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["carta", "pulley", "409a"]
+  },
+  {
+    "canonical": "Procurement Legal",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["vendor contracts"]
+  },
+  {
+    "canonical": "Enterprise Risk Management",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["risk assessment"]
+  },
+  {
+    "canonical": "KYC / AML Compliance",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": ["anti-money laundering", "sanctions screening"]
+  },
+  {
+    "canonical": "Regulatory Reporting",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["sec reporting", "finra"]
+  },
+  {
+    "canonical": "Treasury & Cash Flow",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["cash management"]
+  },
+  {
+    "canonical": "Month-End Close",
+    "category": "finance-legal",
+    "weight": 1.3,
+    "aliases": ["reconciliations", "journal entries"]
+  },
+  {
+    "canonical": "Cost Accounting",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["inventory accounting"]
+  },
+  {
+    "canonical": "Grant & Fund Accounting",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["nonprofit accounting"]
+  },
+  {
+    "canonical": "Immigration Paralegal",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["visa petitions"]
+  },
+  {
+    "canonical": "Employment Law Compliance",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["contractor classification"]
+  },
+  {
+    "canonical": "Open Source Licensing",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["oss compliance"]
+  },
+  {
+    "canonical": "Insurance Underwriting",
+    "category": "finance-legal",
+    "weight": 1.1,
+    "aliases": ["claims review"]
+  },
+  {
+    "canonical": "M&A Due Diligence",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["data room"]
+  },
+  {
+    "canonical": "Brex / Expensify",
+    "category": "finance-legal",
+    "weight": 1.1,
+    "aliases": ["expense management"]
+  },
+  {
+    "canonical": "Transfer Pricing",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["international tax"]
+  },
+  {
+    "canonical": "Fintech Regulatory Policy",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Legal Transcription",
+    "category": "finance-legal",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Contract Lifecycle Management",
+    "category": "finance-legal",
+    "weight": 1.2,
+    "aliases": ["ironclad", "docusign clm"]
+  },
+  {
+    "canonical": "UX Study Participation",
+    "category": "research-participant",
+    "weight": 1.4,
+    "aliases": ["user research participant", "paid studies"]
+  },
+  {
+    "canonical": "Usability Feedback",
+    "category": "research-participant",
+    "weight": 1.4,
+    "aliases": ["think-aloud testing", "website testing"]
+  },
+  {
+    "canonical": "User Interviewing",
+    "category": "research-participant",
+    "weight": 1.3,
+    "aliases": ["qualitative interviews"]
+  },
+  {
+    "canonical": "Survey Research",
+    "category": "research-participant",
+    "weight": 1.3,
+    "aliases": ["qualtrics", "surveymonkey"]
+  },
+  {
+    "canonical": "Qualitative Coding",
+    "category": "research-participant",
+    "weight": 1.3,
+    "aliases": ["thematic analysis", "nvivo"]
+  },
+  {
+    "canonical": "Market Research",
+    "category": "research-participant",
+    "weight": 1.3,
+    "aliases": ["industry research"]
+  },
+  {
+    "canonical": "Competitive Intelligence",
+    "category": "research-participant",
+    "weight": 1.3,
+    "aliases": ["competitor teardown"]
+  },
+  {
+    "canonical": "Policy Research",
+    "category": "research-participant",
+    "weight": 1.3,
+    "aliases": ["think tank", "public policy"]
+  },
+  {
+    "canonical": "Literature Review",
+    "category": "research-participant",
+    "weight": 1.3,
+    "aliases": ["systematic review", "pubmed"]
+  },
+  {
+    "canonical": "Ethnographic Research",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": ["diary studies"]
+  },
+  {
+    "canonical": "Focus Group Moderation",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Consumer Insights",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Academic Research Assistant",
+    "category": "research-participant",
+    "weight": 1.3,
+    "aliases": ["research assistant"]
+  },
+  {
+    "canonical": "Beta App Testing",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": ["exploratory testing"]
+  },
+  {
+    "canonical": "OSINT Research",
+    "category": "research-participant",
+    "weight": 1.3,
+    "aliases": ["open source intelligence"]
+  },
+  {
+    "canonical": "Economic Research",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Expert Network Consulting",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": ["expert calls"]
+  },
+  {
+    "canonical": "Primary Source Investigation",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": ["archival research"]
+  },
+  {
+    "canonical": "Clinical Trial Coordination",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": ["crc"]
+  },
+  {
+    "canonical": "Accessibility Study Feedback",
+    "category": "research-participant",
+    "weight": 1.3,
+    "aliases": ["assistive tech participant"]
+  },
+  {
+    "canonical": "Medical Study Participation",
+    "category": "research-participant",
+    "weight": 1.1,
+    "aliases": []
+  },
+  {
+    "canonical": "Consumer Panel Testing",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": ["product panel"]
+  },
+  {
+    "canonical": "Voice / Dialect Sampling",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "B2B Buyer Interviews",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Desk Research",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": ["secondary research"]
+  },
+  {
+    "canonical": "Citation Verification",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Behavioral Economics Studies",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Product Teardown",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": []
+  },
+  {
+    "canonical": "Localization Feedback",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": ["cultural review"]
+  },
+  {
+    "canonical": "Field Data Synthesis",
+    "category": "research-participant",
+    "weight": 1.2,
+    "aliases": []
+  }
+]

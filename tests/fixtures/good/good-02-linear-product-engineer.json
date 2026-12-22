@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Senior Product Engineer",
+    "companyName": "Linear",
+    "companyDomain": "linear.app",
+    "companyTier": "A",
+    "companyEvidenceCount": 4,
+    "domainResolvable": true,
+    "domainAgeDays": 2400,
+    "descriptionText": "At Linear we build fast, craft-oriented software tools for high-performing product teams around the globe. As a Senior Product Engineer working remotely in European or North American time zones, you will own end-to-end features across our TypeScript sync engine, React client interfaces, and keyboard-first workflows while collaborating asynchronously with designers and customers to ship polished weekly product improvements.",
+    "workType": "full_time",
+    "categorySlug": "software-engineering",
+    "applyUrl": "https://jobs.ashbyhq.com/linear/product-engineer",
+    "sourceUrl": "https://jobs.ashbyhq.com/linear/product-engineer",
+    "sourceKind": "ashby_board",
+    "sourceTrust": 5,
+    "payMin": 180000,
+    "payMax": 220000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$180,000 - $220,000",
+    "postedAt": "2026-12-08T15:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

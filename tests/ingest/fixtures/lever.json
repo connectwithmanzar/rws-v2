@@ -1,0 +1,36 @@
+[
+  {
+    "id": "lev-101",
+    "text": "Staff Database Reliability Engineer",
+    "hostedUrl": "https://jobs.lever.co/neon/lev-101",
+    "applyUrl": "https://jobs.lever.co/neon/lev-101/apply",
+    "createdAt": 1796900000000,
+    "workplaceType": "remote",
+    "categories": {
+      "team": "Database Core",
+      "department": "Engineering",
+      "location": "Remote (US or EMEA)",
+      "commitment": "Full-time",
+      "allLocations": ["Remote (US or EMEA)"]
+    },
+    "salaryRange": {
+      "min": 160000,
+      "max": 200000,
+      "currency": "USD",
+      "interval": "per-year-salary"
+    },
+    "descriptionPlain": "Operate distributed serverless Postgres clusters globally."
+  },
+  {
+    "id": "lev-102",
+    "text": "Receptionist",
+    "hostedUrl": "https://jobs.lever.co/neon/lev-102",
+    "createdAt": 1796900000000,
+    "workplaceType": "onsite",
+    "categories": {
+      "location": "New York, NY",
+      "commitment": "Full-time"
+    },
+    "descriptionPlain": "Front desk receptionist in NYC."
+  }
+]

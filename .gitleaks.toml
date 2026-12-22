@@ -1,0 +1,12 @@
+title = "RWS v2 Gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow documented test keys and fixture placeholders"
+paths = [
+  '''docs/SECRETS\.md''',
+  '''tests/fixtures/''',
+  '''tests/unit/env\.test\.ts''',
+]

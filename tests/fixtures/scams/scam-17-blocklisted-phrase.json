@@ -1,0 +1,29 @@
+{
+  "expectedReason": "blocklisted",
+  "expectedBand": "high",
+  "input": {
+    "title": "Remote Parcel Reshipper",
+    "companyName": "ParcelBridge",
+    "companyDomain": "parcelbridge.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 400,
+    "descriptionText": "Receive domestic packages at your residential address, inspect packing slips, affix new prepaid courier labels, and forward merchandise to regional hubs as a home logistics reshipper.",
+    "workType": "part_time",
+    "categorySlug": "operations-admin",
+    "applyUrl": "https://parcelbridge.example/apply",
+    "sourceUrl": "https://parcelbridge.example/jobs/reshipper",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 25,
+    "payMax": 30,
+    "currency": "USD",
+    "payPeriod": "hour",
+    "salaryText": "$25-$30/hr",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false,
+    "blocklist": [{ "kind": "phrase", "value": "home logistics reshipper" }]
+  }
+}

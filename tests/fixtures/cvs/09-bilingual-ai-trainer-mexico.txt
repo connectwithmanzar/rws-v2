@@ -1,0 +1,14 @@
+Sofia Morales
+Mexico City, Mexico
+Bilingual AI Evaluation & Localization Specialist
+
+SUMMARY
+Bilingual Spanish and English evaluator focused on LLM safety, rubric grading, and preference ranking. Looking for flexible AI training work up to 20 hours/week.
+
+SKILLS
+Bilingual Evaluation, Spanish Language Specialist, RLHF, LLM Evaluation, Prompt Engineering, Data Annotation, Fact Checking, Translation & Localization
+
+EXPERIENCE
+DataCraft AI — Bilingual Evaluator (20 hours/week)
+- Graded Spanish and English multi-turn reasoning prompts and hallucination edge cases.
+Target rate: $35/hour

@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Senior Product Manager, Cloud Edge",
+    "companyName": "Vercel",
+    "companyDomain": "vercel.com",
+    "companyTier": "A",
+    "companyEvidenceCount": 5,
+    "domainResolvable": true,
+    "domainAgeDays": 3000,
+    "descriptionText": "Vercel empowers frontend teams to develop, preview, and ship web applications globally. Working remotely alongside distributed platform engineers and solutions architects, you will define roadmaps for edge routing, caching observability, and incremental static builds, conduct structured customer discovery interviews, and synthesize quantitative usage telemetry into clear quarterly product priorities.",
+    "workType": "full_time",
+    "categorySlug": "product",
+    "applyUrl": "https://job-boards.greenhouse.io/vercel/jobs/410002",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/410002",
+    "sourceKind": "greenhouse_board",
+    "sourceTrust": 5,
+    "payMin": 175000,
+    "payMax": 215000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$175,000 - $215,000",
+    "postedAt": "2026-12-04T10:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

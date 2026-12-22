@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Senior Support Engineer, EMEA",
+    "companyName": "GitLab",
+    "companyDomain": "gitlab.com",
+    "companyTier": "A",
+    "companyEvidenceCount": 5,
+    "domainResolvable": true,
+    "domainAgeDays": 4000,
+    "descriptionText": "GitLab operates as an all-remote company with team members collaborating across more than sixty countries. As a Senior Support Engineer, you will investigate complex Kubernetes runner, CI pipeline, and Git repository performance issues for enterprise customers, reproduce root causes locally, write clear documentation merge requests, and pair with engineering teams to resolve production escalations thoughtfully.",
+    "workType": "full_time",
+    "categorySlug": "customer-support",
+    "applyUrl": "https://boards.greenhouse.io/gitlab/jobs/500001",
+    "sourceUrl": "https://boards.greenhouse.io/gitlab/jobs/500001",
+    "sourceKind": "greenhouse_board",
+    "sourceTrust": 5,
+    "payMin": 110000,
+    "payMax": 145000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$110,000 - $145,000",
+    "postedAt": "2026-12-06T11:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

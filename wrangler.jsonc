@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rws",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".cloudflare/output/v1/workers/default/assets",
+    "binding": "ASSETS",
+  },
+  "main": ".cloudflare/output/v1/workers/default/bundle/entry.mjs",
+  "no_bundle": true,
+  "observability": {
+    "logs": {
+      "enabled": true,
+    },
+  },
+  "vars": {
+    "WORKER_ENV": "preview",
+    "ACCESS_MODE": "preview-mock",
+    "DISABLE_OUTBOUND_SENDS": "true",
+    "TURNSTILE_KEYS_ARE_TEST": "true",
+    "AUTO_APPROVE_ENABLED": "false",
+    "CONSENT_TEXT_VERSION": "2026-12-v1",
+    "PUBLIC_SITE_URL": "https://rws.workers.dev",
+    "PUBLIC_TURNSTILE_SITE_KEY": "",
+    "PUBLIC_TELEGRAM_URL": "#",
+    "PUBLIC_WHATSAPP_URL": "#",
+    "AI_MODEL": "gemini-flash-lite-latest",
+    "AI_DAILY_CAP": "400",
+  },
+}

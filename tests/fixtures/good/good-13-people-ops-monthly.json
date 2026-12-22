@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Remote People Operations Partner",
+    "companyName": "Northbeam Systems",
+    "companyDomain": "northbeamsys.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 3,
+    "domainResolvable": true,
+    "domainAgeDays": 1200,
+    "descriptionText": "Support our 85-person remote engineering and product organization across EMEA and North America with transparent compensation benchmarking, international EOR onboarding, contractor compliance paperwork, and semi-annual performance cycle facilitation. You will maintain crisp internal handbook documentation and resolve employee payroll inquiries reliably.",
+    "workType": "full_time",
+    "categorySlug": "operations-admin",
+    "applyUrl": "https://northbeamsys.example/careers/people-ops",
+    "sourceUrl": "https://northbeamsys.example/careers/people-ops",
+    "sourceKind": "remotive_api",
+    "sourceTrust": 3,
+    "payMin": 7500,
+    "payMax": 8800,
+    "currency": "USD",
+    "payPeriod": "month",
+    "salaryText": "$7,500 - $8,800/month",
+    "postedAt": "2026-12-05T10:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

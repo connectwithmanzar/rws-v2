@@ -1,0 +1,92 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { buildOrganizationSchema, serializeJsonLd } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  noindex?: boolean;
+  robotsContent?: 'index, follow' | 'noindex, follow' | 'noindex, nofollow';
+  zone?: 'marketing' | 'app' | 'admin';
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description = 'Hand-vetted global remote roles. No accounts required; apply on the original posting.',
+  canonical,
+  noindex = false,
+  robotsContent,
+  zone = 'app',
+  ogImage,
+  ogType = 'website',
+  jsonLd = [],
+} = Astro.props;
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = resolveSiteOrigin(rawEnv, Astro.url);
+const canonicalUrl = canonical ?? `${siteOrigin}${Astro.url.pathname}${Astro.url.search}`;
+const effectiveRobots = robotsContent ?? (noindex ? 'noindex, nofollow' : null);
+const resolvedOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : `${siteOrigin}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
+  : `${siteOrigin}/og-image.png`;
+
+const shouldIncludeStructuredData = zone !== 'admin' && effectiveRobots !== 'noindex, nofollow';
+const structuredPayloads: Array<Record<string, unknown>> = shouldIncludeStructuredData
+  ? [buildOrganizationSchema(siteOrigin), ...jsonLd]
+  : [];
+---
+
+<!doctype html>
+<html lang="en" data-zone={zone}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f7f3ea" />
+    <link rel="canonical" href={canonicalUrl} />
+    {effectiveRobots && <meta name="robots" content={effectiveRobots} />}
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sora-latin.woff2" crossorigin />
+    <meta property="og:site_name" content="Remote Work Syndicate" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    {
+      structuredPayloads.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={serializeJsonLd(schema)} />
+      ))
+    }
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader currentPath={Astro.url.pathname} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

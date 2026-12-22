@@ -1,0 +1,14 @@
+Devon Reid
+Toronto, Canada
+Freelance Accessibility Consultant (WCAG 2.2 AA)
+
+SUMMARY
+Independent contractor offering WCAG 2.2 AA audits, screen reader testing, and Playwright automated checks. Seeking freelance engagements up to 20 hours/week.
+
+SKILLS
+Accessibility, WCAG, Screen Reader Testing, HTML, CSS, Playwright, Inclusive Design, React
+
+EXPERIENCE
+Freelance A11y Specialist
+- Completed 40+ WCAG audits for SaaS web apps using NVDA, VoiceOver, and axe-core.
+Target rate: $75/hr

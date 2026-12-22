@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Part-Time Technical Writer, Cloud Documentation",
+    "companyName": "Netlify",
+    "companyDomain": "netlify.com",
+    "companyTier": "A",
+    "companyEvidenceCount": 4,
+    "domainResolvable": true,
+    "domainAgeDays": 3800,
+    "descriptionText": "Work 20 hours per week remotely collaborating with product engineers and developer advocates to keep Netlify build plugin guides, CLI reference pages, and Astro deployment tutorials accurate and readable. You will test code snippets end to end, edit pull requests from contributors, and refine information architecture across docs repositories.",
+    "workType": "part_time",
+    "categorySlug": "writing-content",
+    "applyUrl": "https://boards.greenhouse.io/netlify/jobs/710002",
+    "sourceUrl": "https://boards.greenhouse.io/netlify/jobs/710002",
+    "sourceKind": "greenhouse_board",
+    "sourceTrust": 5,
+    "payMin": 65,
+    "payMax": 80,
+    "currency": "USD",
+    "payPeriod": "hour",
+    "salaryText": "$65 - $80/hr",
+    "postedAt": "2026-12-02T12:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

@@ -1,0 +1,243 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import '../../styles/jobs.css';
+import '../../styles/pages.css';
+import {
+  WORK_TYPE_LABELS,
+  formatLocationRule,
+  formatPayDisplay,
+  formatRelativeAge,
+  getCompanyInitials,
+} from '../../lib/jobs/filters';
+import { loadCompanyPageData } from '../../lib/jobs/service';
+import { getRuntimeEnv } from '../../lib/runtime-env';
+import { formatVerificationTierLabel } from '../../lib/seo/programmatic';
+import { buildBreadcrumbSchema, buildItemListSchema, normalizeSiteUrl } from '../../lib/seo/schema';
+import { resolveSiteOrigin } from '../../lib/seo/sitemap';
+
+const slug = Astro.params.slug?.trim().toLowerCase() ?? '';
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const data = await loadCompanyPageData(slug, rawEnv);
+
+if (!data) {
+  Astro.response.status = 404;
+}
+
+const company = data?.company ?? null;
+const roles = data?.roles ?? [];
+const hasLiveRoles = roles.length > 0;
+
+const canonicalUrl = company
+  ? `${siteOrigin}/companies/${company.slug}`
+  : `${siteOrigin}/companies/${encodeURIComponent(slug || 'missing')}`;
+
+const pageTitle = company
+  ? `${company.name} remote roles & vetting profile — Remote Work Syndicate`
+  : 'Company not found — Remote Work Syndicate';
+
+const pageDescription = company
+  ? `${company.name} (${formatVerificationTierLabel(company.verificationTier)}). View ${roles.length} live vetted remote role${roles.length === 1 ? '' : 's'} with direct employer links.`
+  : 'This company profile was not found on Remote Work Syndicate.';
+
+const breadcrumbItems = company
+  ? [
+      { name: 'Home', url: '/' },
+      { name: 'Jobs', url: '/jobs' },
+      { name: company.name, url: `/companies/${company.slug}` },
+    ]
+  : [
+      { name: 'Home', url: '/' },
+      { name: 'Jobs', url: '/jobs' },
+      { name: 'Company not found', url: canonicalUrl },
+    ];
+
+const jsonLd = company
+  ? [
+      buildBreadcrumbSchema(siteOrigin, breadcrumbItems),
+      ...(hasLiveRoles
+        ? [
+            buildItemListSchema({
+              siteUrl: siteOrigin,
+              name: `Live remote roles at ${company.name}`,
+              url: `/companies/${company.slug}`,
+              items: roles.map((r, idx) => ({
+                position: idx + 1,
+                name: r.title,
+                url: `/jobs/${r.slug}`,
+              })),
+            }),
+          ]
+        : []),
+    ]
+  : [];
+
+const safeDomainUrl =
+  company?.domain && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(company.domain)
+    ? `https://${company.domain}`
+    : null;
+---
+
+<Base
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalUrl}
+  robotsContent={company ? (hasLiveRoles ? undefined : 'noindex, follow') : 'noindex, nofollow'}
+  zone="app"
+  jsonLd={jsonLd}
+>
+  <div class="shell page-shell">
+    <Breadcrumbs
+      items={breadcrumbItems.map((b, i) =>
+        i === breadcrumbItems.length - 1 ? { name: b.name } : { name: b.name, href: b.url },
+      )}
+    />
+
+    {
+      data?.isPreviewSampleFallback && (
+        <div class="preview-note-pill" style="align-self: flex-start;">
+          Preview sample dataset active (DATABASE_URL_PUBLIC not set locally)
+        </div>
+      )
+    }
+
+    {
+      company ? (
+        <>
+          <section class="surface-card surface-card--ink">
+            <div class="role-header">
+              <div class="company-mark" aria-hidden="true">
+                {getCompanyInitials(company.name)}
+              </div>
+              <div class="role-header__meta">
+                <span class="page-eyebrow">Employer verification profile</span>
+                <h1 class="page-title">{company.name}</h1>
+                <p class="page-lead">{formatVerificationTierLabel(company.verificationTier)}.</p>
+              </div>
+            </div>
+
+            <div class="role-facts-grid">
+              <div>
+                <span class="role-fact__label">Corporate domain</span>
+                <span class="role-fact__value">
+                  {safeDomainUrl ? (
+                    <a href={safeDomainUrl} target="_blank" rel="noopener noreferrer">
+                      {company.domain}
+                    </a>
+                  ) : (
+                    (company.domain ?? 'Not listed')
+                  )}
+                </span>
+              </div>
+              <div>
+                <span class="role-fact__label">Headquarters</span>
+                <span class="role-fact__value">{company.hqCountry ?? 'Distributed / Global'}</span>
+              </div>
+              <div>
+                <span class="role-fact__label">Live vetted roles</span>
+                <span class="role-fact__value tabular">{roles.length}</span>
+              </div>
+            </div>
+
+            {company.careersUrl && (
+              <div>
+                <a
+                  href={company.careersUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-quiet-inline"
+                >
+                  Official careers page
+                </a>
+              </div>
+            )}
+          </section>
+
+          <section aria-labelledby="company-roles-heading">
+            <h2
+              id="company-roles-heading"
+              style="font-size: var(--fs-lg); font-weight: 700; margin-bottom: var(--s4);"
+            >
+              Open vetted roles at {company.name}
+            </h2>
+
+            {roles.length === 0 ? (
+              <div class="surface-card" data-state="empty">
+                <h3 style="font-size: var(--fs-md); font-weight: 700;">
+                  No live roles at {company.name} right now
+                </h3>
+                <p class="field-hint">
+                  Check back later or browse all active roles across verified companies.
+                </p>
+                <div>
+                  <a href="/jobs" class="btn-quiet-inline">
+                    Browse all vetted roles
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <div class="similar-grid">
+                {roles.map((role) => {
+                  const pay = formatPayDisplay(role);
+                  return (
+                    <article class="similar-card">
+                      <div>
+                        <p class="field-hint">
+                          {WORK_TYPE_LABELS[role.workType]} · {formatLocationRule(role)} · Checked{' '}
+                          {formatRelativeAge(role.linkCheckedAt ?? role.approvedAt)}
+                        </p>
+                        <h3 style="margin-top: var(--s1);">
+                          <a class="similar-card__title" href={`/jobs/${role.slug}`}>
+                            {role.title}
+                          </a>
+                        </h3>
+                        {role.summary && (
+                          <p class="field-hint" style="margin-top: var(--s2);">
+                            {role.summary}
+                          </p>
+                        )}
+                      </div>
+                      <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--s2); flex-wrap: wrap;">
+                        <span
+                          class:list={[
+                            'tabular',
+                            pay.isMissing ? 'pay-figure--missing' : 'pay-figure',
+                          ]}
+                        >
+                          {pay.text}
+                        </span>
+                        <a
+                          href={`/go/${role.id}?ch=web`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="btn-quiet-inline"
+                        >
+                          Apply
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </>
+      ) : (
+        <section class="surface-card" data-state="missing">
+          <span class="page-eyebrow">HTTP 404 · Not found</span>
+          <h1 class="page-title">Company profile not found</h1>
+          <p class="page-lead">
+            This employer is not currently listed in our public directory. Search active roles to
+            discover verified companies.
+          </p>
+          <div>
+            <a href="/jobs" class="btn-quiet-inline">
+              Search vetted roles
+            </a>
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>

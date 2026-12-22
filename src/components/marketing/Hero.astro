@@ -1,0 +1,125 @@
+---
+import { COUNTRY_OPTIONS, WORK_TYPE_LABELS } from '../../lib/jobs/filters';
+
+export interface Props {
+  totalLiveRoles: number;
+  payStatedPct: number | null;
+  lastUpdatedAt: string | null;
+}
+
+const { totalLiveRoles, payStatedPct, lastUpdatedAt } = Astro.props;
+
+const formattedUpdated = (() => {
+  if (!lastUpdatedAt) return null;
+  const parsed = new Date(lastUpdatedAt);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+})();
+
+const workTypePills = [
+  { key: 'full_time', label: WORK_TYPE_LABELS.full_time, href: '/jobs?type=full_time' },
+  { key: 'part_time', label: WORK_TYPE_LABELS.part_time, href: '/jobs?type=part_time' },
+  { key: 'freelance', label: WORK_TYPE_LABELS.freelance, href: '/jobs?type=freelance' },
+  { key: 'ai_training', label: WORK_TYPE_LABELS.ai_training, href: '/jobs?type=ai_training' },
+] as const;
+---
+
+<section class="hero-band">
+  <div class="wrap hero-band__inner">
+    <p class="hero-eyebrow">Global remote shortlist · Human-vetted</p>
+
+    <h1 class="hero-display">Remote roles vetted before they reach your week.</h1>
+
+    <p class="hero-lede">
+      Full-time, part-time, freelance, and AI training opportunities checked for real hiring
+      domains, stated pay rules, and direct employer links. Always free; apply straight on the
+      original posting.
+    </p>
+
+    {
+      totalLiveRoles > 0 && (
+        <dl class="hero-stats" aria-label="Current shortlist metrics">
+          <div class="hero-stat">
+            <dt>Live checked roles</dt>
+            <dd class="tabular">
+              <strong>{totalLiveRoles}</strong>
+            </dd>
+          </div>
+          {payStatedPct !== null && (
+            <div class="hero-stat">
+              <dt>With pay stated</dt>
+              <dd class="tabular">
+                <strong>{payStatedPct}%</strong>
+              </dd>
+            </div>
+          )}
+          {formattedUpdated && (
+            <div class="hero-stat">
+              <dt>Last vetted</dt>
+              <dd class="tabular">
+                <strong>{formattedUpdated} UTC</strong>
+              </dd>
+            </div>
+          )}
+        </dl>
+      )
+    }
+
+    <form
+      class="hero-search"
+      action="/jobs"
+      method="get"
+      role="search"
+      aria-label="Find checked roles"
+    >
+      <div class="hero-search__field">
+        <label class="field-label" for="hero-q">Role, skill, or company</label>
+        <input
+          id="hero-q"
+          class="input"
+          type="search"
+          name="q"
+          placeholder="e.g. TypeScript, support, Rust, evaluation"
+          maxlength={120}
+        />
+      </div>
+
+      <div class="hero-search__field">
+        <label class="field-label" for="hero-work-type">Work type</label>
+        <select id="hero-work-type" class="select" name="type">
+          <option value="">All work types</option>
+          <option value="full_time">{WORK_TYPE_LABELS.full_time}</option>
+          <option value="part_time">{WORK_TYPE_LABELS.part_time}</option>
+          <option value="freelance">{WORK_TYPE_LABELS.freelance}</option>
+          <option value="ai_training">{WORK_TYPE_LABELS.ai_training}</option>
+        </select>
+      </div>
+
+      <div class="hero-search__field">
+        <label class="field-label" for="hero-country">I can work from</label>
+        <select id="hero-country" class="select" name="country">
+          <option value="">Anywhere / any country</option>
+          {COUNTRY_OPTIONS.map((c) => <option value={c.code}>{c.name}</option>)}
+        </select>
+      </div>
+
+      <button type="submit" class="hero-search__submit">Find roles</button>
+    </form>
+
+    <div class="hero-quick-links">
+      <span class="hero-quick-links__label">Browse by lane:</span>
+      {
+        workTypePills.map((pill) => (
+          <a class="pill" href={pill.href}>
+            {pill.label}
+          </a>
+        ))
+      }
+      <a class="pill" href="/match">Match my CV on-device</a>
+    </div>
+  </div>
+</section>

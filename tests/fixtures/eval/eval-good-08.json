@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-08",
+  "expected": "legit",
+  "category": "legit_ats",
+  "input": {
+    "title": "Customer Support Engineer",
+    "companyName": "PostHog",
+    "companyDomain": "posthog.com",
+    "workType": "full_time",
+    "categorySlug": "customer-support",
+    "locationText": "Remote UTC-5 to UTC+2",
+    "salaryText": "$95,000 - $125,000",
+    "applyHost": "jobs.ashbyhq.com",
+    "sourceKind": "ashby_board",
+    "descriptionText": "Debug customer SQL, React SDK, and event pipeline questions directly in public GitHub issues and Zendesk alongside product engineers."
+  }
+}

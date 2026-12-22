@@ -1,0 +1,15 @@
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced) {
+    const nodes = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) entry.target.classList.add('is-in');
+        }
+      },
+      { threshold: 0.2 },
+    );
+    for (const node of nodes) observer.observe(node);
+  }
+</script>

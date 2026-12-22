@@ -1,0 +1,28 @@
+{
+  "expectedReason": "unverifiable_company",
+  "expectedBand": "high",
+  "input": {
+    "title": "Senior Backend Engineer",
+    "companyName": "Ghost Cloud Collective",
+    "companyDomain": null,
+    "companyTier": "unverified",
+    "companyEvidenceCount": 0,
+    "domainResolvable": false,
+    "domainAgeDays": null,
+    "descriptionText": "We are a stealth distributed cloud collective building next generation enterprise workflows. You will design distributed APIs, manage Kubernetes clusters, mentor junior engineers, and collaborate asynchronously with our engineering leadership team across Europe and North America on core platform reliability improvements.",
+    "workType": "full_time",
+    "categorySlug": "software-engineering",
+    "applyUrl": "https://ghostcloud-unverified.example/apply",
+    "sourceUrl": "https://ghostcloud-unverified.example/jobs/1",
+    "sourceKind": "remoteok_api",
+    "sourceTrust": 2,
+    "payMin": 140000,
+    "payMax": 170000,
+    "currency": "USD",
+    "payPeriod": "year",
+    "salaryText": "$140,000 - $170,000",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

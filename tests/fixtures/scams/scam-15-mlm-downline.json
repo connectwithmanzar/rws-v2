@@ -1,0 +1,28 @@
+{
+  "expectedReason": "guaranteed_income_or_mlm",
+  "expectedBand": "high",
+  "input": {
+    "title": "Independent Brand Ambassador",
+    "companyName": "Radiant Network Ventures",
+    "companyDomain": "radiantventures.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 2,
+    "domainResolvable": true,
+    "domainAgeDays": 400,
+    "descriptionText": "Join our nationwide multi-level marketing collective promoting wellness bundles online. Earn base commissions on direct sales plus override bonuses as you recruit new downline members to expand your regional team.",
+    "workType": "freelance",
+    "categorySlug": "sales-bd",
+    "applyUrl": "https://radiantventures.example/apply",
+    "sourceUrl": "https://radiantventures.example/jobs/ambassador",
+    "sourceKind": "manual",
+    "sourceTrust": 3,
+    "payMin": 20,
+    "payMax": 40,
+    "currency": "USD",
+    "payPeriod": "hour",
+    "salaryText": "$20-$40/hr",
+    "postedAt": "2026-12-10T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

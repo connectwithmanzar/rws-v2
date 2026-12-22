@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" class="theme-c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Work Syndicate · vetted remote, part-time and freelance roles (prototype C)</title>
+<meta name="description" content="Search a short list of remote, part-time and freelance roles. Each listing is checked by a person, and you apply on the original site.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230E7A66%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto-bar" role="note">Prototype C · Origami: folded paper, jade, vermillion and mustard · sample data only</div>
+<header class="site-head">
+  <div class="wrap head__in">
+    <a class="logo" href="#top" aria-label="Remote Work Syndicate, home"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18 L12 5 L20 18 Z"/></svg></span><span class="logo__word">Remote Work Syndicate</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#search">Search roles</a><a href="#vet">How we vet</a><a href="#ai">Describe a role</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<svg class="thread" aria-hidden="true" data-thread><path pathLength="1" d=""/></svg>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="kicker">Remote · part-time · freelance</p>
+      <h1>Remote roles worth your time, checked by a person.</h1>
+      <p class="lede">Search a short list of remote, part-time and freelance roles. We weed out duplicates, missing pay and sketchy posts first. When you find one, you apply on the site that posted it.</p>
+      <form class="search" id="search" data-search role="search">
+        <label class="vh" for="q">Role or skill</label>
+        <input id="q" name="q" type="search" placeholder="Role or skill, e.g. support" autocomplete="off">
+        <label class="vh" for="type">Work type</label>
+        <select id="type" name="type"><option>Any type</option><option>Part-time</option><option>Freelance</option><option>Full-time</option></select>
+        <button class="btn btn--primary" type="submit">Search roles</button>
+      </form>
+      <p class="hero__note" data-searchnote aria-live="polite">You always apply on the original site, never through us.</p>
+    </div>
+    <div class="hero__char">
+      <div class="bubble" data-bubble aria-hidden="true">Hi! Tell me what kind of work you want.</div>
+      <svg class="char" data-char data-state="idle" viewBox="0 0 280 320" role="img" aria-label="RWS guide character pointing you to the search box">
+        <ellipse class="ch-shadow" data-shadow cx="140" cy="300" rx="70" ry="10"/>
+        <g data-body>
+          <rect class="ch-foot" x="98" y="270" width="30" height="18" rx="9"/><rect class="ch-foot" x="152" y="270" width="30" height="18" rx="9"/>
+          <g class="ch-ant-g"><line class="ch-ant" x1="140" y1="86" x2="140" y2="54"/><circle class="ch-ant-ball" cx="140" cy="48" r="10"/></g>
+          <path class="ch-body-shape ch-round" d="M106 86 H160 L210 136 V240 Q210 276 174 276 H106 Q70 276 70 240 V122 Q70 86 106 86 Z"/>
+          <path class="ch-fold ch-round" d="M160 86 V118 Q160 136 178 136 H210 Z"/>
+          <g class="ch-facet"><polygon class="f1" points="140,84 210,128 140,170"/><polygon class="f2" points="140,84 70,128 140,170"/><polygon class="f3" points="70,128 140,170 70,250"/><polygon class="f4" points="210,128 140,170 210,250"/><polygon class="f5" points="70,250 140,170 210,250 140,280"/></g>
+          <g class="ch-face">
+            <g class="ch-eyes"><circle class="ch-eye" cx="118" cy="150" r="14"/><circle class="ch-eye" cx="162" cy="150" r="14"/><circle class="ch-pupil" data-pupil cx="118" cy="150" r="6.5"/><circle class="ch-pupil" data-pupil cx="162" cy="150" r="6.5"/></g>
+            <path class="ch-happy" d="M106 152 q12 -14 24 0 M150 152 q12 -14 24 0"/>
+            <path class="ch-brow" data-brow d="M106 128 q12 -6 24 0 M150 128 q12 -6 24 0"/>
+            <circle class="ch-cheek" cx="100" cy="178" r="9"/><circle class="ch-cheek" cx="180" cy="178" r="9"/>
+            <path class="ch-mouth" data-mouth d="M126 184 q14 12 28 0"/>
+          </g>
+          <g class="ch-badge-g"><circle class="ch-badge" cx="140" cy="232" r="18"/><path class="ch-badge-tick" d="M131 232 l6 6 l12 -13"/></g>
+          <g data-arm="l"><line class="ch-limb" x1="74" y1="196" x2="128" y2="196"/><circle class="ch-hand" cx="132" cy="196" r="11"/></g>
+          <g data-arm="r"><line class="ch-limb" x1="206" y1="196" x2="260" y2="196"/><circle class="ch-hand" cx="264" cy="196" r="11"/></g>
+          <g class="ch-sparks"><line class="ch-spark" x1="60" y1="70" x2="44" y2="56"/><line class="ch-spark" x1="220" y1="70" x2="236" y2="56"/><line class="ch-spark" x1="140" y1="22" x2="140" y2="6"/><line class="ch-spark" x1="40" y1="120" x2="22" y2="118"/><line class="ch-spark" x1="240" y1="120" x2="258" y2="118"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- DAY STORY -->
+<section class="day" id="day" aria-labelledby="day-h">
+  <div class="wrap day__intro">
+    <h2 id="day-h">How RWS fits into a working day</h2>
+    <p>Follow one sample day. Scroll and the line draws the day from morning search to evening work.</p>
+  </div>
+  <div class="day__track" data-daytrack>
+    <div class="day__sticky">
+      <div class="wrap day__grid">
+        <div class="day__rail">
+          <p class="day__clock" aria-hidden="true"><span data-clock>07:00</span></p>
+          <div class="rail">
+            <svg class="rail__v" viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true"><path class="rail__bg" d="M20 0 C 36 70, 4 130, 20 200 S 36 330, 20 400" vector-effect="non-scaling-stroke"/><path class="rail__fg" pathLength="1" d="M20 0 C 36 70, 4 130, 20 200 S 36 330, 20 400" vector-effect="non-scaling-stroke"/></svg>
+            <svg class="rail__h" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path class="rail__bg" d="M0 20 C 70 36, 130 4, 200 20 S 330 36, 400 20" vector-effect="non-scaling-stroke"/><path class="rail__fg" pathLength="1" d="M0 20 C 70 36, 130 4, 200 20 S 330 36, 400 20" vector-effect="non-scaling-stroke"/></svg>
+            <ol class="rail__nodes">
+              <li data-node="0"><b>07:30</b> Search</li>
+              <li data-node="1"><b>08:00</b> Shortlist</li>
+              <li data-node="2"><b>12:30</b> Apply</li>
+              <li data-node="3"><b>15:00</b> Work</li>
+            </ol>
+          </div>
+        </div>
+        <div class="day__chapters">
+          <article class="chap" data-chap="0" style="--scene:var(--t1)">
+            <div class="chap__text"><p class="chap__time">07:30 · Morning search</p><h3>Ten minutes with coffee</h3><p>Filter by part-time, your time zone and pay stated. The list is short on purpose, so you can read all of it.</p></div>
+            <div class="scene scene--morning" aria-hidden="true">
+              <svg class="scene__art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="300" cy="80" r="38"/><path class="hill h1" d="M0 170 Q 100 120 200 160 T 400 150 V220 H0Z"/><path class="hill h2" d="M0 190 Q 120 160 240 185 T 400 180 V220 H0Z"/></svg>
+              <div class="ui-search"><span>part-time support</span><i>Part-time</i><i>Pay stated</i></div>
+            </div>
+          </article>
+          <article class="chap" data-chap="1" style="--scene:var(--t0)">
+            <div class="chap__text"><p class="chap__time">08:00 · Vetted shortlist</p><h3>The noise is already gone</h3><p>Duplicates, missing pay and vague posts were filtered out before you arrived. A person approved what is left.</p></div>
+            <div class="scene scene--list" aria-hidden="true">
+              <div class="jc"><span class="jc__m" style="--m:var(--s1)">NL</span><span><b>Support specialist, part-time</b><small>Northlight · $18–22/hr</small></span><em>Sample</em></div>
+              <div class="jc"><span class="jc__m" style="--m:var(--s2)">KT</span><span><b>Freelance copy editor</b><small>Kite &amp; Type · €30/hr</small></span><em>Sample</em></div>
+              <div class="jc"><span class="jc__m" style="--m:var(--s3)">OD</span><span><b>Data annotator, remote</b><small>Orbit Data · ₹35k/month</small></span><em>Sample</em></div>
+              <p class="stamp">✓ Checked by a person</p>
+            </div>
+          </article>
+          <article class="chap" data-chap="2" style="--scene:var(--t2)">
+            <div class="chap__text"><p class="chap__time">12:30 · Apply on the source</p><h3>Apply where the job lives</h3><p>The apply button opens the original listing. RWS never collects your application or your CV.</p></div>
+            <div class="scene scene--apply" aria-hidden="true">
+              <div class="jc jc--big"><span class="jc__m" style="--m:var(--s1)">NL</span><span><b>Support specialist, part-time</b><small>Sample listing · source: example-board.com</small></span></div>
+              <span class="fake-btn">Apply on example-board.com ↗</span>
+            </div>
+          </article>
+          <article class="chap" data-chap="3" style="--scene:var(--t3)">
+            <div class="chap__text"><p class="chap__time">15:00 · Work</p><h3>Work that fits the day</h3><p>A four-hour shift in the afternoon, with the morning and evening still yours. This day is a sample, not a promise.</p></div>
+            <div class="scene scene--work" aria-hidden="true">
+              <svg class="scene__art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice"><circle class="moon" cx="320" cy="64" r="22"/><path class="hill h1" d="M0 175 Q 120 130 230 168 T 400 160 V220 H0Z"/><path class="hill h2" d="M0 196 Q 140 170 260 192 T 400 186 V220 H0Z"/></svg>
+              <div class="ruler"><div class="ruler__band" style="--a:15;--b:19"><span>Shift</span></div><div class="ruler__ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI SEARCH -->
+<section class="ai" id="ai" aria-labelledby="ai-h">
+  <div class="wrap ai__grid">
+    <div class="ai__copy">
+      <h2 id="ai-h">Describe what you want. Get a short list.</h2>
+      <p>Type it the way you would say it to a friend: the kind of work, the hours, the pay you need. We turn it into filters and show matching vetted roles.</p>
+      <p class="honest">This is a scripted concept, no AI runs on this page. In the real version, AI only suggests; a person approves every listing before it goes public.</p>
+    </div>
+    <div class="chat" data-chat>
+      <div class="chat__log" data-chatlog aria-live="polite">
+        <div class="msg msg--bot">Tell me the work, the hours and the pay you need. I will suggest roles from the vetted list.</div>
+      </div>
+      <div class="chat__sugg">
+        <button type="button" class="chip-btn" data-sugg>Part-time support, evenings, pay stated</button>
+        <button type="button" class="chip-btn" data-sugg>Freelance writing, any hours</button>
+      </div>
+      <form class="chat__form" data-chatform>
+        <label class="vh" for="chatq">Describe the role you want</label>
+        <input id="chatq" type="text" placeholder="Describe the role you want" autocomplete="off">
+        <button type="submit" class="btn btn--primary">Get my shortlist</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE VET -->
+<section class="vet" id="vet" aria-labelledby="vet-h">
+  <div class="wrap vet__grid">
+    <div>
+      <h2 id="vet-h">How we vet every listing</h2>
+      <p>AI helps us sort the pile. A person makes the call. If a listing fails a check, it does not go up.</p>
+      <a class="tlink" href="#vet">Read the full vetting process</a>
+    </div>
+    <ul class="checks">
+      <li><span class="ci" style="--c:var(--s1)"></span><div><b>The company is real</b><p>We find its website and confirm it is the one hiring.</p></div></li>
+      <li><span class="ci" style="--c:var(--s2)"></span><div><b>Pay is stated</b><p>Or the listing says clearly that it is not, so you can decide.</p></div></li>
+      <li><span class="ci" style="--c:var(--s3)"></span><div><b>Remote is confirmed</b><p>From the post itself, including any country or time-zone limits.</p></div></li>
+      <li><span class="ci" style="--c:var(--accent)"></span><div><b>No duplicates or upfront fees</b><p>Reposts are merged. Anything asking you to pay to start is rejected.</p></div></li>
+      <li><span class="ci" style="--c:var(--ok)"></span><div><b>A person approves it</b><p>Nothing goes public on an AI decision alone.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap close__in">
+    <h2>Find remote work without the noise.</h2>
+    <a class="btn btn--primary btn--lg" href="#search">Search roles</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div><p class="foot__word">Remote Work Syndicate</p><p class="foot__small">A short list of vetted remote, part-time and freelance roles. Listings link to their original source.</p></div>
+    <nav aria-label="Footer"><a href="#search">Search roles</a><a href="#vet">How we vet</a><a href="#ai">Describe a role</a></nav>
+    <p class="foot__small foot__legal">Listings link to their original source; RWS does not take applications. Prototype C, sample data only.</p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

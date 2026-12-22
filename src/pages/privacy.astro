@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import '../styles/pages.css';
+import { getRuntimeEnv } from '../lib/runtime-env';
+import { buildBreadcrumbSchema, normalizeSiteUrl } from '../lib/seo/schema';
+import { resolveSiteOrigin } from '../lib/seo/sitemap';
+
+const rawEnv = getRuntimeEnv();
+const siteOrigin = normalizeSiteUrl(resolveSiteOrigin(rawEnv, Astro.url));
+const canonicalUrl = `${siteOrigin}/privacy`;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Privacy notice', url: '/privacy' },
+];
+---
+
+<Base
+  title="Privacy notice (Draft: needs legal review) — Remote Work Syndicate"
+  description="How Remote Work Syndicate handles email alerts, on-device CV matching, anonymised link clicks, and our third-party infrastructure processors."
+  canonical={canonicalUrl}
+  zone="app"
+  jsonLd={[buildBreadcrumbSchema(siteOrigin, breadcrumbs)]}
+>
+  <div class="shell page-shell">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Privacy notice' }]} />
+
+    <div class="draft-notice" role="note">
+      <span>Draft: needs legal review before public launch.</span>
+    </div>
+
+    <header class="page-hero">
+      <span class="page-eyebrow">Data &amp; Privacy</span>
+      <h1 class="page-title">Privacy notice</h1>
+      <p class="page-lead">
+        Remote Work Syndicate requires no user account to browse roles, search, or match your CV.
+        When you subscribe to weekly alerts or report a broken listing, we collect the minimum
+        needed and store no raw IP addresses.
+      </p>
+    </header>
+
+    <div class="legal-prose">
+      <section class="legal-section">
+        <h2>What stays on your device</h2>
+        <ul>
+          <li>
+            <strong>Match me CV parsing &amp; wizard:</strong> PDF, DOCX, pasted text, and skill preferences
+            stay inside your browser memory only and are never uploaded to our servers or shared with
+            any third party.
+          </li>
+          <li>
+            <strong>Search filters:</strong> Stored in the page URL query parameters so your filters survive
+            reload and sharing without tracking cookies.
+          </li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>What we store on our servers</h2>
+        <ul>
+          <li>
+            <strong>Email alerts:</strong> Your email address, chosen role interests, consent timestamp/version,
+            and a SHA-256 token hash for double opt-in confirmation and one-click unsubscribe. Addresses
+            unsubscribed for 30 days are purged.
+          </li>
+          <li>
+            <strong>Outbound clicks:</strong> Aggregate daily counts by role or referral program, channel,
+            and Cloudflare country code. No IP address, user agent, or tracking cookie is stored, and
+            click rows are purged after 90 days.
+          </li>
+          <li>
+            <strong>Abuse prevention &amp; listing reports:</strong> One-way HMAC-SHA-256 hashes of IP
+            + route (or daily-salted IP + job ID for duplicate-report prevention), never raw IP addresses.
+          </li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>Third-party processors</h2>
+        <p class="page-lead">
+          Each service below processes only the slice needed to operate Remote Work Syndicate:
+        </p>
+        <ul>
+          <li>
+            <strong>Cloudflare:</strong> Edge Worker hosting, CDN caching, DDoS protection, Turnstile
+            form verification, and Zero Trust Access for staff moderation.
+          </li>
+          <li>
+            <strong>Neon:</strong> Managed PostgreSQL database storing vetted listings, referral directory
+            entries, alert subscriptions, and anonymised operational telemetry.
+          </li>
+          <li>
+            <strong>Resend:</strong> Delivers double opt-in confirmation emails and weekly approved role
+            digests to confirmed subscribers.
+          </li>
+          <li>
+            <strong>GitHub:</strong> Hosts source code and runs scheduled ingestion, vetting, link verification,
+            and digest preparation workflows via GitHub Actions.
+          </li>
+          <li>
+            <strong>Google (Gemini Flash-Lite):</strong> Processes <strong
+              >public job text only</strong
+            >{' '}
+            for scam screening and short summaries. User emails, CVs, reports, and personal data are never
+            sent to Google AI.
+          </li>
+          <li>
+            <strong>Telegram:</strong> Publishes approved role digest updates to our public announcement
+            channel when enabled.
+          </li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>Questions or removal requests</h2>
+        <p>
+          Every alert email contains a one-click unsubscribe link. To flag a listing or raise a
+          privacy concern, use the <a href="/report">listing report page</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>

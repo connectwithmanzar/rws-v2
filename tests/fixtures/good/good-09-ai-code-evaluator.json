@@ -1,0 +1,28 @@
+{
+  "expectedVerdict": "pass",
+  "expectedMaxBand": "low",
+  "input": {
+    "title": "Remote Python AI Code Evaluator",
+    "companyName": "Meridian Eval Labs",
+    "companyDomain": "meridianeval.example",
+    "companyTier": "B",
+    "companyEvidenceCount": 3,
+    "domainResolvable": true,
+    "domainAgeDays": 900,
+    "descriptionText": "Join our vetted pool of software engineers evaluating multi-turn Python and TypeScript coding model completions, writing unit tests to verify edge-case correctness, and authoring step-by-step rubric critiques. Flexible asynchronous schedule of 10 to 25 hours weekly with transparent hourly pay and biweekly direct bank payouts after standard contractor onboarding.",
+    "workType": "ai_training",
+    "categorySlug": "ai-training-data",
+    "applyUrl": "https://meridianeval.example/apply/python-evaluator",
+    "sourceUrl": "https://meridianeval.example/roles/python-evaluator",
+    "sourceKind": "manual",
+    "sourceTrust": 4,
+    "payMin": 45,
+    "payMax": 65,
+    "currency": "USD",
+    "payPeriod": "hour",
+    "salaryText": "$45 - $65/hr",
+    "postedAt": "2026-12-09T09:00:00Z",
+    "linkStatus": "live",
+    "duplicateAcrossCompanies": false
+  }
+}

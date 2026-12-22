@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-10",
+  "expected": "legit",
+  "category": "legit_ats",
+  "input": {
+    "title": "Staff Search Relevance Engineer",
+    "companyName": "Elastic",
+    "companyDomain": "elastic.co",
+    "workType": "full_time",
+    "categorySlug": "data-analytics",
+    "locationText": "Remote Worldwide",
+    "salaryText": "$170,000 - $210,000",
+    "applyHost": "jobs.greenhouse.io",
+    "sourceKind": "greenhouse_board",
+    "descriptionText": "Tune hybrid lexical and dense vector ranking algorithms across Apache Lucene clusters with offline evaluation suites and reproducible benchmarks."
+  }
+}

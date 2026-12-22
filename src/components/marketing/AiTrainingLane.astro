@@ -1,0 +1,68 @@
+---
+import type { JobPublic } from '../../schemas/jobs';
+import { formatPayDisplay } from '../../lib/jobs/filters';
+
+export interface Props {
+  roles: ReadonlyArray<JobPublic>;
+}
+
+const { roles } = Astro.props;
+---
+
+<section class="marketing-section" aria-labelledby="ai-training-heading">
+  <div class="wrap">
+    <div class="ai-lane-panel">
+      <div class="ai-lane-copy">
+        <span class="section-kicker">Flexible &amp; specialist evaluation</span>
+        <h2 id="ai-training-heading" class="section-heading">
+          AI training &amp; data roles with pay upfront
+        </h2>
+        <p class="section-sub">
+          Remote evaluation, coding review, and domain data projects attract thousands of vague ads.
+          We keep this lane useful by enforcing strict pay transparency.
+        </p>
+        <div class="ai-lane-rule">
+          <strong>Pay-stated rule:</strong> Every non-full-time listing—including all AI training, freelance,
+          and part-time roles—must publish an explicit hourly, task, or project rate in the original posting.
+        </div>
+        <div>
+          <a href="/remote-ai-training-jobs" class="section-action-link">
+            Explore AI training roles
+          </a>
+        </div>
+      </div>
+
+      <div class="ai-lane-roles">
+        {
+          roles.length > 0 ? (
+            roles.map((role) => {
+              const payDisplay = formatPayDisplay(role);
+              const pay = payDisplay.isMissing ? 'Pay stated in posting' : payDisplay.text;
+              return (
+                <a href={`/jobs/${role.slug}`} class="ai-lane-mini">
+                  <div class="ai-lane-mini__main">
+                    <span class="ai-lane-mini__title">{role.title}</span>
+                    <span class="ai-lane-mini__meta">
+                      {role.companyName} ·{' '}
+                      {role.skills.slice(0, 3).join(' · ') || 'Flexible remote'}
+                    </span>
+                  </div>
+                  <span class="ai-lane-mini__pay tabular">{pay}</span>
+                </a>
+              );
+            })
+          ) : (
+            <div class="ai-lane-mini">
+              <div class="ai-lane-mini__main">
+                <span class="ai-lane-mini__title">Checking incoming AI training listings</span>
+                <span class="ai-lane-mini__meta">
+                  Roles appear here as soon as hourly or task rates are verified against the source.
+                </span>
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

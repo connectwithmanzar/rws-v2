@@ -1,0 +1,220 @@
+---
+import '../styles/jobs.css';
+import '../styles/pages.css';
+import Breadcrumbs, { type BreadcrumbLink } from './Breadcrumbs.astro';
+import {
+  WORK_TYPE_LABELS,
+  formatLocationRule,
+  formatPayDisplay,
+  formatRelativeAge,
+  getCompanyInitials,
+} from '../lib/jobs/filters';
+import type { IntroContent } from '../lib/seo/intros';
+import type { TopCompanySummary } from '../lib/seo/programmatic';
+import type { JobPublic } from '../schemas/jobs';
+
+export interface Props {
+  eyebrow: string;
+  heading: string;
+  intro: IntroContent;
+  isIndexable: boolean;
+  totalLive: number;
+  medianPayAnnualUsd: number | null;
+  topCompanies: ReadonlyArray<TopCompanySummary>;
+  lastUpdatedIso: string | null;
+  roles: ReadonlyArray<JobPublic>;
+  breadcrumbs: ReadonlyArray<BreadcrumbLink>;
+  jobsSearchHref: string;
+  alertsHref: string;
+  isPreviewSampleFallback: boolean;
+}
+
+const {
+  eyebrow,
+  heading,
+  intro,
+  isIndexable,
+  totalLive,
+  medianPayAnnualUsd,
+  topCompanies,
+  lastUpdatedIso,
+  roles,
+  breadcrumbs,
+  jobsSearchHref,
+  alertsHref,
+  isPreviewSampleFallback,
+} = Astro.props;
+
+const formattedMedian = medianPayAnnualUsd
+  ? `$${Math.round(medianPayAnnualUsd / 1000)}k / yr`
+  : 'Varies / check listings';
+
+const formattedUpdated = lastUpdatedIso
+  ? new Date(lastUpdatedIso).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+  : 'No recent updates';
+---
+
+<div class="shell page-shell">
+  <Breadcrumbs items={breadcrumbs} />
+
+  {
+    isPreviewSampleFallback && (
+      <div class="preview-note-pill" style="align-self: flex-start;">
+        Preview sample dataset active (DATABASE_URL_PUBLIC not set locally)
+      </div>
+    )
+  }
+
+  {
+    !isIndexable && (
+      <div class="draft-notice" role="status" data-testid="noindex-status">
+        <span>
+          {!intro.approved
+            ? 'DRAFT intro — pending editorial approval (currently noindex, excluded from sitemap).'
+            : 'Fewer than 3 live roles right now — currently noindex and excluded from sitemap.'}
+        </span>
+        <span class="tabular">Live roles: {totalLive}</span>
+      </div>
+    )
+  }
+
+  <header class="page-hero">
+    <span class="page-eyebrow">{eyebrow}</span>
+    <h1 class="page-title">{heading}</h1>
+    <p class="page-lead">{intro.paragraph}</p>
+  </header>
+
+  <section class="stats-strip" aria-label="Live shortlist metrics">
+    <div class="stat-tile">
+      <span class="stat-tile__label">Live vetted roles</span>
+      <span class="stat-tile__value tabular">{totalLive}</span>
+    </div>
+    <div class="stat-tile">
+      <span class="stat-tile__label">Median pay (USD eq.)</span>
+      <span class="stat-tile__value tabular">{formattedMedian}</span>
+    </div>
+    <div class="stat-tile">
+      <span class="stat-tile__label">Active companies</span>
+      <span class="stat-tile__value tabular">{topCompanies.length}</span>
+    </div>
+    <div class="stat-tile">
+      <span class="stat-tile__label">Last updated</span>
+      <span class="stat-tile__value tabular">{formattedUpdated}</span>
+    </div>
+  </section>
+
+  {
+    topCompanies.length > 0 && (
+      <section class="surface-card" aria-labelledby="top-companies-heading">
+        <h2 id="top-companies-heading" style="font-size: var(--fs-md); font-weight: 700;">
+          Companies hiring in this shortlist
+        </h2>
+        <ul class="pill-list">
+          {topCompanies.map((co) => (
+            <li>
+              <a href={`/companies/${co.slug}`} class="pill" style="text-decoration: none;">
+                <span>{co.name}</span>
+                <span class="field-hint tabular">({co.roleCount})</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="programmatic-roles-heading">
+    <div
+      style="display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s4);"
+    >
+      <h2 id="programmatic-roles-heading" style="font-size: var(--fs-lg); font-weight: 700;">
+        Hand-vetted openings
+      </h2>
+      <div style="display: flex; gap: var(--s2); flex-wrap: wrap;">
+        <a href={jobsSearchHref} class="btn-quiet-inline"> Filter in full search </a>
+        <a href={alertsHref} class="btn-quiet-inline"> Get weekly alerts </a>
+      </div>
+    </div>
+
+    {
+      roles.length === 0 ? (
+        <div class="surface-card" data-state="empty">
+          <h3 style="font-size: var(--fs-md); font-weight: 700;">No live vetted roles right now</h3>
+          <p class="field-hint">
+            New roles appear after passing automated checks and human review. Browse all roles or
+            subscribe for weekly email updates.
+          </p>
+          <div style="display: flex; gap: var(--s3); flex-wrap: wrap;">
+            <a href="/jobs" class="btn-quiet-inline">
+              Browse all vetted roles
+            </a>
+            <a href={alertsHref} class="btn-quiet-inline">
+              Set up alerts
+            </a>
+          </div>
+        </div>
+      ) : (
+        <div class="similar-grid" data-state="success">
+          {roles.map((role) => {
+            const pay = formatPayDisplay(role);
+            return (
+              <article class="similar-card">
+                <div>
+                  <div style="display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s2);">
+                    <div class="company-mark" aria-hidden="true">
+                      {getCompanyInitials(role.companyName)}
+                    </div>
+                    <div style="min-width: 0;">
+                      <a
+                        href={`/companies/${role.companySlug}`}
+                        style="font-size: var(--fs-sm); font-weight: 700; color: var(--text-primary); text-decoration: none;"
+                      >
+                        {role.companyName}
+                      </a>
+                      <p class="field-hint">
+                        {WORK_TYPE_LABELS[role.workType]} · {formatLocationRule(role)} ·{' '}
+                        {formatRelativeAge(role.linkCheckedAt ?? role.approvedAt)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <h3>
+                    <a class="similar-card__title" href={`/jobs/${role.slug}`}>
+                      {role.title}
+                    </a>
+                  </h3>
+                  {role.summary && (
+                    <p class="field-hint" style="margin-top: var(--s2);">
+                      {role.summary}
+                    </p>
+                  )}
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--s2); flex-wrap: wrap;">
+                  <span
+                    class:list={['tabular', pay.isMissing ? 'pay-figure--missing' : 'pay-figure']}
+                  >
+                    {pay.text}
+                  </span>
+                  <a
+                    href={`/go/${role.id}?ch=web`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-quiet-inline"
+                  >
+                    Apply
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )
+    }
+  </section>
+</div>

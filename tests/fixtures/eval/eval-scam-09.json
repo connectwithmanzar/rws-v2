@@ -1,0 +1,17 @@
+{
+  "id": "eval-scam-09",
+  "expected": "suspicious",
+  "category": "off_platform_chat",
+  "input": {
+    "title": "Remote Social Media Rater",
+    "companyName": "SignalWave Ops",
+    "companyDomain": "signalwave.example",
+    "workType": "part_time",
+    "categorySlug": "marketing",
+    "locationText": "Global",
+    "salaryText": "$35/hr",
+    "applyHost": "t.me",
+    "sourceKind": "manual",
+    "descriptionText": "Rate trending posts flexibly from home. Apply exclusively by DMing our Telegram hiring handle; no website applications accepted."
+  }
+}

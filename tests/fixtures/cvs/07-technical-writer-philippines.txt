@@ -1,0 +1,14 @@
+Camille Santos
+Manila, Philippines
+Freelance Technical Writer & API Docs Specialist
+
+SUMMARY
+Senior technical writer documenting REST APIs, OpenAPI schemas, and developer onboarding guides. Available 25 hours/week for freelance contracts.
+
+SKILLS
+Technical Writing, API Documentation, Docs-as-Code, Markdown, OpenAPI / Swagger, Release Notes & Changelogs, Git
+
+EXPERIENCE
+DevDocs Studio — Contractor (25 hours/week)
+- Authored Mintlify/Docusaurus SDK tutorials and OpenAPI specs for B2B SaaS developer tools.
+Target rate: $45/hr

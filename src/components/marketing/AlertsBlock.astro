@@ -1,0 +1,111 @@
+---
+import { AlertForm } from '../alerts/AlertForm';
+
+export interface Props {
+  consentVersion: string;
+  consentStatement: string;
+  turnstileSiteKey?: string;
+  turnstileIsTest?: boolean;
+  telegramUrl?: string;
+  whatsappUrl?: string;
+  stateOverride?: 'loading' | 'empty' | 'error' | 'long' | 'success' | null;
+}
+
+const {
+  consentVersion,
+  consentStatement,
+  turnstileSiteKey = '',
+  turnstileIsTest = true,
+  telegramUrl = '#',
+  whatsappUrl = '#',
+  stateOverride = null,
+} = Astro.props;
+
+const hasTelegram = telegramUrl !== '#' && telegramUrl.trim().length > 0;
+const hasWhatsapp = whatsappUrl !== '#' && whatsappUrl.trim().length > 0;
+---
+
+<section
+  id="alerts-signup"
+  class="marketing-section marketing-section--last"
+  aria-labelledby="alerts-block-heading"
+>
+  <div class="wrap">
+    <div class="alerts-marketing-grid">
+      <div class="alerts-marketing-main">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="section-kicker">Calm weekly digest</span>
+            <h2 id="alerts-block-heading" class="section-heading">
+              Get one checked shortlist on Mondays
+            </h2>
+            <p class="section-sub">
+              Pick the work types you want. Confirm via double opt-in, unsubscribe in one click, no
+              daily noise.
+            </p>
+          </div>
+        </div>
+
+        <AlertForm
+          client:idle
+          consentVersion={consentVersion}
+          consentStatement={consentStatement}
+          turnstileSiteKey={turnstileSiteKey}
+          turnstileIsTest={turnstileIsTest}
+          compact={true}
+          stateOverride={stateOverride}
+        />
+      </div>
+
+      <aside class="alerts-channels-card" aria-label="Broadcast channels">
+        <h3 class="vet-step-card__title">Also follow broadcast channels</h3>
+        <p class="vet-step-card__body">
+          Prefer messaging over email? Our read-only broadcast channels carry the exact same Monday
+          shortlist without trackers or group spam.
+        </p>
+
+        <div class="alerts-channel-actions">
+          {
+            hasTelegram ? (
+              <a
+                href={telegramUrl}
+                class="section-action-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Telegram channel
+              </a>
+            ) : (
+              <span class="channel-btn-muted">
+                <span>Telegram channel</span>
+                <span>Opening soon</span>
+              </span>
+            )
+          }
+
+          {
+            hasWhatsapp ? (
+              <a
+                href={whatsappUrl}
+                class="section-action-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open WhatsApp channel
+              </a>
+            ) : (
+              <span class="channel-btn-muted">
+                <span>WhatsApp channel</span>
+                <span>Opening soon</span>
+              </span>
+            )
+          }
+        </div>
+
+        <p class="field-hint">
+          Need full interest toggles or privacy details? <a href="/alerts">Open the alerts page</a>.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>

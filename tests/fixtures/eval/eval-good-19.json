@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-19",
+  "expected": "legit",
+  "category": "legit_full_time",
+  "input": {
+    "title": "Remote Customer Success Manager",
+    "companyName": "Bramble Cloud",
+    "companyDomain": "bramblecloud.example",
+    "workType": "full_time",
+    "categorySlug": "customer-support",
+    "locationText": "Remote US / UK",
+    "salaryText": "$95,000 - $115,000",
+    "applyHost": "bramblecloud.example",
+    "sourceKind": "manual",
+    "descriptionText": "Own post-sale onboarding, quarterly business reviews, and renewal execution for distributed software teams adopting Bramble Cloud."
+  }
+}

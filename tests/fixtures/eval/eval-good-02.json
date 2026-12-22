@@ -1,0 +1,17 @@
+{
+  "id": "eval-good-02",
+  "expected": "legit",
+  "category": "legit_ats",
+  "input": {
+    "title": "Staff Product Designer",
+    "companyName": "Linear",
+    "companyDomain": "linear.app",
+    "workType": "full_time",
+    "categorySlug": "design",
+    "locationText": "Remote (CET +/- 3h)",
+    "salaryText": "$175,000 - $210,000",
+    "applyHost": "jobs.ashbyhq.com",
+    "sourceKind": "ashby_board",
+    "descriptionText": "Own end-to-end UX architecture, keyboard-driven interaction patterns, and design system primitives for distributed product engineering teams."
+  }
+}
