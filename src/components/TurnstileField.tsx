@@ -35,7 +35,9 @@ export function TurnstileField({ siteKey, isTestMode, onTokenChange }: Turnstile
       onTokenChange('preview-test-turnstile-ok');
     }
 
-    if (!siteKey) return;
+    // CI and local preview pass a live site key, but localhost is not on that key's
+    // hostname list. Test mode already supplies the preview token, so do not load the widget.
+    if (!siteKey || isTestMode) return;
 
     let cancelled = false;
     const renderWidget = () => {
