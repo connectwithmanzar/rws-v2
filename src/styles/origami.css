@@ -913,7 +913,7 @@
   }
 
   .hero__char {
-    grid-row: 1;
+    order: -1;
     flex-direction: row-reverse;
     align-items: center;
     justify-content: flex-end;

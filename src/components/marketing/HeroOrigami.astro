@@ -1,5 +1,5 @@
 ---
-import { COUNTRY_OPTIONS, WORK_TYPE_LABELS } from '../../lib/jobs/filters';
+import { COUNTRY_OPTIONS } from '../../lib/jobs/filters';
 import { characterMarkup } from './character/markup';
 import CharacterGuide from './islands/CharacterGuide';
 ---
@@ -26,10 +26,9 @@ import CharacterGuide from './islands/CharacterGuide';
         <label class="sr-only" for="hero-work-type">Work type</label>
         <select id="hero-work-type" name="type">
           <option value="">Any type</option>
-          <option value="full_time">{WORK_TYPE_LABELS.full_time}</option>
-          <option value="part_time">{WORK_TYPE_LABELS.part_time}</option>
-          <option value="freelance">{WORK_TYPE_LABELS.freelance}</option>
-          <option value="ai_training">{WORK_TYPE_LABELS.ai_training}</option>
+          <option value="part_time">Part-time</option>
+          <option value="freelance">Freelance</option>
+          <option value="full_time">Full-time remote</option>
         </select>
         <label class="sr-only" for="hero-country">I can work from</label>
         <select id="hero-country" name="country">

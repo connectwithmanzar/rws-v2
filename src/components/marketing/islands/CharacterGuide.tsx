@@ -42,8 +42,6 @@ export default function CharacterGuide() {
     let poseTimer = 0;
     let blinkTimer = 0;
     let openTimer = 0;
-    let submitTimer = 0;
-    let continuing = false;
 
     function render() {
       armL?.setAttribute('transform', `rotate(${left.x} 74 196)`);
@@ -165,22 +163,7 @@ export default function CharacterGuide() {
       },
       { ...options, passive: true },
     );
-    form.addEventListener(
-      'submit',
-      (event) => {
-        if (continuing || event.defaultPrevented) return;
-        pose('celebrate');
-        if (media.matches) return;
-        event.preventDefault();
-        clearTimeout(submitTimer);
-        submitTimer = window.setTimeout(() => {
-          continuing = true;
-          form.requestSubmit(event.submitter);
-          continuing = false;
-        }, 240);
-      },
-      options,
-    );
+    form.addEventListener('submit', () => pose('celebrate'), options);
     const riveReady = document
       .querySelector('meta[name="rws-character-riv"]')
       ?.getAttribute('content');
@@ -206,7 +189,7 @@ export default function CharacterGuide() {
     }
     return () => {
       events.abort();
-      [idleTimer, poseTimer, blinkTimer, openTimer, submitTimer].forEach(clearTimeout);
+      [idleTimer, poseTimer, blinkTimer, openTimer].forEach(clearTimeout);
       stop?.();
     };
   }, []);
